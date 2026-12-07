@@ -53,12 +53,30 @@
   dd{margin:0}
   .empty{color:var(--muted);font-size:14px;padding:18px 0}
   footer{color:var(--muted);font-size:12px;margin-top:28px}
+  @media print{
+    body{background:#fff;color:#000;font-size:11px}
+    .wrap{max-width:none;padding:0}
+    nav,.toolbar,#dl,.noprint{display:none!important}
+    .printonly{display:block!important}
+    .card{border:1px solid #ccc;break-inside:avoid;margin-bottom:10px}
+    #units,#methods{break-before:page}
+    .tw{max-height:none!important;overflow:visible!important}
+    th{position:static}
+    tr{break-inside:avoid}
+    .fill,.dot{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .tiles{grid-template-columns:repeat(4,1fr)}
+    .grid2{grid-template-columns:1fr 1fr}
+    @page{size:A4;margin:14mm 12mm}
+  }
+  .printonly{display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>TB Stigma Assessment, Uganda: Fieldwork Progress</h1>
+    <p class="printonly" style="font-size:13px;margin:4px 0 0"><strong>Fieldwork progress report</strong> · prepared from the public tracker at odoema.github.io/tb-stigma-progress</p>
+    <div class="noprint" style="margin-top:12px"><button id="printBtn" type="button">Print progress report</button></div>
     <p class="lead" id="lead">Loading…</p>
     <p class="meta">Ministry of Health / National TB and Leprosy Programme (NTLP), with technical support from Abnest Consultancy Uganda. Figures as of <strong id="asof">—</strong><span id="srcnote"></span>.</p>
     <nav aria-label="Sections"><a href="#overview">Overview</a><a href="#groups">Respondent groups</a><a href="#timeline">Timeline</a><a href="#quality">Data quality</a><a href="#regions">Regions</a><a href="#profile">Sample profile</a><a href="#units">TB units</a><a href="#methods">Methods</a><a href="#updates">Updates and data</a></nav>
@@ -177,7 +195,7 @@
 
   <section id="updates" class="card">
     <h2>Updates and data</h2>
-    <div class="toolbar"><button id="dl" type="button">Download totals (CSV)</button><span class="sub" style="margin:0">One row per TB unit: region, district, unit, level, RA assigned, status, and interviews done and planned for each respondent group.</span></div>
+    <div class="toolbar"><button id="printBtn2" type="button">Print progress report</button><button id="dl" type="button">Download totals (CSV)</button><span class="sub" style="margin:0">One row per TB unit: region, district, unit, level, RA assigned, status, and interviews done and planned for each respondent group.</span></div>
     <h3>Update log</h3>
     <ul id="log" style="font-size:14px;padding-left:20px;margin:6px 0"></ul>
   </section>
@@ -373,7 +391,13 @@ function applySummary(s) {
   dateText = t.toLocaleString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Kampala'}) + ' (Kampala time)';
   $('srcnote').textContent = ', updated automatically from the field questionnaires';
 }
+function printReport() {
+  const pick = $('pick'); if (pick && pick.value) { pick.value = ''; pick.onchange && pick.onchange(); }
+  window.print();
+}
+window.addEventListener('beforeprint', () => { const pick = $('pick'); if (pick && pick.value) { pick.value = ''; pick.onchange && pick.onchange(); } });
 function boot() {
+  $('printBtn').onclick = printReport; $('printBtn2').onclick = printReport;
   try { render(); } catch (e) { const er = $('error'); er.hidden = false; er.textContent = 'The figures could not be shown (' + e.message + ').'; }
 }
 fetch('data/summary.json?t=' + Date.now(), {cache: 'no-store'})
