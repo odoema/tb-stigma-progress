@@ -1,7 +1,7 @@
 {
   "_note": "KoboToolbox asset UIDs for the four questionnaires (from each project's URL). These are not secret; the API token is stored as the KOBO_TOKEN repository secret.",
   "assets": {
-    "pwtb": "PASTE_APPENDIX_I_UID",
+    "pwtb": "apNw8Sbgq7K7zTNfD8bqJb",
     "fam": "anWSX2tktYCR8EMFu2wAfq",
     "com": "areJvgZfByz45GVcoqQy2i",
     "hw": "aDskWZVdDoVhKCbnfJ9Bjo"
