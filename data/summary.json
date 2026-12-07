@@ -1,0 +1,169 @@
+{
+ "generated_at": "2026-12-07T14:58+00:00",
+ "groups": {
+  "com": {
+   "by_day": {
+    "2026-12-06": 2,
+    "2026-12-07": 1
+   },
+   "completed": 3,
+   "done_by_unit": {
+    "2030": 2,
+    "590": 1
+   },
+   "label": "Community adults",
+   "profile": {
+    "Age group": {
+     "25_44": 2,
+     "45_64": 1
+    },
+    "Residence": {
+     "peri_urban": 1,
+     "urban": 2
+    },
+    "Sex": {
+     "female": 1,
+     "male": 2
+    }
+   },
+   "quality": {
+    "duplicate_ids": 0,
+    "median_minutes": 112.5,
+    "refused": 0,
+    "short_interviews": 0,
+    "short_threshold_minutes": 15,
+    "with_gps": 2
+   },
+   "status": {
+    "completed": 3
+   },
+   "status_by_unit": {
+    "2030": {
+     "completed": 2
+    },
+    "590": {
+     "completed": 1
+    }
+   },
+   "submissions": 3
+  },
+  "fam": {
+   "by_day": {
+    "2026-12-05": 1,
+    "2026-12-06": 1
+   },
+   "completed": 2,
+   "done_by_unit": {
+    "1054": 1,
+    "590": 1
+   },
+   "label": "Family members",
+   "profile": {
+    "Age group": {
+     "25_44": 1,
+     "45_64": 1
+    },
+    "Relationship": {
+     "sibling": 1,
+     "spouse": 1
+    },
+    "Residence": {
+     "peri_urban": 1,
+     "rural": 1
+    },
+    "Sex": {
+     "male": 2
+    }
+   },
+   "quality": {
+    "duplicate_ids": 0,
+    "median_minutes": 40.7,
+    "refused": 0,
+    "short_interviews": 0,
+    "short_threshold_minutes": 15,
+    "with_gps": 2
+   },
+   "status": {
+    "completed": 2,
+    "ineligible": 1,
+    "unknown": 1
+   },
+   "status_by_unit": {
+    "1054": {
+     "completed": 1
+    },
+    "2030": {
+     "ineligible": 1
+    },
+    "590": {
+     "completed": 1
+    },
+    "unknown": {
+     "unknown": 1
+    }
+   },
+   "submissions": 4
+  },
+  "hw": {
+   "by_day": {
+    "2026-12-06": 1
+   },
+   "completed": 1,
+   "done_by_unit": {
+    "590": 1
+   },
+   "label": "Health workers",
+   "profile": {
+    "Age group": {
+     "25_44": 1
+    },
+    "Cadre": {
+     "3": 1
+    },
+    "Sex": {
+     "male": 1
+    }
+   },
+   "quality": {
+    "duplicate_ids": 0,
+    "median_minutes": 84.7,
+    "refused": 0,
+    "short_interviews": 0,
+    "short_threshold_minutes": 15,
+    "with_gps": 1
+   },
+   "status": {
+    "completed": 1
+   },
+   "status_by_unit": {
+    "590": {
+     "completed": 1
+    }
+   },
+   "submissions": 1
+  },
+  "pwtb": {
+   "by_day": {},
+   "completed": 0,
+   "done_by_unit": {},
+   "label": "People with TB",
+   "profile": {
+    "Age group": {},
+    "Residence": {},
+    "Sex": {},
+    "Type of TB": {}
+   },
+   "quality": {
+    "duplicate_ids": 0,
+    "median_minutes": null,
+    "refused": 0,
+    "short_interviews": 0,
+    "short_threshold_minutes": 15,
+    "with_gps": 0
+   },
+   "status": {},
+   "status_by_unit": {},
+   "submissions": 0
+  }
+ }
+}
