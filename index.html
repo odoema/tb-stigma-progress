@@ -284,7 +284,7 @@ function render() {
   // Methods figures
   $('m-units').textContent = UNITS.length; $('m-regions').textContent = regions.length;
   const ql = $('quotaList'); ql.replaceChildren();
-  GROUPS.forEach((g, i) => { const per = UNITS[0].target[i]; ql.appendChild(el('li', '', per + ' ' + g.label.toLowerCase() + ' (' + fmt(per * UNITS.length) + ' in total)')); });
+  GROUPS.forEach((g, i) => { const per = UNITS[0].target[i]; ql.appendChild(el('li', '', per + ' ' + g.label.charAt(0).toLowerCase() + g.label.slice(1) + ' (' + fmt(per * UNITS.length) + ' in total)')); });
 
   // Updates + download
   const log = $('log'); log.replaceChildren();
