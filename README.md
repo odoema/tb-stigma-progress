@@ -15,7 +15,7 @@ Public tracker for the national TB Stigma Assessment, conducted by the Ministry 
 
 ## How the figures are updated
 
-A scheduled GitHub Actions job (`.github/workflows/kobo-sync.yml`) runs every 6 hours and on demand. It runs `scripts/kobo_summary.py`, which:
+A scheduled GitHub Actions job (`.github/workflows/kobo-sync.yml`) runs every 30 minutes and on demand. It runs `scripts/kobo_summary.py`, which:
 
 1. reads the four questionnaires (Appendices I-IV) from the KoboToolbox API, using the asset UIDs in `kobo_config.json` and the API token stored as the repository secret `KOBO_TOKEN`;
 2. counts completed interviews by TB unit (DTU code), day, outcome and profile category;
