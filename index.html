@@ -60,8 +60,8 @@
   <header>
     <h1>TB Stigma Assessment, Uganda: Fieldwork Progress</h1>
     <p class="lead" id="lead">Loading…</p>
-    <p class="meta">Ministry of Health / National TB and Leprosy Programme (NTLP), with technical support from Abnest Consultancy Uganda. Figures as of <strong id="asof">—</strong>.</p>
-    <nav aria-label="Sections"><a href="#overview">Overview</a><a href="#groups">Respondent groups</a><a href="#regions">Regions</a><a href="#profile">Sample profile</a><a href="#units">TB units</a><a href="#methods">Methods</a><a href="#updates">Updates and data</a></nav>
+    <p class="meta">Ministry of Health / National TB and Leprosy Programme (NTLP), with technical support from Abnest Consultancy Uganda. Figures as of <strong id="asof">—</strong><span id="srcnote"></span>.</p>
+    <nav aria-label="Sections"><a href="#overview">Overview</a><a href="#groups">Respondent groups</a><a href="#timeline">Timeline</a><a href="#quality">Data quality</a><a href="#regions">Regions</a><a href="#profile">Sample profile</a><a href="#units">TB units</a><a href="#methods">Methods</a><a href="#updates">Updates and data</a></nav>
   </header>
 
   <div id="error" class="err" hidden></div>
@@ -88,6 +88,23 @@
     </div>
   </section>
 
+  <section id="timeline" class="card">
+    <h2>Fieldwork timeline</h2>
+    <p class="sub">Completed interviews per day, all respondent groups, with the running total</p>
+    <div id="timelineBody"></div>
+  </section>
+
+  <section id="quality" class="card">
+    <h2>Data quality and response</h2>
+    <p class="sub">From the electronic questionnaires. Short interviews and duplicate IDs are reviewed by supervisors before analysis.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Respondent group</th><th class="num">Contacts recorded</th><th class="num">Completed</th><th class="num">Completion rate</th><th class="num">Refused</th><th class="num">Ineligible</th><th class="num">Not reached</th><th class="num">Median length (min)</th><th class="num">Short interviews</th><th class="num">With GPS</th><th class="num">Duplicate IDs</th></tr></thead>
+        <tbody id="qualityRows"></tbody>
+      </table>
+    </div>
+  </section>
+
   <section id="regions" class="grid2">
     <div class="card">
       <h2>Progress by region</h2>
@@ -106,6 +123,7 @@
   <section id="profile" class="card">
     <h2>Sample profile</h2>
     <p class="sub">Who has been interviewed, compared with the sampling plan, so gaps can be corrected during fieldwork.</p>
+    <div class="toolbar"><select id="profilePick" aria-label="Respondent group"></select></div>
     <div id="profileBody"></div>
     <p class="sub" style="margin:10px 0 0">To protect confidentiality, any group with fewer than 5 respondents is shown as "&lt;5" and no breakdown is given below region level.</p>
   </section>
@@ -178,21 +196,24 @@ const GROUPS = [
 ];
 // Each unit: [region, district, unit, level, raAssigned(1/0), status, [target pwtb,fam,com,hw], [done pwtb,fam,com,hw]]
 const UNITS_RAW = [["South Buganda","Butambala","Ngando Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["South Buganda","Kyotera","Kalisizo General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["South Buganda","Lwengo","Nanywa Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["South Buganda","Mpigi","Nkozi Hospital","Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["South Buganda","Sembabule","Mateete Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["South Buganda","Wakiso","Kabubbu Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["South Buganda","Wakiso","Kasanje Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["South Buganda","Wakiso","Ndejje Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["North Buganda","Buvuma","Buvuma Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["North Buganda","Buvuma","Buwooya Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["North Buganda","Kiboga","Kiboga General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["North Buganda","Kyankwanzi","Kikolimbo Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["North Buganda","Mityana","Mityana General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["North Buganda","Mubende","Kalonga Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["North Buganda","Mukono","Kabanga Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["North Buganda","Mukono","Kyetume CBHC Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kampala","Kampala","China Uganda Friendship (Naguru) Regional Referral Hospital","Regional Referral Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kampala","Kampala","Dr.Charles Furthing Clinic","Clinic / NGO",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kampala","Kampala","Holy Cross Orthodox Mission Namungoona Hospital","Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kampala","Kampala","Kisenyi Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kampala","Kampala","Kiswa Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kampala","Kampala","Kitebi Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kampala","Kampala","Lubaga Hospital","Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kampala","Kampala","Mengo Hospital","Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bunyoro","Hoima City","Hoima Regional Referral Hospital","Regional Referral Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bunyoro","Kagadi","Bwikara Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bunyoro","Kagadi","Kagadi General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bunyoro","Kagadi","Rugashari Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bunyoro","Kibaale","Alustin Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bunyoro","Kikuube","Maratatu B Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bunyoro","Kiryandongo","Panyadoli Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bunyoro","Masindi","Kimengo Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Tooro","Bundibugyo","Bundibugyo General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Tooro","Bundibugyo","Kisuba Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["Tooro","Fort Portal City","Kabarole COU Hospital","Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Tooro","Kabarole","Kasenda Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Tooro","Kasese","Kagando Hospital","Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Tooro","Kitagwenda","Mahyoro Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Tooro","Kyegegwa","Bujubuli Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Tooro","Kyenjojo","Katooke Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["Busoga","Bugiri","Bugiri General Hospital","General Hospital",0,"Not started",[12,12,35,5],[0,0,0,0]],["Busoga","Bugweri","Busembatya Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Busoga","Iganga","Iganga Town Council Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Busoga","Jinja City","Bugembe Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Busoga","Jinja City","Walukuba Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Busoga","Kaliro","Nawampiti (Bukamba) Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["Busoga","Kamuli","Kamuli General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Busoga","Luuka","Ikonia Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["West Nile","Adjumani","Bira Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["West Nile","Arua City","Arua Regional Referral Hospital","Regional Referral Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["West Nile","Koboko","Koboko General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["West Nile","Maracha","Curube Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["West Nile","Nebbi","Goli Health Centre IV","HC IV",0,"Not started",[12,12,35,5],[0,0,0,0]],["West Nile","Obongi","Palorinya Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["West Nile","Yumbe","Yayari Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["West Nile","Yumbe","Yumbe Health Centre IV","HC IV",0,"Not started",[12,12,35,5],[0,0,0,0]],["Ankole","Ibanda","Ishongororo Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Ankole","Isingiro","Rubondo Health Centre II","HC II",1,"Not started",[12,12,35,5],[0,0,0,0]],["Ankole","Mbarara","Rubaya Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Ankole","Mbarara City","Mbarara Regional Referral Hospital","Regional Referral Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Ankole","Ntungamo","Itojo General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Ankole","Rwampara","Kinoni Health Centre IV","HC IV",0,"Not started",[12,12,35,5],[0,0,0,0]],["Ankole","Rwampara","Ndeija Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Lango","Alebtong","Amugu Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["Lango","Apac","Apac General Hospital","General Hospital",0,"Not started",[12,12,35,5],[0,0,0,0]],["Lango","Kole","Alito Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["Lango","Lira City","Barapwo Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Lango","Lira City","Lira Regional Referral Hospital","Regional Referral Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Lango","Otuke","Orum Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Lango","Oyam","Iceme Health Centre III (Iceme Town Council)","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["Karamoja","Kaabong","Kathile Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Karamoja","Kotido","Kotido General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Karamoja","Kotido","Rengen Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Karamoja","Nabilatuk","Lolachat Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Karamoja","Nabilatuk","Nabilatuk Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Karamoja","Napak","Lorengechora Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Karamoja","Napak","St. Kizito Matany Hospital","Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Acholi","Agago","Lira Kato Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Acholi","Agago","Patongo Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Acholi","Gulu","Awach Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Acholi","Gulu City","TASO Gulu","Clinic / NGO",1,"Not started",[12,12,35,5],[0,0,0,0]],["Acholi","Lamwo","Akworo Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["Acholi","Nwoya","Anaka General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Acholi","Omoro","Lapainat Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bugisu","Bulambuli","Gamatimbei Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bugisu","Bulambuli","Muyembe Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bugisu","Manafwa","Bubulo Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bugisu","Mbale","Bunapongo Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bugisu","Mbale City","Mbale Regional Referral Hospital","Regional Referral Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bugisu","Sironko","Budadiri Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bugisu","Sironko","Sironko Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Teso","Amuria","Amuria General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Teso","Kaberamaido","Kobulubulu Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Teso","Kalaki","Kalaki Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Teso","Kumi","Atutur General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Teso","Kumi","Kanyum Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Teso","Serere","Serere Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Teso","Soroti City","TASO Soroti","Clinic / NGO",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bukedi","Busia","Busia Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bukedi","Busia","Masafu General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bukedi","Busia","Mbehenyi Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bukedi","Butebo","Butebo Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bukedi","Tororo","Nagongera Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bukedi","Tororo","Poyameri Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bukedi","Tororo","Tororo General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kigezi","Kabale","Kabale Regional Referral Hospital","Regional Referral Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kigezi","Kabale","Kamuganguzi Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kigezi","Kabale","Kamukira Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kigezi","Kanungu","Kihihi Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kigezi","Kisoro","Kisoro General Hospital","General Hospital",0,"Not started",[12,12,35,5],[0,0,0,0]],["Kigezi","Rubanda","Ikumba Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kigezi","Rukungiri","Kebisoni Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]]];
-// Sample profile: filled once interviews are recorded. Each entry: {dimension, category, n, planned?}
-const PROFILE = [];
+// Live figures come from data/summary.json, refreshed from KoboToolbox by a scheduled GitHub job.
+const CODE_TO_UNIT = {"1005":"Kimengo Health Centre III","1010":"Kinoni Health Centre IV","1039":"Kisenyi Health Centre IV","1049":"Kisoro General Hospital","1051":"Kisuba Health Centre III","1054":"Kiswa Health Centre III","1063":"Kitebi Health Centre III","108":"Apac General Hospital","1097":"Koboko General Hospital","1100":"Kobulubulu Health Centre III","1117":"Kotido General Hospital","1183":"Kyetume CBHC Health Centre IV","1198":"Lapainat Health Centre III","1210":"Lira Kato Health Centre III","1213":"Lira Regional Referral Hospital","1228":"Lolachat Health Centre III","1234":"Lorengechora Health Centre III","1242":"Lubaga Hospital","1307":"Mahyoro Health Centre III","1330":"Maratatu B Health Centre III","1336":"Masafu General Hospital","134":"Arua Regional Referral Hospital","1350":"Mateete Health Centre III","1361":"Mbale Regional Referral Hospital","1365":"Mbarara Regional Referral Hospital","1367":"Mbehenyi Health Centre III","1377":"Mengo Hospital","1393":"Mityana General Hospital","148":"Atutur General Hospital","1484":"Muyembe Health Centre IV","1498":"Nabilatuk Health Centre IV","1518":"Nagongera Health Centre IV","152":"Awach Health Centre IV","1582":"Nanywa Health Centre III","1589":"Nawampiti (Bukamba) Health Centre III","1599":"Ndeija Health Centre III","1600":"Ndejje Health Centre IV","1606":"Ngando Health Centre III","1630":"Nkozi Hospital","1764":"Orum Health Centre IV","177":"Barapwo Health Centre III","1805":"Palorinya Health Centre III","1811":"Panyadoli Health Centre IV","1819":"Patongo Health Centre IV","1830":"Poyameri Health Centre III","1847":"Rengen Health Centre III","1855":"Rubaya Health Centre III","1859":"Rubondo Health Centre II","1867":"Rugashari Health Centre III","1932":"Serere Health Centre IV","1942":"Sironko Health Centre III","1989":"St. Kizito Matany Hospital","203":"Bira Health Centre III","2030":"TASO Gulu","2038":"TASO Soroti","2051":"Tororo General Hospital","2084":"Walukuba Health Centre IV","2101":"Yayari Health Centre III","2107":"Yumbe Health Centre IV","228":"Bubulo Health Centre IV","231":"Budadiri Health Centre IV","254":"Bugembe Health Centre IV","257":"Bugiri General Hospital","281":"Bujubuli Health Centre IV","365":"Bunapongo Health Centre III","368":"Bundibugyo General Hospital","394":"Busembatya Health Centre III","407":"Busia Health Centre IV","428":"Butebo Health Centre IV","444":"Buvuma Health Centre IV","457":"Buwooya Health Centre III","478":"Bwikara Health Centre III","496":"China Uganda Friendship (Naguru) Regional Referral Hospital","503":"Curube Health Centre III","522":"Dr.Charles Furthing Clinic","560":"Gamatimbei Health Centre III","570":"Goli Health Centre IV","588":"Hoima Regional Referral Hospital","59":"Akworo Health Centre III","590":"Holy Cross Orthodox Mission Namungoona Hospital","603":"Iceme Health Centre III (Iceme Town Council)","608":"Iganga Town Council Health Centre III","617":"Ikonia Health Centre III","618":"Ikumba Health Centre III","631":"Ishongororo Health Centre IV","634":"Itojo General Hospital","659":"Kabale Regional Referral Hospital","663":"Kabanga Health Centre III","664":"Kabarole COU Hospital","680":"Kabubbu Health Centre IV","70":"Alito Health Centre III","703":"Kagadi General Hospital","704":"Kagando Hospital","747":"Kalaki Health Centre IV","75":"Alustin Health Centre III","758":"Kalisizo General Hospital","760":"Kalonga Health Centre III","780":"Kamuganguzi Health Centre III","782":"Kamukira Health Centre IV","784":"Kamuli General Hospital","808":"Kanyum Health Centre III","842":"Kasanje Health Centre III","849":"Kasenda Health Centre III","887":"Kathile Health Centre III","895":"Katooke Health Centre III","90":"Amugu Health Centre III","91":"Amuria General Hospital","927":"Kebisoni Health Centre IV","94":"Anaka General Hospital","945":"Kiboga General Hospital","978":"Kihihi Health Centre IV","995":"Kikolimbo Health Centre III"};
+const LABELS = {"pwtb":{"Sex":{"female":"Female","male":"Male","transgender":"Transgender","other":"Other"},"Age group":{"18_24":"18-24","25_44":"25-44","45_64":"45-64","65_plus":"65 or older"},"Residence":{"urban":"Urban","peri_urban":"Peri-urban","rural":"Rural","refugee_settlement":"Refugee settlement","other":"Other"},"Type of TB":{"pulm":"Pulmonary TB","mdr":"Multidrug-Resistant TB","xdr":"Extensively Drug-Resistant TB","extra":"Extrapulmonary TB","dk":"Don't know"}},"fam":{"Sex":{"female":"Female","male":"Male","transgender":"Transgender","other":"Other"},"Age group":{"18_24":"18-24","25_44":"25-44","45_64":"45-64","65_plus":"65 or older"},"Residence":{"urban":"Urban","peri_urban":"Peri-urban","rural":"Rural","refugee_settlement":"Refugee settlement","other":"Other"},"Relationship":{"spouse":"Spouse/partner","parent":"Parent","grandparent":"Grandparent","child":"Child","grandchild":"Grandchild","sibling":"Sibling","other_relative":"Other relative"}},"com":{"Sex":{"female":"Female","male":"Male","transgender":"Transgender","other":"Other","prefer_not_to_answer":"Prefer not to answer"},"Age group":{"18_24":"18-24","25_44":"25-44","45_64":"45-64","65_plus":"65 or older"},"Residence":{"urban":"Urban","peri_urban":"Peri-urban","rural":"Rural"}},"hw":{"Sex":{"female":"Female","male":"Male","transgender":"Transgender","other":"Other"},"Age group":{"18_24":"18-24","25_44":"25-44","45_64":"45-64","65_plus":"65 or older"},"Cadre":{"1":"Medical officer/doctor","2":"Clinical officer","3":"Nurse","4":"Midwife","5":"Laboratory staff","6":"Pharmacy staff","7":"Counsellor","8":"TB focal person","9":"VHT/community-linked worker","10":"Records/data staff","11":"Other"}}};
+let SUMMARY = null;
 const UPDATES = [
   {date: '2026-12-07', text: 'Site launched with the sampling frame of 112 TB units, research assistant coverage and respondent-group quotas. Fieldwork not yet started.'},
-  {date: '2026-12-07', text: 'Added progress by respondent group, sample profile (with small-cell suppression), methods, indicator definitions and a downloadable totals file.'}
+  {date: '2026-12-07', text: 'Added progress by respondent group, sample profile (with small-cell suppression), methods, indicator definitions and a downloadable totals file.'},
+  {date: '2026-12-07', text: 'Connected to the four field questionnaires (Appendices I-IV): progress, timeline, response, data quality and sample profile now update automatically from KoboToolbox every 6 hours.'}
 ];
 
-const UNITS = UNITS_RAW.map(r => ({region: r[0], district: r[1], unit: r[2], level: r[3], ra: r[4] === 1, status: r[5] || 'Not started', target: r[6], done: r[7]}));
+let UNITS = UNITS_RAW.map(r => ({region: r[0], district: r[1], unit: r[2], level: r[3], ra: r[4] === 1, status: r[5] || 'Not started', target: r[6], done: r[7]}));
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const fmt = v => Number(v).toLocaleString('en-GB');
 const pct = (d, t) => t ? Math.round(100 * d / t) + '%' : '—';
 const sum = a => a.reduce((s, x) => s + x, 0);
 const bar = (w, color) => { const t = el('div', 'track'); const f = el('div', 'fill'); f.style.width = Math.max(0, Math.min(1, w)) * 100 + '%'; f.style.background = color; t.appendChild(f); return t; };
-const dateText = new Date(SNAPSHOT_DATE + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+let dateText = new Date(SNAPSHOT_DATE + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
 
 function render() {
   const T = sum(UNITS.map(u => sum(u.target))), D = sum(UNITS.map(u => sum(u.done)));
@@ -248,22 +269,59 @@ function render() {
     sb.appendChild(row);
   });
 
-  // Sample profile
-  const pb = $('profileBody'); pb.replaceChildren();
-  if (!PROFILE.length) {
-    pb.appendChild(el('p', 'empty', 'The profile of respondents (sex, age group, urban or rural residence, facility level and type of TB) will appear here once interviews are recorded.'));
-  } else {
-    const dims = [...new Set(PROFILE.map(p => p.dimension))];
-    dims.forEach(dim => {
+  // Sample profile (completed interviews only; groups under 5 suppressed)
+  const pp = $('profilePick'), pb = $('profileBody');
+  const groupsWithData = SUMMARY ? GROUPS.filter(g => SUMMARY.groups[g.key] && SUMMARY.groups[g.key].completed > 0) : [];
+  pp.replaceChildren(...groupsWithData.map(g => new Option(g.label, g.key)));
+  pp.hidden = !groupsWithData.length;
+  if (groupsWithData.length && !groupsWithData.some(g => g.key === pp.value)) pp.value = groupsWithData[0].key;
+  const drawProfile = () => {
+    pb.replaceChildren();
+    if (!groupsWithData.length) { pb.appendChild(el('p', 'empty', 'The profile of respondents (sex, age group, residence, type of TB, relationship or cadre) will appear here once interviews are recorded.')); return; }
+    const g = SUMMARY.groups[pp.value]; if (!g) return;
+    const dimOrder = Object.keys(LABELS[pp.value] || {}).filter(d => d in g.profile).concat(Object.keys(g.profile).filter(d => !((LABELS[pp.value] || {})[d])));
+    dimOrder.map(d => [d, g.profile[d]]).forEach(([dim, counts]) => {
       pb.appendChild(el('h3', '', dim));
-      const rows = PROFILE.filter(p => p.dimension === dim), total = sum(rows.map(p => p.n));
-      rows.forEach(p => {
-        const small = p.n > 0 && p.n < 5;
-        const row = el('div', 'row'); row.append(el('div', '', p.category), bar(small ? 0 : total ? p.n / total : 0, 'var(--accent)'), el('div', 'val', small ? '<5' : fmt(p.n) + ' (' + pct(p.n, total) + ')'));
+      const total = sum(Object.values(counts));
+      const names = (LABELS[pp.value] || {})[dim] || {};
+      const order = Object.keys(names).concat(Object.keys(counts).filter(k => !(k in names)));
+      order.filter(k => counts[k]).forEach(k => {
+        const n = counts[k], small = n < 5;
+        const label = names[k] || (k === 'not_recorded' ? 'Not recorded' : k);
+        const row = el('div', 'row'); row.append(el('div', '', label), bar(small ? 0 : n / total, 'var(--accent)'), el('div', 'val', small ? '<5' : fmt(n) + ' (' + pct(n, total) + ')'));
         pb.appendChild(row);
       });
     });
+  };
+  pp.onchange = drawProfile; drawProfile();
+
+  // Timeline
+  const tlb = $('timelineBody'); tlb.replaceChildren();
+  const days = {};
+  if (SUMMARY) GROUPS.forEach(g => { const s = SUMMARY.groups[g.key]; if (s) Object.entries(s.by_day).forEach(([d, n]) => { days[d] = (days[d] || 0) + n; }); });
+  const dlist = Object.keys(days).sort();
+  if (!dlist.length) tlb.appendChild(el('p', 'empty', 'Daily progress will appear here once completed interviews are received from the field.'));
+  else {
+    const max = Math.max(...dlist.map(d => days[d])); let run = 0;
+    dlist.forEach(d => { run += days[d]; const row = el('div', 'row'); row.append(el('div', '', new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'})), bar(days[d] / max, 'var(--accent)'), el('div', 'val', fmt(days[d]) + ' · total ' + fmt(run) + ' (' + pct(run, T) + ')')); tlb.appendChild(row); });
   }
+
+  // Data quality
+  const qr = $('qualityRows'); qr.replaceChildren();
+  if (!SUMMARY) { const tr = el('tr'); const td = el('td', 'empty', 'Response and quality indicators will appear here once questionnaires are submitted.'); td.colSpan = 11; tr.appendChild(td); qr.appendChild(tr); }
+  else GROUPS.forEach(g => {
+    const s = SUMMARY.groups[g.key]; const tr = el('tr'); tr.appendChild(el('td', '', g.label));
+    if (!s) { const td = el('td', 'empty', 'No data yet'); td.colSpan = 10; tr.appendChild(td); qr.appendChild(tr); return; }
+    const st = s.status, q = s.quality;
+    const notReached = (st.not_reached || 0) + (st.household_not_interviewed || 0) + (st.selected_adult_absent || 0);
+    tr.append(el('td', 'num', fmt(s.submissions)), el('td', 'num', fmt(s.completed)), el('td', 'num', pct(s.completed, s.submissions)),
+      el('td', 'num', fmt(st.refused || 0)), el('td', 'num', fmt(st.ineligible || 0)), el('td', 'num', fmt(notReached)),
+      el('td', 'num', q.median_minutes == null ? '—' : String(q.median_minutes)),
+      el('td', 'num' + (q.short_interviews ? ' warn' : ''), fmt(q.short_interviews)),
+      el('td', 'num', pct(q.with_gps, s.completed)),
+      el('td', 'num' + (q.duplicate_ids ? ' bad' : ''), fmt(q.duplicate_ids)));
+    qr.appendChild(tr);
+  });
 
   // Units table
   const pick = $('pick'); regions.forEach(r => pick.appendChild(new Option(r, r)));
@@ -299,7 +357,30 @@ function render() {
   };
 }
 
-try { render(); } catch (e) { const er = $('error'); er.hidden = false; er.textContent = 'The figures could not be shown (' + e.message + ').'; }
+function applySummary(s) {
+  SUMMARY = s;
+  const byName = new Map(UNITS.map(u => [u.unit, u]));
+  GROUPS.forEach((g, i) => {
+    const grp = s.groups[g.key]; if (!grp) return;
+    Object.entries(grp.done_by_unit).forEach(([code, n]) => { const u = byName.get(CODE_TO_UNIT[code]); if (u) u.done[i] = n; });
+  });
+  UNITS.forEach(u => {
+    if (u.status !== 'Not started') return;
+    const any = sum(u.done) > 0, full = u.done.every((d, i) => d >= u.target[i]);
+    if (full) u.status = 'Complete'; else if (any) u.status = 'In field';
+  });
+  const t = new Date(s.generated_at);
+  dateText = t.toLocaleString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Kampala'}) + ' (Kampala time)';
+  $('srcnote').textContent = ', updated automatically from the field questionnaires';
+}
+function boot() {
+  try { render(); } catch (e) { const er = $('error'); er.hidden = false; er.textContent = 'The figures could not be shown (' + e.message + ').'; }
+}
+fetch('data/summary.json?t=' + Date.now(), {cache: 'no-store'})
+  .then(r => r.ok ? r.json() : null)
+  .then(s => { if (s && s.groups && Object.keys(s.groups).length) applySummary(s); })
+  .catch(() => {})
+  .finally(boot);
 </script>
 </body>
 </html>
