@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TB Stigma Assessment Uganda: Fieldwork Progress</title>
+<title>National TB Stigma Assessment, Uganda · Fieldwork Progress</title>
 <meta name="description" content="Fieldwork progress for Uganda's national TB Stigma Assessment (MoH/NTLP). Totals only, no personal data.">
 <style>
   :root{--bg:#f6f7f9;--panel:#fff;--fg:#1d2433;--muted:#5b6578;--line:#e2e6ec;--accent:#1f3864;--accent2:#4a90c2;--bad:#b42318;--ok:#067647;--warn:#b54708;--note:#fff8e6}
@@ -69,18 +69,61 @@
     @page{size:A4;margin:14mm 12mm}
   }
   .printonly{display:none}
+
+  /* ---- professional layout ---- */
+  :root{--brand:#0f2a4a;--brand2:#1b4f8a;--gold:#c8a24a}
+  body{font-size:15px}
+  .mast{background:linear-gradient(135deg,var(--brand) 0%,var(--brand2) 100%);color:#fff}
+  .mast .in{max-width:1180px;margin:0 auto;padding:28px 16px 26px}
+  .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin:0 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .eyebrow .bar{width:28px;height:3px;background:var(--gold);border-radius:2px;display:inline-block}
+  .mast h1{font-size:30px;line-height:1.2;color:#fff;font-weight:650;margin:0}
+  .mast .lead{color:#dfe8f4;font-size:16px;margin:10px 0 0;max-width:780px}
+  .mast .meta{color:#c4d3e6;font-size:13px;margin:6px 0 0}
+  .mast .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+  .mast button{background:#fff;color:var(--brand);border-color:#fff;font-weight:600}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 10px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+  .chip i{width:8px;height:8px;border-radius:50%;background:#47cd89;display:inline-block}
+  .navbar{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .navbar nav{max-width:1180px;margin:0 auto;padding:0 16px;gap:4px;flex-wrap:nowrap;overflow-x:auto;margin-top:0}
+  .navbar nav a{padding:11px 10px;white-space:nowrap;color:var(--muted);font-weight:500;border-bottom:2px solid transparent}
+  .navbar nav a:hover{color:var(--accent);border-bottom-color:var(--accent);text-decoration:none}
+  .wrap{padding-top:8px}
+  section{scroll-margin-top:56px}
+  .tiles .card{border-top:3px solid var(--brand2);box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .card{border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  h2{font-size:19px;font-weight:650;color:var(--accent);padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+  .tn{color:var(--accent)}
+  .site-foot{background:var(--panel);border-top:1px solid var(--line);margin-top:32px}
+  .site-foot .in{max-width:1180px;margin:0 auto;padding:22px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;font-size:13px;color:var(--muted)}
+  .site-foot h4{margin:0 0 6px;font-size:13px;color:var(--fg)}
+  .site-foot p{margin:0}
+  .site-foot .base{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;font-size:12px}
+  @media (max-width:600px){.mast h1{font-size:23px}}
+  @media print{
+    .mast{background:none!important;color:#000}
+    .mast .in{padding:0 0 8px}
+    .mast h1,.mast .lead,.mast .meta,.eyebrow{color:#000!important}
+    .navbar,.mast .actions,.chip{display:none!important}
+    .site-foot{border-top:1px solid #ccc;margin-top:10px}
+    .site-foot .in{padding:8px 0}
+    h2{color:#000}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>TB Stigma Assessment, Uganda: Fieldwork Progress</h1>
+<header class="mast">
+  <div class="in">
+    <p class="eyebrow"><span class="bar"></span>Ministry of Health · National TB and Leprosy Programme</p>
+    <h1>National TB Stigma Assessment, Uganda</h1>
     <p class="printonly" style="font-size:13px;margin:4px 0 0"><strong>Fieldwork progress report</strong> · prepared from the public tracker at odoema.github.io/tb-stigma-progress</p>
-    <div class="noprint" style="margin-top:12px"><button id="printBtn" type="button">Print progress report</button></div>
     <p class="lead" id="lead">Loading…</p>
     <p class="meta">Ministry of Health / National TB and Leprosy Programme (NTLP), with technical support from Abnest Consultancy Uganda. Figures as of <strong id="asof">—</strong><span id="srcnote"></span>.</p>
-    <nav aria-label="Sections"><a href="#overview">Overview</a><a href="#groups">Respondent groups</a><a href="#timeline">Timeline</a><a href="#quality">Data quality</a><a href="#regions">Regions</a><a href="#profile">Sample profile</a><a href="#units">TB units</a><a href="#methods">Methods</a><a href="#updates">Updates and data</a></nav>
-  </header>
+    <div class="actions noprint"><button id="printBtn" type="button">Print progress report</button><span class="chip"><i></i>Totals only · no personal data</span></div>
+  </div>
+</header>
+<div class="navbar noprint"><nav aria-label="Sections"><a href="#overview">Overview</a><a href="#groups">Respondent groups</a><a href="#timeline">Timeline</a><a href="#quality">Data quality</a><a href="#regions">Regions</a><a href="#profile">Sample profile</a><a href="#units">TB units</a><a href="#methods">Methods</a><a href="#updates">Updates and data</a></nav></div>
+<div class="wrap">
 
   <div id="error" class="err" hidden></div>
 
@@ -200,8 +243,17 @@
     <ul id="log" style="font-size:14px;padding-left:20px;margin:6px 0"></ul>
   </section>
 
-  <footer>Figures as of <span id="asof2">—</span>. Published by the study's monitoring and evaluation team.</footer>
+
 </div>
+
+<footer class="site-foot">
+  <div class="in">
+    <div><h4>About this tracker</h4><p>Fieldwork progress for the National TB Stigma Assessment, led by the Ministry of Health (NTLP) with technical support from Abnest Consultancy Uganda.</p></div>
+    <div><h4>Data and privacy</h4><p>Counts are updated automatically from the field questionnaires. The site shows totals only: no names, contacts, locations of respondents or study findings.</p></div>
+    <div><h4>Published by</h4><p>The study's monitoring and evaluation team. Findings will be released only after analysis and clearance by the Ministry of Health.</p></div>
+    <div class="base">Figures as of <span id="asof2">—</span>.</div>
+  </div>
+</footer>
 
 <script>
 // ---- Totals-only snapshot (no personal data). Updated by the study M&E team. ----
