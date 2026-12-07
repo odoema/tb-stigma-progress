@@ -2,7 +2,7 @@ name: Refresh figures from KoboToolbox
 
 on:
   schedule:
-    - cron: "17 */6 * * *"   # every 6 hours
+    - cron: "*/30 * * * *"   # every 30 minutes
   workflow_dispatch:          # "Run workflow" button for an immediate refresh
 
 permissions:
