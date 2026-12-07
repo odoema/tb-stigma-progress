@@ -4,39 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TB Stigma Assessment Uganda: Fieldwork Progress</title>
+<meta name="description" content="Fieldwork progress for Uganda's national TB Stigma Assessment (MoH/NTLP). Totals only, no personal data.">
 <style>
-  :root{--bg:#f6f7f9;--panel:#fff;--fg:#1d2433;--muted:#5b6578;--line:#e2e6ec;--accent:#1f3864;--accent2:#4a90c2;--bad:#b42318;--ok:#067647;--warn:#b54708}
-  @media (prefers-color-scheme: dark){:root{--bg:#12161d;--panel:#1a2029;--fg:#e8ebf0;--muted:#9aa4b5;--line:#2c3542;--accent:#7fa7e0;--accent2:#5fb3d9;--bad:#f97066;--ok:#47cd89;--warn:#fdb022}}
+  :root{--bg:#f6f7f9;--panel:#fff;--fg:#1d2433;--muted:#5b6578;--line:#e2e6ec;--accent:#1f3864;--accent2:#4a90c2;--bad:#b42318;--ok:#067647;--warn:#b54708;--note:#fff8e6}
+  @media (prefers-color-scheme: dark){:root{--bg:#12161d;--panel:#1a2029;--fg:#e8ebf0;--muted:#9aa4b5;--line:#2c3542;--accent:#7fa7e0;--accent2:#5fb3d9;--bad:#f97066;--ok:#47cd89;--warn:#fdb022;--note:#2a2617}}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   .wrap{max-width:1180px;margin:0 auto;padding:24px 16px 48px}
   h1{font-size:28px;margin:0;font-weight:600}
-  .lead{color:var(--muted);margin:6px 0 0}
+  nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:12px 0 0}
+  nav a{color:var(--accent);text-decoration:none}
+  nav a:hover{text-decoration:underline}
+  .lead{color:var(--muted);margin:8px 0 0}
   .meta{color:var(--muted);font-size:13px;margin-top:4px}
   .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:24px 0}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
   .tl{font-size:13px;color:var(--muted)}
   .tn{font-size:30px;font-weight:600;margin:4px 0;font-variant-numeric:tabular-nums}
   .tnote{font-size:13px;color:var(--muted)}
   h2{font-size:18px;margin:0 0 4px}
+  h3{font-size:15px;margin:18px 0 6px}
   .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
-  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:16px}
-  .row{display:grid;grid-template-columns:minmax(100px,30%) 1fr auto;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+  .grid2 .card{margin-bottom:0}
+  .gap{height:16px}
+  .row{display:grid;grid-template-columns:minmax(100px,32%) 1fr auto;gap:10px;align-items:center;font-size:13px;margin:7px 0}
   .track{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
   .fill{height:100%;border-radius:4px}
   .val{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .legend{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .legend{display:flex;gap:14px;font-size:13px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
   .dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
   .tw{overflow:auto;max-height:520px}
   table{width:100%;border-collapse:collapse;font-size:13px}
-  th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:7px 8px;position:sticky;top:0;background:var(--panel)}
+  th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:7px 8px;position:sticky;top:0;background:var(--panel);vertical-align:bottom}
   td{border-bottom:1px solid var(--line);padding:7px 8px}
-  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .pill{display:inline-block;padding:1px 9px;border-radius:10px;border:1px solid var(--line);font-size:12px}
   .bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--warn)}
-  select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+  select,button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+  button{cursor:pointer;color:var(--accent);border-color:var(--accent)}
   .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .notice{background:var(--note);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;margin:10px 0}
   .err{background:var(--panel);border:1px solid var(--bad);color:var(--bad);border-radius:10px;padding:14px;margin:16px 0}
+  .methods p,.methods li{font-size:14px}
+  .methods ul{padding-left:20px;margin:6px 0}
+  dl{display:grid;grid-template-columns:minmax(150px,max-content) 1fr;gap:6px 16px;font-size:14px;margin:6px 0}
+  dt{color:var(--muted)}
+  dd{margin:0}
+  .empty{color:var(--muted);font-size:14px;padding:18px 0}
   footer{color:var(--muted);font-size:12px;margin-top:28px}
 </style>
 </head>
@@ -45,33 +60,57 @@
   <header>
     <h1>TB Stigma Assessment, Uganda: Fieldwork Progress</h1>
     <p class="lead" id="lead">Loading…</p>
-    <p class="meta">Ministry of Health / NTLP, with technical support from Abnest Consultancy Uganda. Figures are updated by the study's M&E team as fieldwork reports come in.</p>
+    <p class="meta">Ministry of Health / National TB and Leprosy Programme (NTLP), with technical support from Abnest Consultancy Uganda. Figures as of <strong id="asof">—</strong>.</p>
+    <nav aria-label="Sections"><a href="#overview">Overview</a><a href="#groups">Respondent groups</a><a href="#regions">Regions</a><a href="#profile">Sample profile</a><a href="#units">TB units</a><a href="#methods">Methods</a><a href="#updates">Updates and data</a></nav>
   </header>
 
   <div id="error" class="err" hidden></div>
 
-  <section class="tiles">
+  <section id="overview" class="tiles">
     <div class="card"><div class="tl">TB units in the sample</div><div class="tn" id="k-units">—</div><div class="tnote">Across <span id="k-regions">—</span> MoH regions</div></div>
     <div class="card"><div class="tl">Units with a research assistant</div><div class="tn" id="k-ra">—</div><div class="tnote"><span id="k-nora">—</span> still to be assigned</div></div>
     <div class="card"><div class="tl">Interviews completed</div><div class="tn" id="k-pct">—</div><div class="tnote"><span id="k-done">—</span> of <span id="k-target">—</span> planned</div></div>
     <div class="card"><div class="tl">Units complete</div><div class="tn" id="k-complete">—</div><div class="tnote"><span id="k-active">—</span> in the field or mop-up</div></div>
   </section>
 
-  <section class="grid2">
-    <div class="card">
-      <h2>Progress by region</h2>
-      <p class="sub">Interviews completed against plan, and units with a research assistant</p>
-      <div class="legend"><span><span class="dot" style="background:var(--accent)"></span>Interviews done</span><span><span class="dot" style="background:var(--accent2)"></span>Units with RA</span></div>
-      <div id="regions"></div>
-    </div>
-    <div class="card">
-      <h2>Unit status</h2>
-      <p class="sub">Where each of the sampled TB units stands</p>
-      <div id="status"></div>
+  <section id="groups" class="card">
+    <h2>Progress by respondent group</h2>
+    <p class="sub">Each respondent group has its own quota per TB unit. A unit is only complete when every group is complete.</p>
+    <div id="groupBars"></div>
+    <div class="notice" id="familyNote">The family-member quota is shown as <strong>12 per unit</strong>, as in the unit list. A note on the same list gives 9 per unit; the figure will be updated once the study leads confirm it.</div>
+    <h3>By region</h3>
+    <p class="sub">Interviews completed out of planned, for each group</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Region</th><th class="num">Units</th><th class="num">People with TB</th><th class="num">Family members</th><th class="num">Community adults</th><th class="num">Health workers</th><th class="num">All groups</th></tr></thead>
+        <tbody id="groupTable"></tbody>
+      </table>
     </div>
   </section>
 
-  <section class="card">
+  <section id="regions" class="grid2">
+    <div class="card">
+      <h2>Progress by region</h2>
+      <p class="sub">Interviews completed against plan, and units with a research assistant. Regions with the fewest RAs are at the top.</p>
+      <div class="legend"><span><span class="dot" style="background:var(--accent)"></span>Interviews done</span><span><span class="dot" style="background:var(--accent2)"></span>Units with RA</span></div>
+      <div id="regionBars"></div>
+    </div>
+    <div class="card">
+      <h2>Unit status</h2>
+      <p class="sub">Where each of the sampled TB units stands in its 8-day fieldwork cycle</p>
+      <div id="statusBars"></div>
+    </div>
+  </section>
+  <div class="gap"></div>
+
+  <section id="profile" class="card">
+    <h2>Sample profile</h2>
+    <p class="sub">Who has been interviewed, compared with the sampling plan, so gaps can be corrected during fieldwork.</p>
+    <div id="profileBody"></div>
+    <p class="sub" style="margin:10px 0 0">To protect confidentiality, any group with fewer than 5 respondents is shown as "&lt;5" and no breakdown is given below region level.</p>
+  </section>
+
+  <section id="units" class="card">
     <h2>All TB units</h2>
     <div class="toolbar">
       <select id="pick" aria-label="Region"><option value="">All regions</option></select>
@@ -80,110 +119,187 @@
     <div class="tw">
       <table>
         <thead><tr><th>TB unit</th><th>District</th><th>Region</th><th>Level</th><th>RA assigned</th><th>Status</th><th class="num">Done</th><th class="num">Planned</th></tr></thead>
-        <tbody id="units"></tbody>
+        <tbody id="unitRows"></tbody>
       </table>
     </div>
   </section>
 
-  <footer>No names, phone numbers or other personal details are published on this page. <span id="stamp"></span></footer>
+  <section id="methods" class="card methods">
+    <h2>Methods</h2>
+    <dl>
+      <dt>Study</dt><dd>National TB Stigma Assessment, Uganda</dd>
+      <dt>Lead</dt><dd>Ministry of Health, National TB and Leprosy Programme (NTLP)</dd>
+      <dt>Technical support</dt><dd>Abnest Consultancy Uganda</dd>
+      <dt>MoH authorisation</dt><dd>Letter ref. ADM:80/105/01, 3 November 2026</dd>
+      <dt>Ethics approval</dt><dd id="ethics">Reference to be added</dd>
+      <dt>Data collection</dt><dd>Electronic questionnaires on KoboToolbox, administered by trained research assistants</dd>
+    </dl>
+
+    <h3>Purpose</h3>
+    <p>To assess TB-related stigma as experienced and observed by people with TB, their family members, community members and health workers, to inform the national TB response.</p>
+
+    <h3>Sample</h3>
+    <p><span id="m-units">—</span> TB units (diagnostic and treatment units) across <span id="m-regions">—</span> Ministry of Health regions, ranging from Health Centre II to Regional Referral Hospitals, clinics and NGO sites. At each unit, research assistants aim to interview:</p>
+    <ul id="quotaList"></ul>
+    <p>All respondents are adults aged 18 or older. Interviews with people with TB include the unit's MDR-TB patient where one is in care.</p>
+
+    <h3>Fieldwork</h3>
+    <p>Each unit follows an 8-day cycle: district entry, the costing tool, health worker interviews and a key informant interview (day 1); community household interviews and focus group discussions (days 2, 5 and 6); patient and caregiver interviews and in-depth interviews (days 3 and 4); mop-up (day 7); and return (day 8).</p>
+
+    <h3>Indicator definitions</h3>
+    <ul>
+      <li><strong>Interviews completed:</strong> completed questionnaires reported for all four respondent groups, divided by the planned number.</li>
+      <li><strong>Units with a research assistant:</strong> sampled TB units with at least one research assistant assigned.</li>
+      <li><strong>Unit status:</strong> Not started; Entry done (day 1 complete); In field; Mop-up; Complete (all quotas met); On hold.</li>
+    </ul>
+
+    <h3>What this site does not show</h3>
+    <p>No names, phone numbers or other personal details of research assistants or respondents. No study findings: results will be released only after analysis and clearance by the Ministry of Health.</p>
+  </section>
+
+  <section id="updates" class="card">
+    <h2>Updates and data</h2>
+    <div class="toolbar"><button id="dl" type="button">Download totals (CSV)</button><span class="sub" style="margin:0">One row per TB unit: region, district, unit, level, RA assigned, status, and interviews done and planned for each respondent group.</span></div>
+    <h3>Update log</h3>
+    <ul id="log" style="font-size:14px;padding-left:20px;margin:6px 0"></ul>
+  </section>
+
+  <footer>Figures as of <span id="asof2">—</span>. Published by the study's monitoring and evaluation team.</footer>
 </div>
 
 <script>
-// Snapshot of the totals-only figures (no personal data). Updated by the study M&E team.
+// ---- Totals-only snapshot (no personal data). Updated by the study M&E team. ----
 const SNAPSHOT_DATE = '2026-12-07';
-const UNITS = [{"Region": "South Buganda", "District": "Butambala", "TB unit": "Ngando Health Centre III", "Facility level": "HC III", "RA assigned": "No", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "South Buganda", "District": "Kyotera", "TB unit": "Kalisizo General Hospital", "Facility level": "General Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "South Buganda", "District": "Lwengo", "TB unit": "Nanywa Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "South Buganda", "District": "Mpigi", "TB unit": "Nkozi Hospital", "Facility level": "Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "South Buganda", "District": "Sembabule", "TB unit": "Mateete Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "South Buganda", "District": "Wakiso", "TB unit": "Kabubbu Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "South Buganda", "District": "Wakiso", "TB unit": "Kasanje Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "South Buganda", "District": "Wakiso", "TB unit": "Ndejje Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "North Buganda", "District": "Buvuma", "TB unit": "Buvuma Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "North Buganda", "District": "Buvuma", "TB unit": "Buwooya Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "North Buganda", "District": "Kiboga", "TB unit": "Kiboga General Hospital", "Facility level": "General Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "North Buganda", "District": "Kyankwanzi", "TB unit": "Kikolimbo Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "North Buganda", "District": "Mityana", "TB unit": "Mityana General Hospital", "Facility level": "General Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "North Buganda", "District": "Mubende", "TB unit": "Kalonga Health Centre III", "Facility level": "HC III", "RA assigned": "No", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "North Buganda", "District": "Mukono", "TB unit": "Kabanga Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "North Buganda", "District": "Mukono", "TB unit": "Kyetume CBHC Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Kampala", "District": "Kampala", "TB unit": "China Uganda Friendship (Naguru) Regional Referral Hospital", "Facility level": "Regional Referral Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Kampala", "District": "Kampala", "TB unit": "Dr.Charles Furthing Clinic", "Facility level": "Clinic / NGO", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Kampala", "District": "Kampala", "TB unit": "Holy Cross Orthodox Mission Namungoona Hospital", "Facility level": "Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Kampala", "District": "Kampala", "TB unit": "Kisenyi Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Kampala", "District": "Kampala", "TB unit": "Kiswa Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Kampala", "District": "Kampala", "TB unit": "Kitebi Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Kampala", "District": "Kampala", "TB unit": "Lubaga Hospital", "Facility level": "Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Kampala", "District": "Kampala", "TB unit": "Mengo Hospital", "Facility level": "Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bunyoro", "District": "Hoima City", "TB unit": "Hoima Regional Referral Hospital", "Facility level": "Regional Referral Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bunyoro", "District": "Kagadi", "TB unit": "Bwikara Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bunyoro", "District": "Kagadi", "TB unit": "Kagadi General Hospital", "Facility level": "General Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bunyoro", "District": "Kagadi", "TB unit": "Rugashari Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bunyoro", "District": "Kibaale", "TB unit": "Alustin Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bunyoro", "District": "Kikuube", "TB unit": "Maratatu B Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bunyoro", "District": "Kiryandongo", "TB unit": "Panyadoli Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bunyoro", "District": "Masindi", "TB unit": "Kimengo Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Tooro", "District": "Bundibugyo", "TB unit": "Bundibugyo General Hospital", "Facility level": "General Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Tooro", "District": "Bundibugyo", "TB unit": "Kisuba Health Centre III", "Facility level": "HC III", "RA assigned": "No", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Tooro", "District": "Fort Portal City", "TB unit": "Kabarole COU Hospital", "Facility level": "Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Tooro", "District": "Kabarole", "TB unit": "Kasenda Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Tooro", "District": "Kasese", "TB unit": "Kagando Hospital", "Facility level": "Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Tooro", "District": "Kitagwenda", "TB unit": "Mahyoro Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Tooro", "District": "Kyegegwa", "TB unit": "Bujubuli Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Tooro", "District": "Kyenjojo", "TB unit": "Katooke Health Centre III", "Facility level": "HC III", "RA assigned": "No", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Busoga", "District": "Bugiri", "TB unit": "Bugiri General Hospital", "Facility level": "General Hospital", "RA assigned": "No", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Busoga", "District": "Bugweri", "TB unit": "Busembatya Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Busoga", "District": "Iganga", "TB unit": "Iganga Town Council Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Busoga", "District": "Jinja City", "TB unit": "Bugembe Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Busoga", "District": "Jinja City", "TB unit": "Walukuba Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Busoga", "District": "Kaliro", "TB unit": "Nawampiti (Bukamba) Health Centre III", "Facility level": "HC III", "RA assigned": "No", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Busoga", "District": "Kamuli", "TB unit": "Kamuli General Hospital", "Facility level": "General Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Busoga", "District": "Luuka", "TB unit": "Ikonia Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "West Nile", "District": "Adjumani", "TB unit": "Bira Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "West Nile", "District": "Arua City", "TB unit": "Arua Regional Referral Hospital", "Facility level": "Regional Referral Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "West Nile", "District": "Koboko", "TB unit": "Koboko General Hospital", "Facility level": "General Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "West Nile", "District": "Maracha", "TB unit": "Curube Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "West Nile", "District": "Nebbi", "TB unit": "Goli Health Centre IV", "Facility level": "HC IV", "RA assigned": "No", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "West Nile", "District": "Obongi", "TB unit": "Palorinya Health Centre III", "Facility level": "HC III", "RA assigned": "No", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "West Nile", "District": "Yumbe", "TB unit": "Yayari Health Centre III", "Facility level": "HC III", "RA assigned": "No", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "West Nile", "District": "Yumbe", "TB unit": "Yumbe Health Centre IV", "Facility level": "HC IV", "RA assigned": "No", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Ankole", "District": "Ibanda", "TB unit": "Ishongororo Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Ankole", "District": "Isingiro", "TB unit": "Rubondo Health Centre II", "Facility level": "HC II", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Ankole", "District": "Mbarara", "TB unit": "Rubaya Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Ankole", "District": "Mbarara City", "TB unit": "Mbarara Regional Referral Hospital", "Facility level": "Regional Referral Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Ankole", "District": "Ntungamo", "TB unit": "Itojo General Hospital", "Facility level": "General Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Ankole", "District": "Rwampara", "TB unit": "Kinoni Health Centre IV", "Facility level": "HC IV", "RA assigned": "No", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Ankole", "District": "Rwampara", "TB unit": "Ndeija Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Lango", "District": "Alebtong", "TB unit": "Amugu Health Centre III", "Facility level": "HC III", "RA assigned": "No", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Lango", "District": "Apac", "TB unit": "Apac General Hospital", "Facility level": "General Hospital", "RA assigned": "No", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Lango", "District": "Kole", "TB unit": "Alito Health Centre III", "Facility level": "HC III", "RA assigned": "No", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Lango", "District": "Lira City", "TB unit": "Barapwo Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Lango", "District": "Lira City", "TB unit": "Lira Regional Referral Hospital", "Facility level": "Regional Referral Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Lango", "District": "Otuke", "TB unit": "Orum Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Lango", "District": "Oyam", "TB unit": "Iceme Health Centre III (Iceme Town Council)", "Facility level": "HC III", "RA assigned": "No", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Karamoja", "District": "Kaabong", "TB unit": "Kathile Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Karamoja", "District": "Kotido", "TB unit": "Kotido General Hospital", "Facility level": "General Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Karamoja", "District": "Kotido", "TB unit": "Rengen Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Karamoja", "District": "Nabilatuk", "TB unit": "Lolachat Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Karamoja", "District": "Nabilatuk", "TB unit": "Nabilatuk Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Karamoja", "District": "Napak", "TB unit": "Lorengechora Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Karamoja", "District": "Napak", "TB unit": "St. Kizito Matany Hospital", "Facility level": "Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Acholi", "District": "Agago", "TB unit": "Lira Kato Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Acholi", "District": "Agago", "TB unit": "Patongo Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Acholi", "District": "Gulu", "TB unit": "Awach Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Acholi", "District": "Gulu City", "TB unit": "TASO Gulu", "Facility level": "Clinic / NGO", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Acholi", "District": "Lamwo", "TB unit": "Akworo Health Centre III", "Facility level": "HC III", "RA assigned": "No", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Acholi", "District": "Nwoya", "TB unit": "Anaka General Hospital", "Facility level": "General Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Acholi", "District": "Omoro", "TB unit": "Lapainat Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bugisu", "District": "Bulambuli", "TB unit": "Gamatimbei Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bugisu", "District": "Bulambuli", "TB unit": "Muyembe Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bugisu", "District": "Manafwa", "TB unit": "Bubulo Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bugisu", "District": "Mbale", "TB unit": "Bunapongo Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bugisu", "District": "Mbale City", "TB unit": "Mbale Regional Referral Hospital", "Facility level": "Regional Referral Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bugisu", "District": "Sironko", "TB unit": "Budadiri Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bugisu", "District": "Sironko", "TB unit": "Sironko Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Teso", "District": "Amuria", "TB unit": "Amuria General Hospital", "Facility level": "General Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Teso", "District": "Kaberamaido", "TB unit": "Kobulubulu Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Teso", "District": "Kalaki", "TB unit": "Kalaki Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Teso", "District": "Kumi", "TB unit": "Atutur General Hospital", "Facility level": "General Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Teso", "District": "Kumi", "TB unit": "Kanyum Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Teso", "District": "Serere", "TB unit": "Serere Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Teso", "District": "Soroti City", "TB unit": "TASO Soroti", "Facility level": "Clinic / NGO", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bukedi", "District": "Busia", "TB unit": "Busia Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bukedi", "District": "Busia", "TB unit": "Masafu General Hospital", "Facility level": "General Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bukedi", "District": "Busia", "TB unit": "Mbehenyi Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bukedi", "District": "Butebo", "TB unit": "Butebo Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bukedi", "District": "Tororo", "TB unit": "Nagongera Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bukedi", "District": "Tororo", "TB unit": "Poyameri Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Bukedi", "District": "Tororo", "TB unit": "Tororo General Hospital", "Facility level": "General Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Kigezi", "District": "Kabale", "TB unit": "Kabale Regional Referral Hospital", "Facility level": "Regional Referral Hospital", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Kigezi", "District": "Kabale", "TB unit": "Kamuganguzi Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Kigezi", "District": "Kabale", "TB unit": "Kamukira Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Kigezi", "District": "Kanungu", "TB unit": "Kihihi Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Kigezi", "District": "Kisoro", "TB unit": "Kisoro General Hospital", "Facility level": "General Hospital", "RA assigned": "No", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Kigezi", "District": "Rubanda", "TB unit": "Ikumba Health Centre III", "Facility level": "HC III", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}, {"Region": "Kigezi", "District": "Rukungiri", "TB unit": "Kebisoni Health Centre IV", "Facility level": "HC IV", "RA assigned": "Yes", "Status": "Not started", "Interviews done": 0, "Target interviews": 64}];
+const GROUPS = [
+  {key: 'pwtb', label: 'People with TB'},
+  {key: 'fam', label: 'Family members'},
+  {key: 'com', label: 'Community adults'},
+  {key: 'hw', label: 'Health workers'}
+];
+// Each unit: [region, district, unit, level, raAssigned(1/0), status, [target pwtb,fam,com,hw], [done pwtb,fam,com,hw]]
+const UNITS_RAW = [["South Buganda","Butambala","Ngando Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["South Buganda","Kyotera","Kalisizo General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["South Buganda","Lwengo","Nanywa Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["South Buganda","Mpigi","Nkozi Hospital","Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["South Buganda","Sembabule","Mateete Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["South Buganda","Wakiso","Kabubbu Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["South Buganda","Wakiso","Kasanje Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["South Buganda","Wakiso","Ndejje Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["North Buganda","Buvuma","Buvuma Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["North Buganda","Buvuma","Buwooya Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["North Buganda","Kiboga","Kiboga General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["North Buganda","Kyankwanzi","Kikolimbo Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["North Buganda","Mityana","Mityana General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["North Buganda","Mubende","Kalonga Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["North Buganda","Mukono","Kabanga Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["North Buganda","Mukono","Kyetume CBHC Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kampala","Kampala","China Uganda Friendship (Naguru) Regional Referral Hospital","Regional Referral Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kampala","Kampala","Dr.Charles Furthing Clinic","Clinic / NGO",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kampala","Kampala","Holy Cross Orthodox Mission Namungoona Hospital","Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kampala","Kampala","Kisenyi Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kampala","Kampala","Kiswa Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kampala","Kampala","Kitebi Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kampala","Kampala","Lubaga Hospital","Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kampala","Kampala","Mengo Hospital","Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bunyoro","Hoima City","Hoima Regional Referral Hospital","Regional Referral Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bunyoro","Kagadi","Bwikara Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bunyoro","Kagadi","Kagadi General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bunyoro","Kagadi","Rugashari Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bunyoro","Kibaale","Alustin Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bunyoro","Kikuube","Maratatu B Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bunyoro","Kiryandongo","Panyadoli Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bunyoro","Masindi","Kimengo Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Tooro","Bundibugyo","Bundibugyo General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Tooro","Bundibugyo","Kisuba Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["Tooro","Fort Portal City","Kabarole COU Hospital","Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Tooro","Kabarole","Kasenda Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Tooro","Kasese","Kagando Hospital","Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Tooro","Kitagwenda","Mahyoro Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Tooro","Kyegegwa","Bujubuli Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Tooro","Kyenjojo","Katooke Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["Busoga","Bugiri","Bugiri General Hospital","General Hospital",0,"Not started",[12,12,35,5],[0,0,0,0]],["Busoga","Bugweri","Busembatya Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Busoga","Iganga","Iganga Town Council Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Busoga","Jinja City","Bugembe Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Busoga","Jinja City","Walukuba Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Busoga","Kaliro","Nawampiti (Bukamba) Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["Busoga","Kamuli","Kamuli General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Busoga","Luuka","Ikonia Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["West Nile","Adjumani","Bira Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["West Nile","Arua City","Arua Regional Referral Hospital","Regional Referral Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["West Nile","Koboko","Koboko General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["West Nile","Maracha","Curube Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["West Nile","Nebbi","Goli Health Centre IV","HC IV",0,"Not started",[12,12,35,5],[0,0,0,0]],["West Nile","Obongi","Palorinya Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["West Nile","Yumbe","Yayari Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["West Nile","Yumbe","Yumbe Health Centre IV","HC IV",0,"Not started",[12,12,35,5],[0,0,0,0]],["Ankole","Ibanda","Ishongororo Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Ankole","Isingiro","Rubondo Health Centre II","HC II",1,"Not started",[12,12,35,5],[0,0,0,0]],["Ankole","Mbarara","Rubaya Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Ankole","Mbarara City","Mbarara Regional Referral Hospital","Regional Referral Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Ankole","Ntungamo","Itojo General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Ankole","Rwampara","Kinoni Health Centre IV","HC IV",0,"Not started",[12,12,35,5],[0,0,0,0]],["Ankole","Rwampara","Ndeija Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Lango","Alebtong","Amugu Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["Lango","Apac","Apac General Hospital","General Hospital",0,"Not started",[12,12,35,5],[0,0,0,0]],["Lango","Kole","Alito Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["Lango","Lira City","Barapwo Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Lango","Lira City","Lira Regional Referral Hospital","Regional Referral Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Lango","Otuke","Orum Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Lango","Oyam","Iceme Health Centre III (Iceme Town Council)","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["Karamoja","Kaabong","Kathile Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Karamoja","Kotido","Kotido General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Karamoja","Kotido","Rengen Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Karamoja","Nabilatuk","Lolachat Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Karamoja","Nabilatuk","Nabilatuk Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Karamoja","Napak","Lorengechora Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Karamoja","Napak","St. Kizito Matany Hospital","Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Acholi","Agago","Lira Kato Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Acholi","Agago","Patongo Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Acholi","Gulu","Awach Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Acholi","Gulu City","TASO Gulu","Clinic / NGO",1,"Not started",[12,12,35,5],[0,0,0,0]],["Acholi","Lamwo","Akworo Health Centre III","HC III",0,"Not started",[12,12,35,5],[0,0,0,0]],["Acholi","Nwoya","Anaka General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Acholi","Omoro","Lapainat Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bugisu","Bulambuli","Gamatimbei Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bugisu","Bulambuli","Muyembe Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bugisu","Manafwa","Bubulo Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bugisu","Mbale","Bunapongo Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bugisu","Mbale City","Mbale Regional Referral Hospital","Regional Referral Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bugisu","Sironko","Budadiri Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bugisu","Sironko","Sironko Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Teso","Amuria","Amuria General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Teso","Kaberamaido","Kobulubulu Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Teso","Kalaki","Kalaki Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Teso","Kumi","Atutur General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Teso","Kumi","Kanyum Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Teso","Serere","Serere Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Teso","Soroti City","TASO Soroti","Clinic / NGO",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bukedi","Busia","Busia Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bukedi","Busia","Masafu General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bukedi","Busia","Mbehenyi Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bukedi","Butebo","Butebo Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bukedi","Tororo","Nagongera Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bukedi","Tororo","Poyameri Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Bukedi","Tororo","Tororo General Hospital","General Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kigezi","Kabale","Kabale Regional Referral Hospital","Regional Referral Hospital",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kigezi","Kabale","Kamuganguzi Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kigezi","Kabale","Kamukira Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kigezi","Kanungu","Kihihi Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kigezi","Kisoro","Kisoro General Hospital","General Hospital",0,"Not started",[12,12,35,5],[0,0,0,0]],["Kigezi","Rubanda","Ikumba Health Centre III","HC III",1,"Not started",[12,12,35,5],[0,0,0,0]],["Kigezi","Rukungiri","Kebisoni Health Centre IV","HC IV",1,"Not started",[12,12,35,5],[0,0,0,0]]];
+// Sample profile: filled once interviews are recorded. Each entry: {dimension, category, n, planned?}
+const PROFILE = [];
+const UPDATES = [
+  {date: '2026-12-07', text: 'Site launched with the sampling frame of 112 TB units, research assistant coverage and respondent-group quotas. Fieldwork not yet started.'},
+  {date: '2026-12-07', text: 'Added progress by respondent group, sample profile (with small-cell suppression), methods, indicator definitions and a downloadable totals file.'}
+];
 
-function parseCSV(text) {
-  const rows = []; let row = [], f = '', q = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (q) { if (c === '"' && text[i + 1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; }
-    else if (c === '"') q = true;
-    else if (c === ',') { row.push(f); f = ''; }
-    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
-    else f += c;
-  }
-  if (f !== '' || row.length) { row.push(f); rows.push(row); }
-  const head = rows.shift() || [];
-  return rows.filter(r => r.some(x => x !== '')).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
-}
-const n = v => Number(String(v).replace(/[,%]/g, '')) || 0;
-const fmt = v => n(v).toLocaleString('en-UG');
-const pct = v => Math.round(v * 100) + '%';
+const UNITS = UNITS_RAW.map(r => ({region: r[0], district: r[1], unit: r[2], level: r[3], ra: r[4] === 1, status: r[5] || 'Not started', target: r[6], done: r[7]}));
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const fmt = v => Number(v).toLocaleString('en-GB');
+const pct = (d, t) => t ? Math.round(100 * d / t) + '%' : '—';
+const sum = a => a.reduce((s, x) => s + x, 0);
+const bar = (w, color) => { const t = el('div', 'track'); const f = el('div', 'fill'); f.style.width = Math.max(0, Math.min(1, w)) * 100 + '%'; f.style.background = color; t.appendChild(f); return t; };
+const dateText = new Date(SNAPSHOT_DATE + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
 
-async function load(url) {
-  const r = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), {cache: 'no-store'});
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  return parseCSV(await r.text());
-}
+function render() {
+  const T = sum(UNITS.map(u => sum(u.target))), D = sum(UNITS.map(u => sum(u.done)));
+  const withRA = UNITS.filter(u => u.ra).length, noRA = UNITS.length - withRA;
+  const regions = [...new Set(UNITS.map(u => u.region))].sort();
+  $('asof').textContent = dateText; $('asof2').textContent = dateText;
+  $('k-units').textContent = fmt(UNITS.length); $('k-regions').textContent = regions.length;
+  $('k-ra').textContent = fmt(withRA); $('k-nora').textContent = fmt(noRA);
+  $('k-pct').textContent = pct(D, T); $('k-done').textContent = fmt(D); $('k-target').textContent = fmt(T);
+  $('k-complete').textContent = fmt(UNITS.filter(u => u.status === 'Complete').length);
+  $('k-active').textContent = fmt(UNITS.filter(u => u.status === 'In field' || u.status === 'Mop-up').length);
+  $('lead').textContent = (D === 0 ? 'Fieldwork has not yet started: no interviews are recorded.' : fmt(D) + ' of ' + fmt(T) + ' planned interviews are complete (' + pct(D, T) + ').')
+    + ' ' + (noRA ? noRA + ' of ' + UNITS.length + ' TB units are awaiting a research assistant.' : 'Every TB unit has a research assistant.');
 
-function bar(width, color) { const t = el('div', 'track'); const f = el('div', 'fill'); f.style.width = Math.max(0, Math.min(1, width)) * 100 + '%'; f.style.background = color; t.appendChild(f); return t; }
-
-function render(regions, units) {
-  const T = units.reduce((s, u) => s + n(u['Target interviews']), 0);
-  const D = units.reduce((s, u) => s + n(u['Interviews done']), 0);
-  const withRA = units.filter(u => u['RA assigned'] === 'Yes').length;
-  const complete = units.filter(u => u.Status === 'Complete').length;
-  const active = units.filter(u => u.Status === 'In field' || u.Status === 'Mop-up').length;
-  $('k-units').textContent = fmt(units.length);
-  $('k-regions').textContent = regions.length;
-  $('k-ra').textContent = fmt(withRA);
-  $('k-nora').textContent = fmt(units.length - withRA);
-  $('k-pct').textContent = pct(T ? D / T : 0);
-  $('k-done').textContent = fmt(D);
-  $('k-target').textContent = fmt(T);
-  $('k-complete').textContent = fmt(complete);
-  $('k-active').textContent = fmt(active);
-  $('lead').textContent = (D === 0 ? 'Fieldwork has not yet started: no interviews are recorded.' : fmt(D) + ' of ' + fmt(T) + ' planned interviews are complete (' + pct(D / T) + ').')
-    + ' ' + (units.length - withRA > 0 ? (units.length - withRA) + ' of ' + units.length + ' TB units are awaiting a research assistant.' : 'Every TB unit has a research assistant.');
-
-  const rb = $('regions'); rb.replaceChildren();
-  regions.slice().sort((a, b) => n(a['Units with RA']) / n(a.Units) - n(b['Units with RA']) / n(b.Units) || a.Region.localeCompare(b.Region)).forEach(r => {
-    const row = el('div', 'row'); row.appendChild(el('div', '', r.Region));
-    const tracks = el('div'); tracks.style.display = 'grid'; tracks.style.gap = '3px';
-    const t = n(r['Target interviews']), d = n(r['Interviews done']), u = n(r.Units), w = n(r['Units with RA']);
-    tracks.append(bar(t ? d / t : 0, 'var(--accent)'), bar(u ? w / u : 0, 'var(--accent2)'));
-    const v = el('div', 'val'); v.append(pct(t ? d / t : 0) + ' · RA '); const ws = el('span', w < u ? 'bad' : '', String(w)); v.append(ws, '/' + u);
-    row.append(tracks, v); rb.appendChild(row);
+  // Respondent groups overall
+  const gb = $('groupBars'); gb.replaceChildren();
+  GROUPS.forEach((g, i) => {
+    const t = sum(UNITS.map(u => u.target[i])), d = sum(UNITS.map(u => u.done[i]));
+    const row = el('div', 'row'); row.append(el('div', '', g.label), bar(t ? d / t : 0, 'var(--accent)'), el('div', 'val', fmt(d) + ' / ' + fmt(t) + ' · ' + pct(d, t)));
+    gb.appendChild(row);
   });
 
-  const order = ['Not started', 'Entry done', 'In field', 'Mop-up', 'Complete', 'On hold'];
-  const counts = order.map(s => [s, units.filter(u => (u.Status || 'Not started') === s).length]);
-  const sb = $('status'); sb.replaceChildren();
-  counts.forEach(([s, c]) => { const row = el('div', 'row'); row.append(el('div', '', s), bar(units.length ? c / units.length : 0, s === 'Complete' ? 'var(--ok)' : s === 'On hold' ? 'var(--bad)' : 'var(--accent)'), el('div', 'val', fmt(c))); sb.appendChild(row); });
+  // Region x group table
+  const gt = $('groupTable'); gt.replaceChildren();
+  const addRow = (name, us, strong) => {
+    const tr = el('tr'); const n = el('td', '', name); if (strong) n.style.fontWeight = '600'; tr.appendChild(n);
+    tr.appendChild(el('td', 'num', fmt(us.length)));
+    GROUPS.forEach((g, i) => { const t = sum(us.map(u => u.target[i])), d = sum(us.map(u => u.done[i])); tr.appendChild(el('td', 'num', fmt(d) + ' / ' + fmt(t))); });
+    const t = sum(us.map(u => sum(u.target))), d = sum(us.map(u => sum(u.done)));
+    tr.appendChild(el('td', 'num', fmt(d) + ' / ' + fmt(t) + ' (' + pct(d, t) + ')'));
+    gt.appendChild(tr);
+  };
+  regions.forEach(r => addRow(r, UNITS.filter(u => u.region === r)));
+  addRow('All regions', UNITS, true);
 
-  const pick = $('pick');
-  [...new Set(units.map(u => u.Region))].sort().forEach(r => pick.appendChild(new Option(r, r)));
+  // Region bars
+  const rb = $('regionBars'); rb.replaceChildren();
+  regions.map(r => { const us = UNITS.filter(u => u.region === r); return {r, n: us.length, w: us.filter(u => u.ra).length, t: sum(us.map(u => sum(u.target))), d: sum(us.map(u => sum(u.done)))}; })
+    .sort((a, b) => a.w / a.n - b.w / b.n || a.r.localeCompare(b.r))
+    .forEach(x => {
+      const row = el('div', 'row'); row.appendChild(el('div', '', x.r));
+      const tracks = el('div'); tracks.style.display = 'grid'; tracks.style.gap = '3px';
+      tracks.append(bar(x.t ? x.d / x.t : 0, 'var(--accent)'), bar(x.w / x.n, 'var(--accent2)'));
+      const v = el('div', 'val'); v.append(pct(x.d, x.t) + ' · RA '); v.append(el('span', x.w < x.n ? 'bad' : '', String(x.w)), '/' + x.n);
+      row.append(tracks, v); rb.appendChild(row);
+    });
+
+  // Status
+  const sb = $('statusBars'); sb.replaceChildren();
+  ['Not started', 'Entry done', 'In field', 'Mop-up', 'Complete', 'On hold'].forEach(s => {
+    const c = UNITS.filter(u => u.status === s).length;
+    const row = el('div', 'row'); row.append(el('div', '', s), bar(c / UNITS.length, s === 'Complete' ? 'var(--ok)' : s === 'On hold' ? 'var(--bad)' : 'var(--accent)'), el('div', 'val', fmt(c)));
+    sb.appendChild(row);
+  });
+
+  // Sample profile
+  const pb = $('profileBody'); pb.replaceChildren();
+  if (!PROFILE.length) {
+    pb.appendChild(el('p', 'empty', 'The profile of respondents (sex, age group, urban or rural residence, facility level and type of TB) will appear here once interviews are recorded.'));
+  } else {
+    const dims = [...new Set(PROFILE.map(p => p.dimension))];
+    dims.forEach(dim => {
+      pb.appendChild(el('h3', '', dim));
+      const rows = PROFILE.filter(p => p.dimension === dim), total = sum(rows.map(p => p.n));
+      rows.forEach(p => {
+        const small = p.n > 0 && p.n < 5;
+        const row = el('div', 'row'); row.append(el('div', '', p.category), bar(small ? 0 : total ? p.n / total : 0, 'var(--accent)'), el('div', 'val', small ? '<5' : fmt(p.n) + ' (' + pct(p.n, total) + ')'));
+        pb.appendChild(row);
+      });
+    });
+  }
+
+  // Units table
+  const pick = $('pick'); regions.forEach(r => pick.appendChild(new Option(r, r)));
   const draw = () => {
-    const tb = $('units'); tb.replaceChildren();
-    const rows = units.filter(u => !pick.value || u.Region === pick.value);
+    const tb = $('unitRows'); tb.replaceChildren();
+    const rows = UNITS.filter(u => !pick.value || u.region === pick.value);
     $('count').textContent = rows.length + ' unit' + (rows.length === 1 ? '' : 's') + ' shown';
     rows.forEach(u => {
       const tr = el('tr');
-      tr.append(el('td', '', u['TB unit']), el('td', '', u.District), el('td', '', u.Region), el('td', '', u['Facility level']));
-      tr.appendChild(el('td', u['RA assigned'] === 'Yes' ? '' : 'bad', u['RA assigned']));
-      const st = el('td'); const p = el('span', 'pill ' + (u.Status === 'Complete' ? 'ok' : u.Status === 'On hold' ? 'bad' : (u.Status === 'In field' || u.Status === 'Mop-up') ? 'warn' : ''), u.Status); st.appendChild(p); tr.appendChild(st);
-      tr.append(el('td', 'num', fmt(u['Interviews done'])), el('td', 'num', fmt(u['Target interviews'])));
+      tr.append(el('td', '', u.unit), el('td', '', u.district), el('td', '', u.region), el('td', '', u.level), el('td', u.ra ? '' : 'bad', u.ra ? 'Yes' : 'No'));
+      const st = el('td'); st.appendChild(el('span', 'pill ' + (u.status === 'Complete' ? 'ok' : u.status === 'On hold' ? 'bad' : (u.status === 'In field' || u.status === 'Mop-up') ? 'warn' : ''), u.status)); tr.appendChild(st);
+      tr.append(el('td', 'num', fmt(sum(u.done))), el('td', 'num', fmt(sum(u.target))));
       tb.appendChild(tr);
     });
   };
   pick.onchange = draw; draw();
-  }
 
-function regionsFrom(units) {
-  const by = new Map();
-  units.forEach(u => {
-    const r = by.get(u.Region) || {Region: u.Region, Units: 0, 'Units with RA': 0, 'Target interviews': 0, 'Interviews done': 0};
-    r.Units++; if (u['RA assigned'] === 'Yes') r['Units with RA']++;
-    r['Target interviews'] += n(u['Target interviews']); r['Interviews done'] += n(u['Interviews done']);
-    by.set(u.Region, r);
-  });
-  return [...by.values()];
+  // Methods figures
+  $('m-units').textContent = UNITS.length; $('m-regions').textContent = regions.length;
+  const ql = $('quotaList'); ql.replaceChildren();
+  GROUPS.forEach((g, i) => { const per = UNITS[0].target[i]; ql.appendChild(el('li', '', per + ' ' + g.label.toLowerCase() + ' (' + fmt(per * UNITS.length) + ' in total)')); });
+
+  // Updates + download
+  const log = $('log'); log.replaceChildren();
+  UPDATES.slice().reverse().forEach(u => { const li = el('li'); li.append(el('strong', '', new Date(u.date + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) + ': '), u.text); log.appendChild(li); });
+  $('dl').onclick = () => {
+    const q = v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
+    const head = ['region', 'district', 'tb_unit', 'facility_level', 'ra_assigned', 'status'].concat(GROUPS.flatMap(g => [g.key + '_done', g.key + '_planned']));
+    const lines = [head.join(',')].concat(UNITS.map(u => [u.region, u.district, u.unit, u.level, u.ra ? 'Yes' : 'No', u.status].concat(GROUPS.flatMap((g, i) => [u.done[i], u.target[i]])).map(q).join(',')));
+    const blob = new Blob([lines.join('\n') + '\n'], {type: 'text/csv'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tb-stigma-progress-' + SNAPSHOT_DATE + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
 }
-try { render(regionsFrom(UNITS), UNITS); $('stamp').textContent = 'Figures as of ' + new Date(SNAPSHOT_DATE + 'T12:00:00').toLocaleDateString('en-GB', {dateStyle: 'long'}) + '.'; }
-catch (e) { const er = $('error'); er.hidden = false; er.textContent = 'The figures could not be shown (' + e.message + ').'; }
+
+try { render(); } catch (e) { const er = $('error'); er.hidden = false; er.textContent = 'The figures could not be shown (' + e.message + ').'; }
 </script>
 </body>
 </html>
