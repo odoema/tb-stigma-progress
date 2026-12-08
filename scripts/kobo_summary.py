@@ -68,7 +68,7 @@ def day_of(rec, date_field):
     return str(d)[:10] if d else None
 
 
-def summarise(key, records):
+def summarise(key, records, start=None):
     spec = FORMS[key]
     status = Counter()
     done_by_unit = Counter()
@@ -80,6 +80,9 @@ def summarise(key, records):
     uids = Counter()
     for raw in records:
         r = flatten(raw)
+        day = day_of(r, spec["date"])
+        if start and day and day < start:
+            continue  # test or training record from before fieldwork began
         st = r.get("final_status") or "unknown"
         unit = str(r.get("tbu") or "unknown")
         status[st] += 1
@@ -89,9 +92,8 @@ def summarise(key, records):
         if st != "completed":
             continue
         done_by_unit[unit] += 1
-        d = day_of(r, spec["date"])
-        if d:
-            by_day[d] += 1
+        if day:
+            by_day[day] += 1
         for dim, field in spec["profile"].items():
             profile[dim][str(r.get(field) or "not_recorded")] += 1
         a, b = parse_time(r.get("start")), parse_time(r.get("end"))
@@ -128,7 +130,9 @@ def main():
         return
     server = os.environ.get("KOBO_SERVER", "https://kf.kobotoolbox.org")
     with open(CONFIG) as f:
-        assets = json.load(f)["assets"]
+        cfg = json.load(f)
+    assets = cfg["assets"]
+    start = cfg.get("count_from") or None
     groups = {}
     for key in FORMS:
         uid = assets.get(key, "")
@@ -137,10 +141,10 @@ def main():
             continue
         recs = fetch_all(server, token, uid)
         print(f"{key}: {len(recs)} submissions")
-        groups[key] = summarise(key, recs)
+        groups[key] = summarise(key, recs, start)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
-        json.dump({"generated_at": datetime.now(timezone.utc).isoformat(timespec="minutes"), "groups": groups}, f, indent=1, sort_keys=True)
+        json.dump({"generated_at": datetime.now(timezone.utc).isoformat(timespec="minutes"), "count_from": start, "groups": groups}, f, indent=1, sort_keys=True)
     print(f"Wrote {OUT}")
 
 
