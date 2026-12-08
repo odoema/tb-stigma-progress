@@ -125,7 +125,7 @@
         <th class="num" data-k="n">Interviews</th><th class="num" data-k="pwtb">People with TB</th><th class="num" data-k="fam">Family</th><th class="num" data-k="com">Community</th><th class="num" data-k="hw">Health workers</th>
         <th class="num" data-k="med">Median min</th><th class="num" data-k="short">Short</th><th class="num" data-k="nogps">No GPS</th><th data-k="last">Last interview</th></tr></thead><tbody></tbody></table></div>
       <h4 class="fm-h">Flagged interviews</h4>
-      <div style="overflow-x:auto"><table class="fm-t fm-flag-t"><thead><tr><th>Date</th><th>Questionnaire</th><th>TB unit</th><th>Interviewer</th><th>Issue</th><th>Submission</th></tr></thead><tbody></tbody></table></div>
+      <div style="overflow-x:auto"><table class="fm-t fm-flag-t"><thead><tr><th>Date</th><th>Questionnaire</th><th>TB unit</th><th>Interviewer</th><th>Issue</th><th>Record ID</th></tr></thead><tbody></tbody></table></div>
       <p class="fm-note fm-foot"></p>`;
     const q = s => root.querySelector(s);
     let tipEl = document.querySelector('.fm-tip'); if (!tipEl) { tipEl = document.createElement('div'); tipEl.className = 'fm-tip'; document.body.appendChild(tipEl); }
@@ -136,7 +136,7 @@
     const SHAPES = {pwtb: d3.symbolCircle, fam: d3.symbolSquare, com: d3.symbolTriangle, hw: d3.symbolDiamond};
     const SHORT = 15, LONG = 180, LOWACC = 50;
     const UG = {minLon: 29.4, maxLon: 35.2, minLat: -1.6, maxLat: 4.4};
-    const who = p => [p.ini, p.user].filter(Boolean).join(' · ') || 'Not recorded';
+    const who = p => p.ini || 'Initials not recorded';
     const P = DATA.points.map((p, i) => {
       const flags = [];
       if (p.lat == null) flags.push('No GPS');
@@ -259,9 +259,9 @@
       const row = (kk, v) => { const dt = document.createElement('dt'); dt.textContent = kk; const dd = document.createElement('dd'); dd.textContent = v == null || v === '' ? 'Not recorded' : v; dl.append(dt, dd); };
       row('Status', p.st.replace(/_/g, ' ')); row('Date', p.d); row('TB unit', p.unit);
       row('District', p.district); row('Region', p.region);
-      row('GPS location', p.lat == null ? null : p.dist ? p.dist + ' county' + (p.gpsRegion ? ', ' + p.gpsRegion : '') : 'Outside the boundary map'); row('Interviewer initials', p.ini); row('Kobo account', p.user);
+      row('GPS location', p.lat == null ? null : p.dist ? p.dist + ' county' + (p.gpsRegion ? ', ' + p.gpsRegion : '') : 'Outside the boundary map'); row('Interviewer', p.ini);
       row('Assigned RA(s)', p.ras.length ? p.ras.join('; ') : 'None assigned');
-      row('Duration', p.dur != null ? Math.round(p.dur) + ' minutes' : null); row('GPS accuracy', p.acc != null ? p.acc + ' m' : null); row('Submission', p.id);
+      row('Duration', p.dur != null ? Math.round(p.dur) + ' minutes' : null); row('GPS accuracy', p.acc != null ? p.acc + ' m' : null); row('Record ID', p.id);
       box.appendChild(dl);
       if (p.flags.length) { const f = document.createElement('div'); f.style.marginTop = '8px'; p.flags.forEach(t => { const s = document.createElement('span'); s.className = 'fm-flag'; s.textContent = t; f.appendChild(s); }); box.appendChild(f); }
     }
