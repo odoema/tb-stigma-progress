@@ -1,9 +1,22 @@
 name: Refresh figures from KoboToolbox
 
+# GitHub does not guarantee scheduled runs and often skips them on quiet repositories, so this job
+# does not rely on a 30-minute schedule. Each run stays up for about 5.5 hours and refreshes the
+# figures every 15 minutes. The schedule only restarts it; if a run is already going, the next one
+# waits in the queue and takes over when it ends, so there is no gap. Public repositories have
+# unlimited Actions minutes, so the long run costs nothing.
+#
+# Optional: if the ANALYSIS_TRIGGER_TOKEN secret is set (a token with Actions: read and write on
+# odoema/tb-stigma-analysis), the job also starts the private analysis build once an hour, so the
+# private report, field map and milestone emails keep to time as well.
+
 on:
   schedule:
-    - cron: "*/30 * * * *"   # every 30 minutes
-  workflow_dispatch:          # "Run workflow" button for an immediate refresh
+    - cron: "7 */2 * * *"
+  push:
+    branches: [main]
+    paths-ignore: ["data/**"]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -15,24 +28,45 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build totals-only summary
+      - name: Refresh every 15 minutes for about 5.5 hours
         env:
           KOBO_TOKEN: ${{ secrets.KOBO_TOKEN }}
           KOBO_SERVER: ${{ vars.KOBO_SERVER || 'https://kf.kobotoolbox.org' }}
-        run: python scripts/kobo_summary.py
-      - name: Publish if figures changed
+          TRIGGER_TOKEN: ${{ secrets.ANALYSIS_TRIGGER_TOKEN }}
         run: |
           git config user.name "kobo-sync"
           git config user.email "actions@users.noreply.github.com"
-          git add data/summary.json
-          if git diff --cached --quiet; then
-            echo "No change in figures."
-          else
-            git commit -m "Refresh figures from KoboToolbox"
-            git push
-          fi
+          end=$(( $(date +%s) + 19800 ))
+          last_trigger=0
+          while :; do
+            git pull --rebase --quiet || true
+            if python scripts/kobo_summary.py; then
+              git add data/summary.json
+              if git diff --cached --quiet; then
+                echo "$(date -u +%H:%M) No change in figures."
+              else
+                git commit -m "Refresh figures from KoboToolbox" --quiet
+                git push --quiet || (git pull --rebase --quiet && git push --quiet) || echo "Push failed; will retry next round."
+                echo "$(date -u +%H:%M) Figures updated."
+              fi
+            else
+              echo "$(date -u +%H:%M) Refresh failed; will retry next round."
+            fi
+            now=$(date +%s)
+            if [ -n "$TRIGGER_TOKEN" ] && [ $(( now - last_trigger )) -ge 3500 ]; then
+              code=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
+                -H "Authorization: Bearer $TRIGGER_TOKEN" -H "Accept: application/vnd.github+json" \
+                https://api.github.com/repos/odoema/tb-stigma-analysis/actions/workflows/analysis.yml/dispatches \
+                -d '{"ref":"main"}')
+              echo "$(date -u +%H:%M) Started the private analysis build (HTTP $code)."
+              last_trigger=$now
+            fi
+            [ "$(date +%s)" -ge "$end" ] && break
+            sleep 900
+          done
