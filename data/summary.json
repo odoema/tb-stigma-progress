@@ -1,129 +1,81 @@
 {
- "generated_at": "2026-12-08T12:42+00:00",
+ "count_from": "2026-12-08",
+ "generated_at": "2026-12-08T12:45+00:00",
  "groups": {
   "com": {
    "by_day": {
-    "2026-12-06": 2,
-    "2026-12-07": 1,
     "2026-12-08": 5
    },
-   "completed": 8,
+   "completed": 5,
    "done_by_unit": {
-    "2030": 2,
-    "590": 1,
     "703": 5
    },
    "label": "Community adults",
    "profile": {
     "Age group": {
      "18_24": 3,
-     "25_44": 3,
-     "45_64": 1,
+     "25_44": 1,
      "65_plus": 1
     },
     "Residence": {
-     "peri_urban": 6,
-     "urban": 2
+     "peri_urban": 5
     },
     "Sex": {
-     "female": 6,
-     "male": 2
+     "female": 5
     }
    },
    "quality": {
     "duplicate_ids": 0,
-    "median_minutes": 53.2,
+    "median_minutes": 32.3,
     "refused": 0,
     "short_interviews": 0,
     "short_threshold_minutes": 15,
-    "with_gps": 2
+    "with_gps": 0
    },
    "status": {
-    "completed": 8
+    "completed": 5
    },
    "status_by_unit": {
-    "2030": {
-     "completed": 2
-    },
-    "590": {
-     "completed": 1
-    },
     "703": {
      "completed": 5
     }
    },
-   "submissions": 8
+   "submissions": 5
   },
   "fam": {
-   "by_day": {
-    "2026-12-05": 1,
-    "2026-12-06": 1
-   },
-   "completed": 2,
-   "done_by_unit": {
-    "1054": 1,
-    "590": 1
-   },
+   "by_day": {},
+   "completed": 0,
+   "done_by_unit": {},
    "label": "Family members",
    "profile": {
-    "Age group": {
-     "25_44": 1,
-     "45_64": 1
-    },
-    "Relationship": {
-     "sibling": 1,
-     "spouse": 1
-    },
-    "Residence": {
-     "peri_urban": 1,
-     "rural": 1
-    },
-    "Sex": {
-     "male": 2
-    }
+    "Age group": {},
+    "Relationship": {},
+    "Residence": {},
+    "Sex": {}
    },
    "quality": {
     "duplicate_ids": 0,
-    "median_minutes": 40.7,
+    "median_minutes": null,
     "refused": 0,
     "short_interviews": 0,
     "short_threshold_minutes": 15,
-    "with_gps": 2
+    "with_gps": 0
    },
-   "status": {
-    "completed": 2,
-    "ineligible": 1,
-    "unknown": 1
-   },
-   "status_by_unit": {
-    "1054": {
-     "completed": 1
-    },
-    "2030": {
-     "ineligible": 1
-    },
-    "590": {
-     "completed": 1
-    },
-    "unknown": {
-     "unknown": 1
-    }
-   },
-   "submissions": 4
+   "status": {},
+   "status_by_unit": {},
+   "submissions": 0
   },
   "hw": {
    "by_day": {
-    "2026-12-06": 1,
     "2026-12-08": 25
    },
-   "completed": 26,
+   "completed": 25,
    "done_by_unit": {
     "1100": 4,
     "1307": 2,
     "1498": 5,
     "254": 3,
     "257": 1,
-    "590": 1,
     "608": 4,
     "659": 4,
     "663": 2
@@ -131,13 +83,13 @@
    "label": "Health workers",
    "profile": {
     "Age group": {
-     "25_44": 22,
+     "25_44": 21,
      "45_64": 4
     },
     "Cadre": {
      "10": 1,
      "2": 4,
-     "3": 8,
+     "3": 7,
      "5": 4,
      "8": 1,
      "9": 2,
@@ -145,19 +97,19 @@
     },
     "Sex": {
      "female": 12,
-     "male": 14
+     "male": 13
     }
    },
    "quality": {
     "duplicate_ids": 0,
-    "median_minutes": 42.6,
+    "median_minutes": 42.2,
     "refused": 0,
     "short_interviews": 1,
     "short_threshold_minutes": 15,
-    "with_gps": 8
+    "with_gps": 7
    },
    "status": {
-    "completed": 26
+    "completed": 25
    },
    "status_by_unit": {
     "1100": {
@@ -175,9 +127,6 @@
     "257": {
      "completed": 1
     },
-    "590": {
-     "completed": 1
-    },
     "608": {
      "completed": 4
     },
@@ -188,48 +137,30 @@
      "completed": 2
     }
    },
-   "submissions": 26
+   "submissions": 25
   },
   "pwtb": {
-   "by_day": {
-    "2026-12-07": 1
-   },
-   "completed": 1,
-   "done_by_unit": {
-    "257": 1
-   },
+   "by_day": {},
+   "completed": 0,
+   "done_by_unit": {},
    "label": "People with TB",
    "profile": {
-    "Age group": {
-     "18_24": 1
-    },
-    "Residence": {
-     "urban": 1
-    },
-    "Sex": {
-     "male": 1
-    },
-    "Type of TB": {
-     "pulm": 1
-    }
+    "Age group": {},
+    "Residence": {},
+    "Sex": {},
+    "Type of TB": {}
    },
    "quality": {
     "duplicate_ids": 0,
-    "median_minutes": 1329.8,
+    "median_minutes": null,
     "refused": 0,
     "short_interviews": 0,
     "short_threshold_minutes": 15,
     "with_gps": 0
    },
-   "status": {
-    "completed": 1
-   },
-   "status_by_unit": {
-    "257": {
-     "completed": 1
-    }
-   },
-   "submissions": 1
+   "status": {},
+   "status_by_unit": {},
+   "submissions": 0
   }
  }
 }
