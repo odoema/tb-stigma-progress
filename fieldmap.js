@@ -147,6 +147,8 @@
       if (p.st === 'completed' && !p.ras.length) flags.push('Unit has no assigned RA');
       return Object.assign({i, flags, done: p.st === 'completed'}, p);
     });
+    // Estimated locations often coincide (e.g. several interviews placed at the same TB unit): give each a slot.
+    const stack = {}; P.forEach(p => { if (p.est && p.lat != null) { const key = p.lat + ',' + p.lon; p.jit = stack[key] = (stack[key] == null ? 0 : stack[key] + 1); } });
     const features = GEO && GEO.features ? GEO.features : [];
     // The boundary file's rings run anticlockwise; D3 reads that as "everything except this area", which
     // fills the globe and hides Uganda. Reverse any polygon that comes out larger than a hemisphere.
@@ -261,7 +263,7 @@
       row('District', p.district); row('Region', p.region);
       row('Map location', p.lat == null ? null : p.dist ? p.dist + ' county' + (p.gpsRegion ? ', ' + p.gpsRegion : '') : 'Outside the boundary map'); row('Interviewer', p.ini);
       row('Assigned RA(s)', p.ras.length ? p.ras.join('; ') : 'None assigned');
-      row('Duration', p.dur != null ? Math.round(p.dur) + ' minutes' : null); row(p.est ? 'Location' : 'GPS accuracy', p.est ? 'Estimated from ' + p.est.n + ' GPS reading' + (p.est.n === 1 ? '' : 's') + ' (' + p.est.basis + ')' : p.acc != null ? p.acc + ' m' : null); row('Record ID', p.id);
+      row('Duration', p.dur != null ? Math.round(p.dur) + ' minutes' : null); row(p.est ? 'Location' : 'GPS accuracy', p.est ? (p.est.n ? 'Estimated from ' + p.est.n + ' GPS reading' + (p.est.n === 1 ? '' : 's') + ' (' + p.est.basis + ')' : 'Estimated. ' + p.est.basis) : p.acc != null ? p.acc + ' m' : null); row('Record ID', p.id);
       box.appendChild(dl);
       if (p.flags.length) { const f = document.createElement('div'); f.style.marginTop = '8px'; p.flags.forEach(t => { const s = document.createElement('span'); s.className = 'fm-flag'; s.textContent = t; f.appendChild(s); }); box.appendChild(f); }
     }
@@ -274,7 +276,7 @@
       q('.fm-rampl').textContent = '';
       districts.attr('fill', f => { const c = REGION_COL[f._region] || '#eef1f5'; return !state.region || f._region === state.region ? c : d3.interpolateRgb(c, '#ffffff')(0.65); });
       gP.selectAll('path').data(onMap, p => p.i).join('path').attr('class', 'fm-pt')
-        .attr('transform', p => { const [x, y] = proj([p.lon, p.lat]); return `translate(${x},${y})`; })
+        .attr('transform', p => { const [x, y] = proj([p.lon, p.lat]); const a = (p.jit || 0) * 2.4, r = p.jit ? 5 + 2.2 * Math.sqrt(p.jit) : 0; return `translate(${x + r * Math.cos(a)},${y + r * Math.sin(a)})`; })
         .attr('d', p => d3.symbol(SHAPES[p.g], 60 / (k * 0.85))()).style('fill', p => p.est ? '#fff' : COLORS[p.g]).attr('stroke-width', p => (p.i === state.sel ? 2.5 : p.est ? 1.8 : 1) / k).style('stroke', p => p.est ? COLORS[p.g] : null)
         .attr('fill-opacity', p => p.done ? 0.95 : 0.35)
         .on('mousemove', (e, p) => tip(e, [DATA.groups[p.g] + ' · ' + p.d, p.unit + (p.district ? ', ' + p.district : ''), 'Interviewer: ' + who(p), (p.dur != null ? Math.round(p.dur) + ' min · ' : '') + p.st.replace(/_/g, ' ')].concat(p.est ? ['Location estimated (' + p.est.basis + ')'] : []).concat(p.flags.length ? ['⚠ ' + p.flags.join('; ')] : [])))
@@ -300,7 +302,7 @@
       flagged.sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, 300).forEach(p => { const tr = ft.insertRow(); [p.d, DATA.groups[p.g], p.unit, who(p), p.flags.join('; '), p.id].forEach(v => { tr.insertCell().textContent = v == null ? '' : v; }); });
     }
     root.querySelectorAll('.fm-int-t th').forEach(th => th.onclick = () => { const kk = th.dataset.k; sortDir = sortKey === kk ? -sortDir : (['name', 'ras', 'units', 'last'].includes(kk) ? 1 : -1); sortKey = kk; render(); });
-    q('.fm-foot').textContent = 'Hollow markers are interviews without a GPS reading, placed at the median of matching GPS readings: same interviewer and TB unit on the same day first, then any day, then other interviews at the unit. Flags: no GPS; GPS outside Uganda; GPS accuracy worse than ' + LOWACC + ' m; completed in under ' + SHORT + ' minutes; form open more than ' + (LONG / 60) + ' hours before sending; unit with no assigned research assistant. Faded points are submissions not marked completed. Locations are rounded: about 1 km for people with TB and family members, 100 m for community households, 10 m for health workers. No respondent names, contacts or answers are included. Do not share screenshots outside the study team.' + (features.length ? ' Boundaries: geoBoundaries (gbOpen).' : '');
+    q('.fm-foot').textContent = 'Hollow markers are interviews without a GPS reading, placed at the median of matching GPS readings: same interviewer and TB unit on the same day first, then any day, then other interviews at the unit, then the location of the TB unit itself from OpenStreetMap. Stacked estimates are fanned out slightly so each can be clicked. Flags: no GPS; GPS outside Uganda; GPS accuracy worse than ' + LOWACC + ' m; completed in under ' + SHORT + ' minutes; form open more than ' + (LONG / 60) + ' hours before sending; unit with no assigned research assistant. Faded points are submissions not marked completed. Locations are rounded: about 1 km for people with TB and family members, 100 m for community households, 10 m for health workers. No respondent names, contacts or answers are included. Do not share screenshots outside the study team.' + (features.length ? ' Boundaries: geoBoundaries (gbOpen).' : '');
     render();
   }
 })();
