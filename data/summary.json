@@ -1,46 +1,46 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-08T12:45+00:00",
+ "generated_at": "2026-12-08T12:57+00:00",
  "groups": {
   "com": {
    "by_day": {
-    "2026-12-08": 5
+    "2026-12-08": 6
    },
-   "completed": 5,
+   "completed": 6,
    "done_by_unit": {
-    "703": 5
+    "703": 6
    },
    "label": "Community adults",
    "profile": {
     "Age group": {
      "18_24": 3,
      "25_44": 1,
-     "65_plus": 1
+     "65_plus": 2
     },
     "Residence": {
-     "peri_urban": 5
+     "peri_urban": 6
     },
     "Sex": {
-     "female": 5
+     "female": 6
     }
    },
    "quality": {
     "duplicate_ids": 0,
-    "median_minutes": 32.3,
+    "median_minutes": 36.0,
     "refused": 0,
     "short_interviews": 0,
     "short_threshold_minutes": 15,
     "with_gps": 0
    },
    "status": {
-    "completed": 5
+    "completed": 6
    },
    "status_by_unit": {
     "703": {
-     "completed": 5
+     "completed": 6
     }
    },
-   "submissions": 5
+   "submissions": 6
   },
   "fam": {
    "by_day": {},
