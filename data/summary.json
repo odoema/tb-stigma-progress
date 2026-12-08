@@ -1,47 +1,48 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-08T13:57+00:00",
+ "generated_at": "2026-12-08T14:12+00:00",
  "groups": {
   "com": {
    "by_day": {
-    "2026-12-08": 7
+    "2026-12-08": 8
    },
-   "completed": 7,
+   "completed": 8,
    "done_by_unit": {
-    "703": 7
+    "703": 8
    },
    "label": "Community adults",
    "profile": {
     "Age group": {
      "18_24": 3,
      "25_44": 2,
+     "45_64": 1,
      "65_plus": 2
     },
     "Residence": {
-     "peri_urban": 7
+     "peri_urban": 8
     },
     "Sex": {
      "female": 6,
-     "male": 1
+     "male": 2
     }
    },
    "quality": {
     "duplicate_ids": 0,
-    "median_minutes": 32.3,
+    "median_minutes": 36.0,
     "refused": 0,
     "short_interviews": 0,
     "short_threshold_minutes": 15,
-    "with_gps": 1
+    "with_gps": 2
    },
    "status": {
-    "completed": 7
+    "completed": 8
    },
    "status_by_unit": {
     "703": {
-     "completed": 7
+     "completed": 8
     }
    },
-   "submissions": 7
+   "submissions": 8
   },
   "fam": {
    "by_day": {},
@@ -68,15 +69,15 @@
   },
   "hw": {
    "by_day": {
-    "2026-12-08": 39
+    "2026-12-08": 40
    },
-   "completed": 39,
+   "completed": 40,
    "done_by_unit": {
     "1063": 1,
     "1100": 5,
     "1307": 3,
     "1498": 5,
-    "1606": 1,
+    "1606": 2,
     "2084": 3,
     "254": 3,
     "257": 1,
@@ -90,7 +91,8 @@
     "Age group": {
      "18_24": 2,
      "25_44": 32,
-     "45_64": 5
+     "45_64": 5,
+     "65_plus": 1
     },
     "Cadre": {
      "1": 1,
@@ -103,10 +105,10 @@
      "6": 1,
      "8": 2,
      "9": 2,
-     "not_recorded": 6
+     "not_recorded": 7
     },
     "Sex": {
-     "female": 20,
+     "female": 21,
      "male": 19
     }
    },
@@ -116,10 +118,10 @@
     "refused": 0,
     "short_interviews": 1,
     "short_threshold_minutes": 15,
-    "with_gps": 10
+    "with_gps": 11
    },
    "status": {
-    "completed": 39
+    "completed": 40
    },
    "status_by_unit": {
     "1063": {
@@ -135,7 +137,7 @@
      "completed": 5
     },
     "1606": {
-     "completed": 1
+     "completed": 2
     },
     "2084": {
      "completed": 3
@@ -159,7 +161,7 @@
      "completed": 5
     }
    },
-   "submissions": 39
+   "submissions": 40
   },
   "pwtb": {
    "by_day": {
