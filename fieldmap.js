@@ -31,13 +31,13 @@
   #fieldmap-root .fm-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
   @media(max-width:900px){#fieldmap-root .fm-main{grid-template-columns:1fr}}
   #fieldmap-root .fm-mapbox{position:relative;border:1px solid var(--line,#e2e6ec);border-radius:10px;overflow:hidden;background:#fbfcfd}
-  #fieldmap-root svg.fm-map{display:block;width:100%;height:560px;cursor:grab}
-  #fieldmap-root .fm-district{stroke:#fff;stroke-width:.6}#fieldmap-root .fm-district:hover{stroke:#191919;stroke-width:1.2}
+  #fieldmap-root svg.fm-map{display:block;width:100%;height:640px;cursor:grab}
+  #fieldmap-root .fm-district{stroke:#fff;stroke-width:.5}#fieldmap-root .fm-district:hover{stroke:#191919;stroke-width:1.2}#fieldmap-root .fm-outline{fill:none;stroke:#5b6573;stroke-width:2.4}#fieldmap-root .fm-rlab{pointer-events:none;text-anchor:middle;fill:#1f2933;paint-order:stroke;stroke:rgba(255,255,255,.85);stroke-linejoin:round}#fieldmap-root .fm-rlab .n{font-weight:700}#fieldmap-root .fm-rlab .s{fill:#4b5563}
   #fieldmap-root .fm-pt{stroke:#191919;cursor:pointer}
   #fieldmap-root .fm-zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
   #fieldmap-root .fm-zoom button{width:32px;height:32px;padding:0;font-size:18px;line-height:1;border:1px solid #cfd5dd;border-radius:6px;background:#fff;cursor:pointer}
-  #fieldmap-root .fm-scale{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);border:1px solid var(--line,#e2e6ec);border-radius:6px;padding:6px 8px;font-size:11px;color:var(--muted,#666)}
-  #fieldmap-root .fm-ramp{display:flex;margin-top:4px}#fieldmap-root .fm-ramp span{width:20px;height:10px}
+  #fieldmap-root .fm-scale{border-top:1px solid var(--line,#e2e6ec);background:#fff;padding:8px 12px;font-size:12px;color:var(--muted,#666)}
+  #fieldmap-root .fm-ramp{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:4px 12px;margin-top:6px}#fieldmap-root .fm-ramp div{display:flex;align-items:center;gap:4px;white-space:nowrap}#fieldmap-root .fm-ramp i{width:10px;height:10px;border-radius:2px;display:inline-block;border:1px solid rgba(0,0,0,.08)}
   #fieldmap-root .fm-detail{border:1px solid var(--line,#e2e6ec);border-radius:10px;padding:12px 14px;background:var(--panel,#fff);font-size:13px}
   #fieldmap-root .fm-detail h4{margin:0 0 8px;font-size:15px}
   #fieldmap-root .fm-detail dl{margin:0;display:grid;grid-template-columns:105px 1fr;gap:4px 8px}#fieldmap-root .fm-detail dt{color:var(--muted,#666)}#fieldmap-root .fm-detail dd{margin:0;word-break:break-word}
@@ -116,7 +116,7 @@
       <div class="fm-main">
         <div class="fm-mapbox"><svg class="fm-map" role="img" aria-label="Map of Uganda showing interview locations"></svg>
           <div class="fm-zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button><button type="button" data-z="fit" aria-label="Reset view">&#8634;</button></div>
-          <div class="fm-scale">Completed interviews per district<div class="fm-ramp"></div><div class="fm-rampl"></div></div></div>
+          <div class="fm-scale">Study regions (hover over an area for its interview count)<div class="fm-ramp"></div><div class="fm-rampl"></div></div></div>
         <div class="fm-detail"><h4>Interview details</h4><p class="fm-note" style="margin:0">Hover over a point for a summary, or click it to show the details here. Scroll or use + and &minus; to zoom; drag to move.</p></div>
       </div>
       <h4 class="fm-h">Interviewers</h4>
@@ -148,7 +148,33 @@
       return Object.assign({i, flags, done: p.st === 'completed'}, p);
     });
     const features = GEO && GEO.features ? GEO.features : [];
-    P.forEach(p => { if (p.lat != null) { const f = features.find(f => d3.geoContains(f, [p.lon, p.lat])); p.dist = f ? f.properties.name : null; } });
+    // The boundary file's rings run anticlockwise; D3 reads that as "everything except this area", which
+    // fills the globe and hides Uganda. Reverse any polygon that comes out larger than a hemisphere.
+    const fixPoly = rings => d3.geoArea({type: 'Polygon', coordinates: rings}) > 2 * Math.PI ? rings.map(r => r.slice().reverse()) : rings;
+    features.forEach(f => { const g = f.geometry; if (!g) return; if (g.type === 'Polygon') g.coordinates = fixPoly(g.coordinates); else if (g.type === 'MultiPolygon') g.coordinates = g.coordinates.map(fixPoly); });
+    // County (geoBoundaries ADM2) -> study region, as used in the unit list.
+    const REGION_OF = {};
+    Object.entries({
+      'Acholi': 'Agago Aruu Aswa Chua Kilak Lamwo Nwoya Omoro',
+      'Lango': 'Dokolo Erute Kioga Kole Kwania Maruzi Moroto Otuke Oyam',
+      'West Nile': 'Aringa Ayivu Koboko Madi-Okollo Maracha Obongi Okoro Padyere Jonam Terego Vurra|East Moyo|West Moyo',
+      'Karamoja': 'Bokora Chekwii Dodoth Jie Labwor Matheniko Pian Pokot',
+      'Teso': 'Amuria Bukedea Kaberamaido Kalaki Kasilo Kumi Ngora Serere Soroti Usuk',
+      'Bugisu': 'Bubulo Budadiri Bulambuli Bungokho Kongasis Kween Manjiya Tingey',
+      'Bukedi': 'Budaka Bunyole Butebo Kibuku Pallisa Samia-Bugwe Tororo|West Budama',
+      'Busoga': 'Budiope Bugabula Bugweri Bukooli Bulamogi Bunya Busiki Butembe Buzaaya Kagoma Kigulu Luuka',
+      'North Buganda': 'Bamunanika Bbaale Buikwe Buruli Busujju Buvuma Buwekula Kassanda Katikamu Kiboga Mityana Mukono Nakaseke Nakifuma Ntenjeru',
+      'South Buganda': 'Bujjumba Bukomansimbi Bukuto Busiro Butambala Gomba Kabula Kakuuto Kalungu Kooki Kyadondo Kyamuswa Kyotera Lwemiyaga Mawogola Mawokota',
+      'Kampala': 'Kampala',
+      'Bunyoro': 'Bugahya Bugangaizi Buhaguzi Bujenje Buliisa Buruuli Buyaga Buyanja Kibanda',
+      'Tooro': 'Bughendra Bukonjo Bunyangabu Burahya Busongora Kibale Kitagwenda Kyaka Mwenge Ntoroko',
+      'Ankole': 'Buhweju Bukanga Bunyaruguru Ibanda Igara Isingiro Kajara Kashari Kazo Nyabushozi Ruhaama Ruhinda Rushenyi Rwampara Sheema',
+      'Kigezi': 'Bufumbira Bujumbura Kinkiizi Ndorwa Rubabo Rubanda Rukiga'
+    }).forEach(([r, list]) => list.split('|').forEach((part, i) => (i ? [part] : part.split(' ')).forEach(n => { REGION_OF[n.toLowerCase()] = r; })));
+    const REGION_COL = {'West Nile': '#a9c4ea', 'Acholi': '#8fb0e0', 'Lango': '#c6ddf5', 'Karamoja': '#f6d9bf', 'Teso': '#d3ecc4', 'Bugisu': '#a7dcc9', 'Bukedi': '#d6d9de',
+      'Busoga': '#b9dfae', 'North Buganda': '#fbe2a8', 'South Buganda': '#f7ecca', 'Kampala': '#e3ad5c', 'Bunyoro': '#eba7a3', 'Tooro': '#f1bfd8', 'Ankole': '#f8ccd3', 'Kigezi': '#d9c5ea'};
+    features.forEach(f => { f._region = REGION_OF[String(f.properties.name).toLowerCase()] || null; });
+    P.forEach(p => { if (p.lat != null) { const f = features.find(f => d3.geoContains(f, [p.lon, p.lat])); p.dist = f ? f.properties.name : null; p.gpsRegion = f ? f._region : null; } });
 
     const state = {groups: new Set(Object.keys(DATA.groups)), status: 'completed', from: DATA.from || '', to: '', region: '', int: '', sel: null};
     Object.entries(DATA.groups).forEach(([g, label]) => {
@@ -182,30 +208,45 @@
       return true;
     }
 
-    const svg = d3.select(q('svg.fm-map')); const W = 1000, H = 560;
+    const svg = d3.select(q('svg.fm-map')); const W = 760, H = 640;
     svg.attr('viewBox', `0 0 ${W} ${H}`).attr('preserveAspectRatio', 'xMidYMid meet');
     const bbox = {type: 'Feature', geometry: {type: 'Polygon', coordinates: [[[UG.minLon, UG.minLat], [UG.maxLon, UG.minLat], [UG.maxLon, UG.maxLat], [UG.minLon, UG.maxLat], [UG.minLon, UG.minLat]]]}};
     const proj = d3.geoMercator().fitExtent([[20, 20], [W - 20, H - 20]], features.length ? {type: 'FeatureCollection', features} : bbox);
     const pathG = d3.geoPath(proj);
-    const g0 = svg.append('g'), gD = g0.append('g'), gP = g0.append('g');
+    const g0 = svg.append('g'), gO = g0.append('g'), gD = g0.append('g'), gL = g0.append('g'), gP = g0.append('g');
+    // Country outline: a thick stroke under the filled areas, so only its outer half shows.
+    const outline = gO.selectAll('path').data(features).join('path').attr('class', 'fm-outline').attr('d', pathG);
     if (!features.length) g0.insert('path', ':first-child').datum(d3.geoGraticule().step([1, 1])()).attr('d', pathG).attr('fill', 'none').attr('stroke', '#e2e6ec');
     const RAMP = ['#f4f6f9', '#e4e8ee', '#d3d9e2', '#c1c9d4', '#adb7c4', '#98a3b2'];
     const districts = gD.selectAll('path').data(features).join('path').attr('class', 'fm-district').attr('d', pathG)
-      .on('mousemove', (e, f) => tip(e, [f.properties.name + ' district', (f._n || 0) + ' completed interviews shown'])).on('mouseleave', hideTip);
+      .attr('fill', f => REGION_COL[f._region] || '#eef1f5')
+      .on('mousemove', (e, f) => tip(e, [f.properties.name + ' county', (f._region || 'Region not mapped'), (f._n || 0) + ' completed interviews shown'])).on('mouseleave', hideTip);
+    // Region labels at the area-weighted centre of each region, with the number of TB units sampled there.
+    const unitsIn = d3.rollup(DATA.units, v => v.length, u => u.region);
+    const labs = [...d3.group(features.filter(f => f._region), f => f._region)].map(([r, fs]) => {
+      let a = 0, x = 0, y = 0; fs.forEach(f => { const w = pathG.area(f), c = pathG.centroid(f); if (w > 0 && isFinite(c[0])) { a += w; x += c[0] * w; y += c[1] * w; } });
+      return {r, x: x / a, y: y / a, n: unitsIn.get(r) || 0};
+    }).filter(l => isFinite(l.x));
+    const OFFSET = {'Kampala': [26, 14], 'South Buganda': [-10, 26]};
+    const labG = gL.selectAll('text').data(labs).join('text').attr('class', 'fm-rlab')
+      .attr('transform', l => { const o = OFFSET[l.r] || [0, 0]; return `translate(${l.x + o[0]},${l.y + o[1]})`; });
+    labG.append('tspan').attr('class', 'n').attr('x', 0).text(l => l.r);
+    labG.append('tspan').attr('class', 's').attr('x', 0).attr('dy', '1.15em').text(l => l.n ? l.n + ' TB unit' + (l.n === 1 ? '' : 's') : 'not sampled');
+    function sizeLabels() { labG.style('font-size', (11.5 / Math.sqrt(k)) + 'px').attr('stroke-width', 3 / k); outline.attr('stroke-width', 2.4 / k); }
     let k = 1;
     const zoom = d3.zoom().scaleExtent([1, 40]).on('zoom', e => { k = e.transform.k; g0.attr('transform', e.transform);
-      gP.selectAll('path').attr('d', p => d3.symbol(SHAPES[p.g], 70 / (k * 0.85))()).attr('stroke-width', p => (p.i === state.sel ? 2.5 : 1) / k); districts.attr('stroke-width', .6 / k); });
+      gP.selectAll('path').attr('d', p => d3.symbol(SHAPES[p.g], 60 / (k * 0.85))()).attr('stroke-width', p => (p.i === state.sel ? 2.5 : 1) / k); districts.attr('stroke-width', .5 / k); sizeLabels(); });
     svg.call(zoom);
     root.querySelector('[data-z=in]').onclick = () => svg.transition().call(zoom.scaleBy, 1.6);
     root.querySelector('[data-z=out]').onclick = () => svg.transition().call(zoom.scaleBy, 1 / 1.6);
     root.querySelector('[data-z=fit]').onclick = () => fit();
+    sizeLabels();
     function fit() { svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity); }
     function zoomToRegion() {
-      const pts = P.filter(p => p.lat != null && (!state.region || p.region === state.region));
-      if (!state.region || !pts.length) return fit();
-      const xy = pts.map(p => proj([p.lon, p.lat]));
-      const [x0, x1] = d3.extent(xy, d => d[0]), [y0, y1] = d3.extent(xy, d => d[1]);
-      const s = Math.min(8, 0.8 / Math.max((x1 - x0 + 40) / W, (y1 - y0 + 40) / H));
+      const fs = features.filter(f => f._region === state.region);
+      if (!state.region || !fs.length) return fit();
+      const [[x0, y0], [x1, y1]] = pathG.bounds({type: 'FeatureCollection', features: fs});
+      const s = Math.min(8, 0.85 / Math.max((x1 - x0 + 20) / W, (y1 - y0 + 20) / H));
       svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(s).translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
     }
     function tip(e, lines) { tipEl.replaceChildren(...lines.map((t, i) => { const d = document.createElement('div'); if (!i) d.className = 't'; d.textContent = t; return d; }));
@@ -217,8 +258,8 @@
       const dl = document.createElement('dl');
       const row = (kk, v) => { const dt = document.createElement('dt'); dt.textContent = kk; const dd = document.createElement('dd'); dd.textContent = v == null || v === '' ? 'Not recorded' : v; dl.append(dt, dd); };
       row('Status', p.st.replace(/_/g, ' ')); row('Date', p.d); row('TB unit', p.unit);
-      row('District', p.district + (p.dist && p.dist.toLowerCase() !== String(p.district).toLowerCase() ? ' (GPS falls in ' + p.dist + ')' : ''));
-      row('Region', p.region); row('Interviewer initials', p.ini); row('Kobo account', p.user);
+      row('District', p.district); row('Region', p.region);
+      row('GPS location', p.lat == null ? null : p.dist ? p.dist + ' county' + (p.gpsRegion ? ', ' + p.gpsRegion : '') : 'Outside the boundary map'); row('Interviewer initials', p.ini); row('Kobo account', p.user);
       row('Assigned RA(s)', p.ras.length ? p.ras.join('; ') : 'None assigned');
       row('Duration', p.dur != null ? Math.round(p.dur) + ' minutes' : null); row('GPS accuracy', p.acc != null ? p.acc + ' m' : null); row('Submission', p.id);
       box.appendChild(dl);
@@ -229,14 +270,12 @@
       const shown = P.filter(p => passes(p)), onMap = shown.filter(p => p.lat != null);
       features.forEach(f => f._n = 0);
       onMap.forEach(p => { if (p.dist && p.done) { const f = features.find(f => f.properties.name === p.dist); if (f) f._n++; } });
-      const max = d3.max(features, f => f._n) || 0;
-      const qz = d3.scaleQuantize().domain([1, Math.max(max, 1)]).range(RAMP.slice(1));
-      districts.attr('fill', f => f._n ? qz(f._n) : RAMP[0]);
-      q('.fm-ramp').replaceChildren(...RAMP.map(c => { const s = document.createElement('span'); s.style.background = c; return s; }));
-      q('.fm-rampl').textContent = max ? '0 to ' + max : 'No completed interviews in this view';
+      if (!q('.fm-ramp').childElementCount) q('.fm-ramp').replaceChildren(...Object.entries(REGION_COL).map(([r, c]) => { const d = document.createElement('div'), i = document.createElement('i'); i.style.background = c; d.append(i, document.createTextNode(r)); return d; }));
+      q('.fm-rampl').textContent = '';
+      districts.attr('fill', f => { const c = REGION_COL[f._region] || '#eef1f5'; return !state.region || f._region === state.region ? c : d3.interpolateRgb(c, '#ffffff')(0.65); });
       gP.selectAll('path').data(onMap, p => p.i).join('path').attr('class', 'fm-pt')
         .attr('transform', p => { const [x, y] = proj([p.lon, p.lat]); return `translate(${x},${y})`; })
-        .attr('d', p => d3.symbol(SHAPES[p.g], 70 / (k * 0.85))()).style('fill', p => COLORS[p.g]).attr('stroke-width', p => (p.i === state.sel ? 2.5 : 1) / k)
+        .attr('d', p => d3.symbol(SHAPES[p.g], 60 / (k * 0.85))()).style('fill', p => COLORS[p.g]).attr('stroke-width', p => (p.i === state.sel ? 2.5 : 1) / k)
         .attr('fill-opacity', p => p.done ? 0.95 : 0.35)
         .on('mousemove', (e, p) => tip(e, [DATA.groups[p.g] + ' · ' + p.d, p.unit + (p.district ? ', ' + p.district : ''), 'Interviewer: ' + who(p), (p.dur != null ? Math.round(p.dur) + ' min · ' : '') + p.st.replace(/_/g, ' ')].concat(p.flags.length ? ['⚠ ' + p.flags.join('; ')] : [])))
         .on('mouseleave', hideTip).on('click', (e, p) => { state.sel = p.i; details(p); render(); });
