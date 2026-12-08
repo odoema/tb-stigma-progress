@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-08T15:27+00:00",
+ "generated_at": "2026-12-08T15:42+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -69,20 +69,21 @@
   },
   "hw": {
    "by_day": {
-    "2026-12-08": 58
+    "2026-12-08": 64
    },
-   "completed": 58,
+   "completed": 64,
    "done_by_unit": {
     "1063": 1,
     "1100": 5,
     "1213": 3,
     "1307": 4,
     "1498": 5,
-    "1606": 4,
+    "1606": 5,
     "177": 5,
     "2084": 3,
     "254": 3,
     "257": 1,
+    "407": 5,
     "608": 5,
     "659": 5,
     "663": 2,
@@ -93,39 +94,40 @@
    "label": "Health workers",
    "profile": {
     "Age group": {
-     "18_24": 2,
-     "25_44": 43,
-     "45_64": 12,
+     "18_24": 3,
+     "25_44": 47,
+     "45_64": 13,
      "65_plus": 1
     },
     "Cadre": {
-     "1": 1,
+     "1": 2,
      "10": 2,
      "11": 3,
-     "2": 6,
-     "3": 13,
+     "2": 7,
+     "3": 14,
      "4": 3,
      "5": 7,
-     "6": 1,
+     "6": 2,
+     "7": 1,
      "8": 4,
      "9": 3,
-     "not_recorded": 15
+     "not_recorded": 16
     },
     "Sex": {
-     "female": 32,
-     "male": 26
+     "female": 35,
+     "male": 29
     }
    },
    "quality": {
     "duplicate_ids": 0,
-    "median_minutes": 37.0,
+    "median_minutes": 39.6,
     "refused": 0,
-    "short_interviews": 8,
+    "short_interviews": 9,
     "short_threshold_minutes": 15,
-    "with_gps": 18
+    "with_gps": 24
    },
    "status": {
-    "completed": 58
+    "completed": 64
    },
    "status_by_unit": {
     "1063": {
@@ -144,7 +146,7 @@
      "completed": 5
     },
     "1606": {
-     "completed": 4
+     "completed": 5
     },
     "177": {
      "completed": 5
@@ -157,6 +159,9 @@
     },
     "257": {
      "completed": 1
+    },
+    "407": {
+     "completed": 5
     },
     "608": {
      "completed": 5
@@ -177,7 +182,7 @@
      "completed": 2
     }
    },
-   "submissions": 58
+   "submissions": 64
   },
   "pwtb": {
    "by_day": {
