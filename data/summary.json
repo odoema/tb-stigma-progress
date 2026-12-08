@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-08T16:12+00:00",
+ "generated_at": "2026-12-08T16:28+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -87,18 +87,21 @@
   },
   "hw": {
    "by_day": {
-    "2026-12-08": 71
+    "2026-12-08": 78
    },
-   "completed": 71,
+   "completed": 78,
    "done_by_unit": {
+    "1039": 4,
     "1063": 1,
     "1100": 5,
     "1213": 3,
     "1307": 4,
     "1498": 5,
+    "1518": 1,
     "1606": 5,
     "177": 5,
     "1855": 1,
+    "2051": 1,
     "2084": 3,
     "228": 3,
     "254": 3,
@@ -110,47 +113,50 @@
     "75": 5,
     "808": 3,
     "887": 5,
-    "995": 2
+    "995": 3
    },
    "label": "Health workers",
    "profile": {
     "Age group": {
      "18_24": 3,
-     "25_44": 54,
+     "25_44": 61,
      "45_64": 13,
      "65_plus": 1
     },
     "Cadre": {
      "1": 2,
      "10": 2,
-     "11": 4,
-     "2": 7,
-     "3": 17,
+     "11": 6,
+     "2": 8,
+     "3": 19,
      "4": 3,
-     "5": 9,
+     "5": 10,
      "6": 2,
      "7": 1,
-     "8": 4,
+     "8": 5,
      "9": 3,
      "not_recorded": 17
     },
     "Sex": {
-     "female": 37,
-     "male": 34
+     "female": 41,
+     "male": 37
     }
    },
    "quality": {
-    "duplicate_ids": 0,
+    "duplicate_ids": 1,
     "median_minutes": 42.2,
     "refused": 0,
     "short_interviews": 10,
     "short_threshold_minutes": 15,
-    "with_gps": 27
+    "with_gps": 33
    },
    "status": {
-    "completed": 71
+    "completed": 78
    },
    "status_by_unit": {
+    "1039": {
+     "completed": 4
+    },
     "1063": {
      "completed": 1
     },
@@ -166,6 +172,9 @@
     "1498": {
      "completed": 5
     },
+    "1518": {
+     "completed": 1
+    },
     "1606": {
      "completed": 5
     },
@@ -173,6 +182,9 @@
      "completed": 5
     },
     "1855": {
+     "completed": 1
+    },
+    "2051": {
      "completed": 1
     },
     "2084": {
@@ -209,10 +221,10 @@
      "completed": 5
     },
     "995": {
-     "completed": 2
+     "completed": 3
     }
    },
-   "submissions": 71
+   "submissions": 78
   },
   "pwtb": {
    "by_day": {
