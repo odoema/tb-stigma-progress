@@ -1,5 +1,6 @@
 {
-  "_note": "KoboToolbox asset UIDs for the four questionnaires (from each project's URL). These are not secret; the API token is stored as the KOBO_TOKEN repository secret.",
+  "_note": "KoboToolbox asset UIDs for the four questionnaires (from each project's URL). These are not secret; the API token is stored as the KOBO_TOKEN repository secret. count_from (YYYY-MM-DD) is the first day of fieldwork: records dated earlier are test or training records and are not counted.",
+  "count_from": "2026-12-08",
   "assets": {
     "pwtb": "apNw8Sbgq7K7zTNfD8bqJb",
     "fam": "anWSX2tktYCR8EMFu2wAfq",
