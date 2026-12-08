@@ -110,13 +110,13 @@
         <div class="fm-kpi"><div class="v" data-k="n">0</div><div class="l">Interviews on the map</div></div>
         <div class="fm-kpi"><div class="v" data-k="u">0</div><div class="l">TB units with interviews</div></div>
         <div class="fm-kpi"><div class="v" data-k="i">0</div><div class="l">Interviewers active</div></div>
-        <div class="fm-kpi"><div class="v" data-k="g">0</div><div class="l">Without GPS (not on the map)</div></div>
+        <div class="fm-kpi"><div class="v" data-k="g">0</div><div class="l">Without GPS</div></div>
         <div class="fm-kpi"><div class="v" data-k="f">0</div><div class="l">Flagged for checking</div></div>
       </div>
       <div class="fm-main">
         <div class="fm-mapbox"><svg class="fm-map" role="img" aria-label="Map of Uganda showing interview locations"></svg>
           <div class="fm-zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button><button type="button" data-z="fit" aria-label="Reset view">&#8634;</button></div>
-          <div class="fm-scale">Study regions (hover over an area for its interview count)<div class="fm-ramp"></div><div class="fm-rampl"></div></div></div>
+          <div class="fm-scale">Study regions (hover over an area for its interview count). Hollow markers: no GPS, location estimated<div class="fm-ramp"></div><div class="fm-rampl"></div></div></div>
         <div class="fm-detail"><h4>Interview details</h4><p class="fm-note" style="margin:0">Hover over a point for a summary, or click it to show the details here. Scroll or use + and &minus; to zoom; drag to move.</p></div>
       </div>
       <h4 class="fm-h">Interviewers</h4>
@@ -139,7 +139,7 @@
     const who = p => p.ini || 'Initials not recorded';
     const P = DATA.points.map((p, i) => {
       const flags = [];
-      if (p.lat == null) flags.push('No GPS');
+      if (p.est) flags.push('No GPS: location estimated'); else if (p.lat == null) flags.push('No GPS');
       else if (p.lon < UG.minLon || p.lon > UG.maxLon || p.lat < UG.minLat || p.lat > UG.maxLat) flags.push('GPS outside Uganda');
       if (p.acc != null && p.acc > LOWACC) flags.push('GPS accuracy ' + p.acc + ' m');
       if (p.st === 'completed' && p.dur != null && p.dur < SHORT) flags.push('Short: ' + Math.round(p.dur) + ' min');
@@ -235,7 +235,7 @@
     function sizeLabels() { labG.style('font-size', (11.5 / Math.sqrt(k)) + 'px').attr('stroke-width', 3 / k); outline.attr('stroke-width', 2.4 / k); }
     let k = 1;
     const zoom = d3.zoom().scaleExtent([1, 40]).on('zoom', e => { k = e.transform.k; g0.attr('transform', e.transform);
-      gP.selectAll('path').attr('d', p => d3.symbol(SHAPES[p.g], 60 / (k * 0.85))()).attr('stroke-width', p => (p.i === state.sel ? 2.5 : 1) / k); districts.attr('stroke-width', .5 / k); sizeLabels(); });
+      gP.selectAll('path').attr('d', p => d3.symbol(SHAPES[p.g], 60 / (k * 0.85))()).attr('stroke-width', p => (p.i === state.sel ? 2.5 : p.est ? 1.8 : 1) / k).style('stroke', p => p.est ? COLORS[p.g] : null); districts.attr('stroke-width', .5 / k); sizeLabels(); });
     svg.call(zoom);
     root.querySelector('[data-z=in]').onclick = () => svg.transition().call(zoom.scaleBy, 1.6);
     root.querySelector('[data-z=out]').onclick = () => svg.transition().call(zoom.scaleBy, 1 / 1.6);
@@ -259,9 +259,9 @@
       const row = (kk, v) => { const dt = document.createElement('dt'); dt.textContent = kk; const dd = document.createElement('dd'); dd.textContent = v == null || v === '' ? 'Not recorded' : v; dl.append(dt, dd); };
       row('Status', p.st.replace(/_/g, ' ')); row('Date', p.d); row('TB unit', p.unit);
       row('District', p.district); row('Region', p.region);
-      row('GPS location', p.lat == null ? null : p.dist ? p.dist + ' county' + (p.gpsRegion ? ', ' + p.gpsRegion : '') : 'Outside the boundary map'); row('Interviewer', p.ini);
+      row('Map location', p.lat == null ? null : p.dist ? p.dist + ' county' + (p.gpsRegion ? ', ' + p.gpsRegion : '') : 'Outside the boundary map'); row('Interviewer', p.ini);
       row('Assigned RA(s)', p.ras.length ? p.ras.join('; ') : 'None assigned');
-      row('Duration', p.dur != null ? Math.round(p.dur) + ' minutes' : null); row('GPS accuracy', p.acc != null ? p.acc + ' m' : null); row('Record ID', p.id);
+      row('Duration', p.dur != null ? Math.round(p.dur) + ' minutes' : null); row(p.est ? 'Location' : 'GPS accuracy', p.est ? 'Estimated from ' + p.est.n + ' GPS reading' + (p.est.n === 1 ? '' : 's') + ' (' + p.est.basis + ')' : p.acc != null ? p.acc + ' m' : null); row('Record ID', p.id);
       box.appendChild(dl);
       if (p.flags.length) { const f = document.createElement('div'); f.style.marginTop = '8px'; p.flags.forEach(t => { const s = document.createElement('span'); s.className = 'fm-flag'; s.textContent = t; f.appendChild(s); }); box.appendChild(f); }
     }
@@ -275,20 +275,20 @@
       districts.attr('fill', f => { const c = REGION_COL[f._region] || '#eef1f5'; return !state.region || f._region === state.region ? c : d3.interpolateRgb(c, '#ffffff')(0.65); });
       gP.selectAll('path').data(onMap, p => p.i).join('path').attr('class', 'fm-pt')
         .attr('transform', p => { const [x, y] = proj([p.lon, p.lat]); return `translate(${x},${y})`; })
-        .attr('d', p => d3.symbol(SHAPES[p.g], 60 / (k * 0.85))()).style('fill', p => COLORS[p.g]).attr('stroke-width', p => (p.i === state.sel ? 2.5 : 1) / k)
+        .attr('d', p => d3.symbol(SHAPES[p.g], 60 / (k * 0.85))()).style('fill', p => p.est ? '#fff' : COLORS[p.g]).attr('stroke-width', p => (p.i === state.sel ? 2.5 : p.est ? 1.8 : 1) / k).style('stroke', p => p.est ? COLORS[p.g] : null)
         .attr('fill-opacity', p => p.done ? 0.95 : 0.35)
-        .on('mousemove', (e, p) => tip(e, [DATA.groups[p.g] + ' · ' + p.d, p.unit + (p.district ? ', ' + p.district : ''), 'Interviewer: ' + who(p), (p.dur != null ? Math.round(p.dur) + ' min · ' : '') + p.st.replace(/_/g, ' ')].concat(p.flags.length ? ['⚠ ' + p.flags.join('; ')] : [])))
+        .on('mousemove', (e, p) => tip(e, [DATA.groups[p.g] + ' · ' + p.d, p.unit + (p.district ? ', ' + p.district : ''), 'Interviewer: ' + who(p), (p.dur != null ? Math.round(p.dur) + ' min · ' : '') + p.st.replace(/_/g, ' ')].concat(p.est ? ['Location estimated (' + p.est.basis + ')'] : []).concat(p.flags.length ? ['⚠ ' + p.flags.join('; ')] : [])))
         .on('mouseleave', hideTip).on('click', (e, p) => { state.sel = p.i; details(p); render(); });
       root.querySelectorAll('.fm-lg').forEach(l => { l.querySelector('b').textContent = P.filter(p => p.g === l.dataset.g && passes(p, true)).length; });
       const kpi = (kk, v) => { q('[data-k=' + kk + ']').textContent = v; };
       const flagged = shown.filter(p => p.flags.length);
       kpi('n', onMap.length); kpi('u', new Set(shown.filter(p => p.done).map(p => p.unit)).size + ' of ' + DATA.units.length);
-      kpi('i', new Set(shown.map(who)).size); kpi('g', shown.filter(p => p.lat == null).length); kpi('f', flagged.length);
+      kpi('i', new Set(shown.map(who)).size); kpi('g', shown.filter(p => p.lat == null || p.est).length); q('[data-k=g]').nextElementSibling.textContent = 'Without GPS (' + shown.filter(p => p.est).length + ' placed by estimate)'; kpi('f', flagged.length);
       let rows = [...d3.group(shown, who)].map(([name, ps]) => {
         const done = ps.filter(p => p.done), durs = done.map(p => p.dur).filter(x => x != null);
         return {name, ras: [...new Set(ps.flatMap(p => p.ras.map(r => r.split(' (')[0])))].join(', '), units: [...new Set(ps.map(p => p.unit))].join('; '),
           n: done.length, pwtb: done.filter(p => p.g === 'pwtb').length, fam: done.filter(p => p.g === 'fam').length, com: done.filter(p => p.g === 'com').length, hw: done.filter(p => p.g === 'hw').length,
-          med: durs.length ? Math.round(d3.median(durs)) : null, short: done.filter(p => p.dur != null && p.dur < SHORT).length, nogps: ps.filter(p => p.lat == null).length, last: d3.max(ps, p => p.d) || ''};
+          med: durs.length ? Math.round(d3.median(durs)) : null, short: done.filter(p => p.dur != null && p.dur < SHORT).length, nogps: ps.filter(p => p.lat == null || p.est).length, last: d3.max(ps, p => p.d) || ''};
       });
       rows.sort((a, b) => { const x = a[sortKey], y = b[sortKey]; return (x == null) - (y == null) || (typeof x === 'number' ? (x - y) : String(x).localeCompare(String(y))) * sortDir; });
       const tb = q('.fm-int-t tbody'); tb.replaceChildren();
@@ -300,7 +300,7 @@
       flagged.sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, 300).forEach(p => { const tr = ft.insertRow(); [p.d, DATA.groups[p.g], p.unit, who(p), p.flags.join('; '), p.id].forEach(v => { tr.insertCell().textContent = v == null ? '' : v; }); });
     }
     root.querySelectorAll('.fm-int-t th').forEach(th => th.onclick = () => { const kk = th.dataset.k; sortDir = sortKey === kk ? -sortDir : (['name', 'ras', 'units', 'last'].includes(kk) ? 1 : -1); sortKey = kk; render(); });
-    q('.fm-foot').textContent = 'Flags: no GPS; GPS outside Uganda; GPS accuracy worse than ' + LOWACC + ' m; completed in under ' + SHORT + ' minutes; form open more than ' + (LONG / 60) + ' hours before sending; unit with no assigned research assistant. Faded points are submissions not marked completed. Locations are rounded: about 1 km for people with TB and family members, 100 m for community households, 10 m for health workers. No respondent names, contacts or answers are included. Do not share screenshots outside the study team.' + (features.length ? ' Boundaries: geoBoundaries (gbOpen).' : '');
+    q('.fm-foot').textContent = 'Hollow markers are interviews without a GPS reading, placed at the median of matching GPS readings: same interviewer and TB unit on the same day first, then any day, then other interviews at the unit. Flags: no GPS; GPS outside Uganda; GPS accuracy worse than ' + LOWACC + ' m; completed in under ' + SHORT + ' minutes; form open more than ' + (LONG / 60) + ' hours before sending; unit with no assigned research assistant. Faded points are submissions not marked completed. Locations are rounded: about 1 km for people with TB and family members, 100 m for community households, 10 m for health workers. No respondent names, contacts or answers are included. Do not share screenshots outside the study team.' + (features.length ? ' Boundaries: geoBoundaries (gbOpen).' : '');
     render();
   }
 })();
