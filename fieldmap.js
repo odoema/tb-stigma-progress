@@ -1,0 +1,267 @@
+// Field map section (study team only).
+// The map data is published encrypted (data/field_map.enc.json). Signing in derives the key from the
+// team email and password in this browser (PBKDF2-SHA256 + AES-GCM); nothing is sent anywhere and
+// nothing is stored. Without the right email and password the file cannot be read.
+(function () {
+  const ENC_URL = 'data/field_map.enc.json';
+  const D3_URL = 'https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js';
+  const root = document.getElementById('fieldmap-root');
+  if (!root) return;
+
+  const css = `
+  #fieldmap-root .fm-login{max-width:420px;margin:6px auto 4px;border:1px solid var(--line,#e2e6ec);border-radius:12px;padding:20px 22px;background:var(--panel,#fff)}
+  #fieldmap-root .fm-login h3{margin:0 0 4px;font-size:17px}
+  #fieldmap-root .fm-login p{margin:0 0 14px;font-size:13px;color:var(--muted,#666)}
+  #fieldmap-root .fm-login label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  #fieldmap-root .fm-login input{width:100%;font:inherit;padding:9px 10px;border:1px solid #cfd5dd;border-radius:8px}
+  #fieldmap-root .fm-login button{margin-top:14px;width:100%;padding:10px;font:inherit;font-weight:600;border-radius:8px;border:0;background:#1b4f8a;color:#fff;cursor:pointer}
+  #fieldmap-root .fm-login button[disabled]{opacity:.6;cursor:wait}
+  #fieldmap-root .fm-msg{min-height:18px;margin-top:10px;font-size:13px;color:#b42318}
+  #fieldmap-root .fm-lock{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:13px;color:var(--muted,#666)}
+  #fieldmap-root .fm-controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;border:1px solid var(--line,#e2e6ec);border-radius:10px;padding:10px 12px;background:var(--panel,#fff)}
+  #fieldmap-root .fm-controls label{font-size:12px;color:var(--muted,#666);display:flex;flex-direction:column;gap:3px}
+  #fieldmap-root select,#fieldmap-root input[type=date]{font:inherit;padding:5px 8px;border:1px solid #cfd5dd;border-radius:6px;background:#fff;min-width:120px}
+  #fieldmap-root .fm-btn{font:inherit;padding:6px 12px;border:1px solid #cfd5dd;border-radius:6px;background:#fff;cursor:pointer}
+  #fieldmap-root .fm-legend{display:flex;gap:6px;flex-wrap:wrap}
+  #fieldmap-root .fm-lg{display:flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line,#e2e6ec);border-radius:16px;cursor:pointer;user-select:none;background:#fff;font-size:13px}
+  #fieldmap-root .fm-lg.off{opacity:.4}
+  #fieldmap-root .fm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+  #fieldmap-root .fm-kpi{border:1px solid var(--line,#e2e6ec);border-radius:10px;padding:10px 12px;background:var(--panel,#fff)}
+  #fieldmap-root .fm-kpi .v{font-size:22px;font-weight:700}#fieldmap-root .fm-kpi .l{font-size:12px;color:var(--muted,#666)}
+  #fieldmap-root .fm-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
+  @media(max-width:900px){#fieldmap-root .fm-main{grid-template-columns:1fr}}
+  #fieldmap-root .fm-mapbox{position:relative;border:1px solid var(--line,#e2e6ec);border-radius:10px;overflow:hidden;background:#fbfcfd}
+  #fieldmap-root svg.fm-map{display:block;width:100%;height:560px;cursor:grab}
+  #fieldmap-root .fm-district{stroke:#fff;stroke-width:.6}#fieldmap-root .fm-district:hover{stroke:#191919;stroke-width:1.2}
+  #fieldmap-root .fm-pt{stroke:#191919;cursor:pointer}
+  #fieldmap-root .fm-zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
+  #fieldmap-root .fm-zoom button{width:32px;height:32px;padding:0;font-size:18px;line-height:1;border:1px solid #cfd5dd;border-radius:6px;background:#fff;cursor:pointer}
+  #fieldmap-root .fm-scale{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);border:1px solid var(--line,#e2e6ec);border-radius:6px;padding:6px 8px;font-size:11px;color:var(--muted,#666)}
+  #fieldmap-root .fm-ramp{display:flex;margin-top:4px}#fieldmap-root .fm-ramp span{width:20px;height:10px}
+  #fieldmap-root .fm-detail{border:1px solid var(--line,#e2e6ec);border-radius:10px;padding:12px 14px;background:var(--panel,#fff);font-size:13px}
+  #fieldmap-root .fm-detail h4{margin:0 0 8px;font-size:15px}
+  #fieldmap-root .fm-detail dl{margin:0;display:grid;grid-template-columns:105px 1fr;gap:4px 8px}#fieldmap-root .fm-detail dt{color:var(--muted,#666)}#fieldmap-root .fm-detail dd{margin:0;word-break:break-word}
+  #fieldmap-root .fm-flag{display:inline-block;background:#fff4e5;color:#b54708;border:1px solid #f1d8a0;border-radius:10px;padding:1px 7px;font-size:11px;margin:2px 3px 0 0}
+  #fieldmap-root h4.fm-h{font-size:15px;margin:18px 0 6px}
+  #fieldmap-root table.fm-t{width:100%;border-collapse:collapse;font-size:13px}
+  #fieldmap-root table.fm-t th,#fieldmap-root table.fm-t td{padding:6px 8px;border-bottom:1px solid var(--line,#e2e6ec);text-align:left}
+  #fieldmap-root table.fm-t th{color:var(--muted,#666);font-weight:600;cursor:pointer;white-space:nowrap}
+  #fieldmap-root .num{text-align:right}
+  #fieldmap-root .fm-note{font-size:12px;color:var(--muted,#666);margin-top:10px;line-height:1.5}
+  .fm-tip{position:fixed;pointer-events:none;background:#191919;color:#fff;padding:7px 10px;border-radius:6px;font-size:12px;line-height:1.45;max-width:280px;display:none;z-index:50}
+  .fm-tip .t{font-weight:600}`;
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+
+  // ---------- sign in ----------
+  root.innerHTML = `<form class="fm-login" autocomplete="on">
+      <h3>Study team sign-in</h3>
+      <p>The field map shows where interviews took place and who conducted them, so it is restricted to the study team.</p>
+      <label for="fm-email">Email</label><input id="fm-email" type="email" autocomplete="username" required>
+      <label for="fm-pass">Password</label><input id="fm-pass" type="password" autocomplete="current-password" required>
+      <button type="submit">Open the field map</button>
+      <div class="fm-msg" role="alert"></div>
+    </form>`;
+  const form = root.querySelector('form'), msg = root.querySelector('.fm-msg'), btn = root.querySelector('button');
+  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    msg.textContent = ''; btn.disabled = true; btn.textContent = 'Checking…';
+    try {
+      const r = await fetch(ENC_URL + '?t=' + Date.now(), {cache: 'no-store'});
+      if (!r.ok) throw new Error('nofile');
+      const doc = await r.json();
+      const email = root.querySelector('#fm-email').value.trim().toLowerCase();
+      const pass = root.querySelector('#fm-pass').value;
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(email + '\n' + pass), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt: b64(doc.salt), iterations: doc.iter}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+      let plain;
+      try { plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: b64(doc.iv)}, key, b64(doc.ct)); }
+      catch (_) { throw new Error('badpass'); }
+      const json = await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+      const payload = JSON.parse(json);
+      root.querySelector('#fm-pass').value = '';
+      if (!window.d3) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = D3_URL; s.onload = ok; s.onerror = () => no(new Error('d3')); document.head.appendChild(s); });
+      showMap(payload.data, payload.geo, doc.updated);
+    } catch (err) {
+      msg.textContent = err.message === 'badpass' ? 'Email or password not recognised.'
+        : err.message === 'nofile' ? 'The field map has not been published yet. Try again later.'
+        : err.message === 'd3' ? 'Could not load the map library. Check your internet connection.'
+        : 'Something went wrong opening the map. Please try again.';
+      btn.disabled = false; btn.textContent = 'Open the field map';
+    }
+  });
+
+  // ---------- map ----------
+  function showMap(DATA, GEO, updated) {
+    const d3 = window.d3;
+    root.innerHTML = `
+      <div class="fm-lock"><span class="fm-upd"></span><button type="button" class="fm-btn fm-signout">Sign out</button></div>
+      <div class="fm-controls">
+        <div class="fm-legend"></div>
+        <label>Status<select class="fm-status"><option value="completed">Completed only</option><option value="all">All submissions</option><option value="other">Not completed</option></select></label>
+        <label>From<input type="date" class="fm-from"></label>
+        <label>To<input type="date" class="fm-to"></label>
+        <label>Region<select class="fm-region"><option value="">All regions</option></select></label>
+        <label>Interviewer<select class="fm-int"><option value="">All interviewers</option></select></label>
+        <button type="button" class="fm-btn fm-reset">Reset</button>
+      </div>
+      <div class="fm-kpis">
+        <div class="fm-kpi"><div class="v" data-k="n">0</div><div class="l">Interviews on the map</div></div>
+        <div class="fm-kpi"><div class="v" data-k="u">0</div><div class="l">TB units with interviews</div></div>
+        <div class="fm-kpi"><div class="v" data-k="i">0</div><div class="l">Interviewers active</div></div>
+        <div class="fm-kpi"><div class="v" data-k="g">0</div><div class="l">Without GPS (not on the map)</div></div>
+        <div class="fm-kpi"><div class="v" data-k="f">0</div><div class="l">Flagged for checking</div></div>
+      </div>
+      <div class="fm-main">
+        <div class="fm-mapbox"><svg class="fm-map" role="img" aria-label="Map of Uganda showing interview locations"></svg>
+          <div class="fm-zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button><button type="button" data-z="fit" aria-label="Reset view">&#8634;</button></div>
+          <div class="fm-scale">Completed interviews per district<div class="fm-ramp"></div><div class="fm-rampl"></div></div></div>
+        <div class="fm-detail"><h4>Interview details</h4><p class="fm-note" style="margin:0">Hover over a point for a summary, or click it to show the details here. Scroll or use + and &minus; to zoom; drag to move.</p></div>
+      </div>
+      <h4 class="fm-h">Interviewers</h4>
+      <div style="overflow-x:auto"><table class="fm-t fm-int-t"><thead><tr>
+        <th data-k="name">Interviewer</th><th data-k="ras">Assigned research assistant(s)</th><th data-k="units">TB units</th>
+        <th class="num" data-k="n">Interviews</th><th class="num" data-k="pwtb">People with TB</th><th class="num" data-k="fam">Family</th><th class="num" data-k="com">Community</th><th class="num" data-k="hw">Health workers</th>
+        <th class="num" data-k="med">Median min</th><th class="num" data-k="short">Short</th><th class="num" data-k="nogps">No GPS</th><th data-k="last">Last interview</th></tr></thead><tbody></tbody></table></div>
+      <h4 class="fm-h">Flagged interviews</h4>
+      <div style="overflow-x:auto"><table class="fm-t fm-flag-t"><thead><tr><th>Date</th><th>Questionnaire</th><th>TB unit</th><th>Interviewer</th><th>Issue</th><th>Submission</th></tr></thead><tbody></tbody></table></div>
+      <p class="fm-note fm-foot"></p>`;
+    const q = s => root.querySelector(s);
+    let tipEl = document.querySelector('.fm-tip'); if (!tipEl) { tipEl = document.createElement('div'); tipEl.className = 'fm-tip'; document.body.appendChild(tipEl); }
+    q('.fm-signout').onclick = () => { tipEl.style.display = 'none'; location.reload(); };
+    q('.fm-upd').textContent = 'Signed in. Map data updated ' + new Date(updated).toLocaleString('en-GB', {timeZone: 'Africa/Kampala', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}) + ' (Kampala time).';
+
+    const COLORS = {pwtb: '#257de0', fam: '#f47230', com: '#00b894', hw: '#f2a600'};
+    const SHAPES = {pwtb: d3.symbolCircle, fam: d3.symbolSquare, com: d3.symbolTriangle, hw: d3.symbolDiamond};
+    const SHORT = 15, LONG = 180, LOWACC = 50;
+    const UG = {minLon: 29.4, maxLon: 35.2, minLat: -1.6, maxLat: 4.4};
+    const who = p => [p.ini, p.user].filter(Boolean).join(' · ') || 'Not recorded';
+    const P = DATA.points.map((p, i) => {
+      const flags = [];
+      if (p.lat == null) flags.push('No GPS');
+      else if (p.lon < UG.minLon || p.lon > UG.maxLon || p.lat < UG.minLat || p.lat > UG.maxLat) flags.push('GPS outside Uganda');
+      if (p.acc != null && p.acc > LOWACC) flags.push('GPS accuracy ' + p.acc + ' m');
+      if (p.st === 'completed' && p.dur != null && p.dur < SHORT) flags.push('Short: ' + Math.round(p.dur) + ' min');
+      if (p.dur != null && p.dur > LONG) flags.push('Open ' + Math.round(p.dur / 60) + ' h before sending');
+      if (p.st === 'completed' && !p.ras.length) flags.push('Unit has no assigned RA');
+      return Object.assign({i, flags, done: p.st === 'completed'}, p);
+    });
+    const features = GEO && GEO.features ? GEO.features : [];
+    P.forEach(p => { if (p.lat != null) { const f = features.find(f => d3.geoContains(f, [p.lon, p.lat])); p.dist = f ? f.properties.name : null; } });
+
+    const state = {groups: new Set(Object.keys(DATA.groups)), status: 'completed', from: DATA.from || '', to: '', region: '', int: '', sel: null};
+    Object.entries(DATA.groups).forEach(([g, label]) => {
+      const el = document.createElement('div'); el.className = 'fm-lg'; el.dataset.g = g; el.setAttribute('role', 'button'); el.tabIndex = 0;
+      el.innerHTML = '<svg width="14" height="14"><path transform="translate(7,7)" stroke="#191919" stroke-width="1"></path></svg><span></span><b></b>';
+      el.querySelector('path').setAttribute('d', d3.symbol(SHAPES[g], 90)()); el.querySelector('path').style.fill = COLORS[g];
+      el.querySelector('span').textContent = label;
+      const toggle = () => { state.groups.has(g) ? state.groups.delete(g) : state.groups.add(g); el.classList.toggle('off', !state.groups.has(g)); render(); };
+      el.onclick = toggle; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+      q('.fm-legend').appendChild(el);
+    });
+    [...new Set(DATA.units.map(u => u.region))].sort().forEach(r => { const o = document.createElement('option'); o.value = r; o.textContent = r; q('.fm-region').appendChild(o); });
+    [...new Set(P.map(who))].sort().forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n; q('.fm-int').appendChild(o); });
+    q('.fm-from').value = state.from;
+    q('.fm-status').onchange = e => { state.status = e.target.value; render(); };
+    q('.fm-from').onchange = e => { state.from = e.target.value; render(); };
+    q('.fm-to').onchange = e => { state.to = e.target.value; render(); };
+    q('.fm-region').onchange = e => { state.region = e.target.value; render(); zoomToRegion(); };
+    q('.fm-int').onchange = e => { state.int = e.target.value; render(); };
+    q('.fm-reset').onclick = () => { Object.assign(state, {groups: new Set(Object.keys(DATA.groups)), status: 'completed', from: DATA.from || '', to: '', region: '', int: ''});
+      q('.fm-status').value = 'completed'; q('.fm-from').value = state.from; q('.fm-to').value = ''; q('.fm-region').value = ''; q('.fm-int').value = '';
+      root.querySelectorAll('.fm-lg').forEach(l => l.classList.remove('off')); render(); fit(); };
+    function passes(p, ignoreGroup) {
+      if (!ignoreGroup && !state.groups.has(p.g)) return false;
+      if (state.status === 'completed' && !p.done) return false;
+      if (state.status === 'other' && p.done) return false;
+      if (state.from && p.d && p.d < state.from) return false;
+      if (state.to && p.d && p.d > state.to) return false;
+      if (state.region && p.region !== state.region) return false;
+      if (state.int && who(p) !== state.int) return false;
+      return true;
+    }
+
+    const svg = d3.select(q('svg.fm-map')); const W = 1000, H = 560;
+    svg.attr('viewBox', `0 0 ${W} ${H}`).attr('preserveAspectRatio', 'xMidYMid meet');
+    const bbox = {type: 'Feature', geometry: {type: 'Polygon', coordinates: [[[UG.minLon, UG.minLat], [UG.maxLon, UG.minLat], [UG.maxLon, UG.maxLat], [UG.minLon, UG.maxLat], [UG.minLon, UG.minLat]]]}};
+    const proj = d3.geoMercator().fitExtent([[20, 20], [W - 20, H - 20]], features.length ? {type: 'FeatureCollection', features} : bbox);
+    const pathG = d3.geoPath(proj);
+    const g0 = svg.append('g'), gD = g0.append('g'), gP = g0.append('g');
+    if (!features.length) g0.insert('path', ':first-child').datum(d3.geoGraticule().step([1, 1])()).attr('d', pathG).attr('fill', 'none').attr('stroke', '#e2e6ec');
+    const RAMP = ['#f4f6f9', '#e4e8ee', '#d3d9e2', '#c1c9d4', '#adb7c4', '#98a3b2'];
+    const districts = gD.selectAll('path').data(features).join('path').attr('class', 'fm-district').attr('d', pathG)
+      .on('mousemove', (e, f) => tip(e, [f.properties.name + ' district', (f._n || 0) + ' completed interviews shown'])).on('mouseleave', hideTip);
+    let k = 1;
+    const zoom = d3.zoom().scaleExtent([1, 40]).on('zoom', e => { k = e.transform.k; g0.attr('transform', e.transform);
+      gP.selectAll('path').attr('d', p => d3.symbol(SHAPES[p.g], 70 / (k * 0.85))()).attr('stroke-width', p => (p.i === state.sel ? 2.5 : 1) / k); districts.attr('stroke-width', .6 / k); });
+    svg.call(zoom);
+    root.querySelector('[data-z=in]').onclick = () => svg.transition().call(zoom.scaleBy, 1.6);
+    root.querySelector('[data-z=out]').onclick = () => svg.transition().call(zoom.scaleBy, 1 / 1.6);
+    root.querySelector('[data-z=fit]').onclick = () => fit();
+    function fit() { svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity); }
+    function zoomToRegion() {
+      const pts = P.filter(p => p.lat != null && (!state.region || p.region === state.region));
+      if (!state.region || !pts.length) return fit();
+      const xy = pts.map(p => proj([p.lon, p.lat]));
+      const [x0, x1] = d3.extent(xy, d => d[0]), [y0, y1] = d3.extent(xy, d => d[1]);
+      const s = Math.min(8, 0.8 / Math.max((x1 - x0 + 40) / W, (y1 - y0 + 40) / H));
+      svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(s).translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
+    }
+    function tip(e, lines) { tipEl.replaceChildren(...lines.map((t, i) => { const d = document.createElement('div'); if (!i) d.className = 't'; d.textContent = t; return d; }));
+      tipEl.style.display = 'block'; tipEl.style.left = Math.min(e.clientX + 14, innerWidth - 300) + 'px'; tipEl.style.top = (e.clientY + 14) + 'px'; }
+    function hideTip() { tipEl.style.display = 'none'; }
+    function details(p) {
+      const box = q('.fm-detail'); box.replaceChildren();
+      const h = document.createElement('h4'); h.textContent = DATA.groups[p.g] + ' interview'; box.appendChild(h);
+      const dl = document.createElement('dl');
+      const row = (kk, v) => { const dt = document.createElement('dt'); dt.textContent = kk; const dd = document.createElement('dd'); dd.textContent = v == null || v === '' ? 'Not recorded' : v; dl.append(dt, dd); };
+      row('Status', p.st.replace(/_/g, ' ')); row('Date', p.d); row('TB unit', p.unit);
+      row('District', p.district + (p.dist && p.dist.toLowerCase() !== String(p.district).toLowerCase() ? ' (GPS falls in ' + p.dist + ')' : ''));
+      row('Region', p.region); row('Interviewer initials', p.ini); row('Kobo account', p.user);
+      row('Assigned RA(s)', p.ras.length ? p.ras.join('; ') : 'None assigned');
+      row('Duration', p.dur != null ? Math.round(p.dur) + ' minutes' : null); row('GPS accuracy', p.acc != null ? p.acc + ' m' : null); row('Submission', p.id);
+      box.appendChild(dl);
+      if (p.flags.length) { const f = document.createElement('div'); f.style.marginTop = '8px'; p.flags.forEach(t => { const s = document.createElement('span'); s.className = 'fm-flag'; s.textContent = t; f.appendChild(s); }); box.appendChild(f); }
+    }
+    let sortKey = 'n', sortDir = -1;
+    function render() {
+      const shown = P.filter(p => passes(p)), onMap = shown.filter(p => p.lat != null);
+      features.forEach(f => f._n = 0);
+      onMap.forEach(p => { if (p.dist && p.done) { const f = features.find(f => f.properties.name === p.dist); if (f) f._n++; } });
+      const max = d3.max(features, f => f._n) || 0;
+      const qz = d3.scaleQuantize().domain([1, Math.max(max, 1)]).range(RAMP.slice(1));
+      districts.attr('fill', f => f._n ? qz(f._n) : RAMP[0]);
+      q('.fm-ramp').replaceChildren(...RAMP.map(c => { const s = document.createElement('span'); s.style.background = c; return s; }));
+      q('.fm-rampl').textContent = max ? '0 to ' + max : 'No completed interviews in this view';
+      gP.selectAll('path').data(onMap, p => p.i).join('path').attr('class', 'fm-pt')
+        .attr('transform', p => { const [x, y] = proj([p.lon, p.lat]); return `translate(${x},${y})`; })
+        .attr('d', p => d3.symbol(SHAPES[p.g], 70 / (k * 0.85))()).style('fill', p => COLORS[p.g]).attr('stroke-width', p => (p.i === state.sel ? 2.5 : 1) / k)
+        .attr('fill-opacity', p => p.done ? 0.95 : 0.35)
+        .on('mousemove', (e, p) => tip(e, [DATA.groups[p.g] + ' · ' + p.d, p.unit + (p.district ? ', ' + p.district : ''), 'Interviewer: ' + who(p), (p.dur != null ? Math.round(p.dur) + ' min · ' : '') + p.st.replace(/_/g, ' ')].concat(p.flags.length ? ['⚠ ' + p.flags.join('; ')] : [])))
+        .on('mouseleave', hideTip).on('click', (e, p) => { state.sel = p.i; details(p); render(); });
+      root.querySelectorAll('.fm-lg').forEach(l => { l.querySelector('b').textContent = P.filter(p => p.g === l.dataset.g && passes(p, true)).length; });
+      const kpi = (kk, v) => { q('[data-k=' + kk + ']').textContent = v; };
+      const flagged = shown.filter(p => p.flags.length);
+      kpi('n', onMap.length); kpi('u', new Set(shown.filter(p => p.done).map(p => p.unit)).size + ' of ' + DATA.units.length);
+      kpi('i', new Set(shown.map(who)).size); kpi('g', shown.filter(p => p.lat == null).length); kpi('f', flagged.length);
+      let rows = [...d3.group(shown, who)].map(([name, ps]) => {
+        const done = ps.filter(p => p.done), durs = done.map(p => p.dur).filter(x => x != null);
+        return {name, ras: [...new Set(ps.flatMap(p => p.ras.map(r => r.split(' (')[0])))].join(', '), units: [...new Set(ps.map(p => p.unit))].join('; '),
+          n: done.length, pwtb: done.filter(p => p.g === 'pwtb').length, fam: done.filter(p => p.g === 'fam').length, com: done.filter(p => p.g === 'com').length, hw: done.filter(p => p.g === 'hw').length,
+          med: durs.length ? Math.round(d3.median(durs)) : null, short: done.filter(p => p.dur != null && p.dur < SHORT).length, nogps: ps.filter(p => p.lat == null).length, last: d3.max(ps, p => p.d) || ''};
+      });
+      rows.sort((a, b) => { const x = a[sortKey], y = b[sortKey]; return (x == null) - (y == null) || (typeof x === 'number' ? (x - y) : String(x).localeCompare(String(y))) * sortDir; });
+      const tb = q('.fm-int-t tbody'); tb.replaceChildren();
+      if (!rows.length) { const td = tb.insertRow().insertCell(); td.colSpan = 12; td.textContent = 'No interviews match the filters.'; }
+      const NUM = ['n', 'pwtb', 'fam', 'com', 'hw', 'med', 'short', 'nogps'];
+      rows.forEach(r => { const tr = tb.insertRow(); ['name', 'ras', 'units', 'n', 'pwtb', 'fam', 'com', 'hw', 'med', 'short', 'nogps', 'last'].forEach(c => { const td = tr.insertCell(); td.textContent = r[c] == null ? '—' : r[c]; if (NUM.includes(c)) td.className = 'num'; }); });
+      const ft = q('.fm-flag-t tbody'); ft.replaceChildren();
+      if (!flagged.length) { const td = ft.insertRow().insertCell(); td.colSpan = 6; td.textContent = 'Nothing flagged in this view.'; }
+      flagged.sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, 300).forEach(p => { const tr = ft.insertRow(); [p.d, DATA.groups[p.g], p.unit, who(p), p.flags.join('; '), p.id].forEach(v => { tr.insertCell().textContent = v == null ? '' : v; }); });
+    }
+    root.querySelectorAll('.fm-int-t th').forEach(th => th.onclick = () => { const kk = th.dataset.k; sortDir = sortKey === kk ? -sortDir : (['name', 'ras', 'units', 'last'].includes(kk) ? 1 : -1); sortKey = kk; render(); });
+    q('.fm-foot').textContent = 'Flags: no GPS; GPS outside Uganda; GPS accuracy worse than ' + LOWACC + ' m; completed in under ' + SHORT + ' minutes; form open more than ' + (LONG / 60) + ' hours before sending; unit with no assigned research assistant. Faded points are submissions not marked completed. Locations are rounded: about 1 km for people with TB and family members, 100 m for community households, 10 m for health workers. No respondent names, contacts or answers are included. Do not share screenshots outside the study team.' + (features.length ? ' Boundaries: geoBoundaries (gbOpen).' : '');
+    render();
+  }
+})();
