@@ -39,6 +39,8 @@
   th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:7px 8px;position:sticky;top:0;background:var(--panel);vertical-align:bottom}
   td{border-bottom:1px solid var(--line);padding:7px 8px}
   .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;overflow:hidden}.seg button{font:inherit;font-size:13px;border:0;border-right:1px solid var(--line);background:transparent;color:inherit;padding:6px 11px;cursor:pointer;min-height:34px}.seg button:last-child{border-right:0}.seg button.on{background:#0f2a4a;color:#fff;font-weight:600}.seg button span{opacity:.75;margin-left:4px}
+  td.nd{color:#b54708;font-weight:600;cursor:help}
   .pill{display:inline-block;padding:1px 9px;border-radius:10px;border:1px solid var(--line);font-size:12px}
   .bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--warn)}
   select,button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
@@ -212,11 +214,12 @@
     <h2>All TB units</h2>
     <div class="toolbar">
       <select id="pick" aria-label="Region"><option value="">All regions</option></select>
+      <div class="seg noprint" id="uview" role="group" aria-label="Which TB units to show"></div>
       <span class="sub" id="count" style="margin:0"></span>
     </div>
     <div class="tw">
       <table>
-        <thead><tr><th>TB unit</th><th>District</th><th>Region</th><th>Level</th><th>RA assigned</th><th>Status</th><th class="num">Done</th><th class="num">Planned</th></tr></thead>
+        <thead><tr><th>TB unit</th><th>District</th><th>Region</th><th>Level</th><th>RA assigned</th><th>Status</th><th class="num">Done</th><th class="num" title="Submissions not completed: refused, partial, not eligible, respondent absent and similar">Not completed</th><th class="num">Planned</th></tr></thead>
         <tbody id="unitRows"></tbody>
       </table>
     </div>
@@ -325,7 +328,7 @@ const UPDATES = [
   {date: '2026-12-07', text: 'Connected to the four field questionnaires (Appendices I-IV): progress, timeline, response, data quality and sample profile now update automatically from KoboToolbox every 6 hours.'}
 ];
 
-let UNITS = UNITS_RAW.map(r => ({region: r[0], district: r[1], unit: r[2], level: r[3], ra: r[4] === 1, status: r[5] || 'Not started', target: r[6], done: r[7].slice()}));
+let UNITS = UNITS_RAW.map(r => ({region: r[0], district: r[1], unit: r[2], level: r[3], ra: r[4] === 1, status: r[5] || 'Not started', target: r[6], done: r[7].slice(), nd: {}}));
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const fmt = v => Number(v).toLocaleString('en-GB');
@@ -450,15 +453,26 @@ function render() {
   const pick = $('pick'), keep = pick.value; pick.replaceChildren(new Option('All regions', ''), ...regions.map(r => new Option(r, r))); pick.value = regions.includes(keep) ? keep : '';
   const draw = () => {
     const tb = $('unitRows'); tb.replaceChildren();
-    const rows = UNITS.filter(u => (!pick.value || u.region === pick.value) && (!DAY || sum(u.done) > 0));
-    document.querySelector('#units h2').textContent = DAY ? 'TB units with completed interviews on ' + dayLabel(DAY) : 'All TB units';
-    $('count').textContent = rows.length + ' unit' + (rows.length === 1 ? '' : 's') + ' shown' + (DAY ? ' (units with no interviews that day are left out)' : '');
-    if (DAY && !rows.length) { const tr = el('tr'), td = el('td', 'empty', NEEDSIGN ? 'Sign in to the field map to list the TB units for this day.' : 'No completed interviews at any TB unit on this day.'); td.colSpan = 8; tr.appendChild(td); tb.appendChild(tr); }
+    const ndN = u => sum(Object.values(u.nd || {})), inReg = UNITS.filter(u => !pick.value || u.region === pick.value);
+    const when = DAY ? ' on ' + dayLabel(DAY) : ' so far';
+    const VIEWS = [['done', 'With interviews', u => sum(u.done) > 0, 'TB units with completed interviews' + when],
+      ['nd', 'Not completed', u => ndN(u) > 0, 'TB units with submissions not completed' + when],
+      ['none', DAY ? 'No interviews' : 'Not started', u => sum(u.done) === 0, DAY ? 'TB units with no completed interviews on ' + dayLabel(DAY) : 'TB units with no completed interviews yet'],
+      ['all', 'All units', () => true, 'All TB units']];
+    if (!UVIEW || !VIEWS.some(v => v[0] === UVIEW)) UVIEW = DAY ? 'done' : 'all';
+    const seg = $('uview'); seg.replaceChildren();
+    VIEWS.forEach(([k, lab, f]) => { const b = el('button', k === UVIEW ? 'on' : ''); b.type = 'button'; b.append(lab); b.appendChild(el('span', '', '(' + inReg.filter(f).length + ')')); b.onclick = () => { UVIEW = k; UVIEW_SET = true; draw(); }; seg.appendChild(b); });
+    const V = VIEWS.find(v => v[0] === UVIEW), rows = inReg.filter(V[2]);
+    document.querySelector('#units h2').textContent = V[3];
+    $('count').textContent = rows.length + ' unit' + (rows.length === 1 ? '' : 's') + ' shown';
+    if (!rows.length) { const tr = el('tr'), td = el('td', 'empty', DAY && NEEDSIGN ? 'Sign in to the field map to list the TB units for this day.' : UVIEW === 'nd' ? 'No submissions marked as not completed' + when + '.' : UVIEW === 'none' ? 'Every TB unit has completed interviews' + when + '.' : 'No TB units to show.'); td.colSpan = 9; tr.appendChild(td); tb.appendChild(tr); }
+    if (UVIEW === 'nd') rows.sort((a, b) => ndN(b) - ndN(a));
     rows.forEach(u => {
       const tr = el('tr');
       tr.append(el('td', '', u.unit), el('td', '', u.district), el('td', '', u.region), el('td', '', u.level), el('td', u.ra ? '' : 'bad', u.ra ? 'Yes' : 'No'));
       const st = el('td'); st.appendChild(el('span', 'pill ' + (u.status === 'Complete' ? 'ok' : u.status === 'On hold' ? 'bad' : (u.status === 'In field' || u.status === 'Mop-up') ? 'warn' : ''), u.status)); tr.appendChild(st);
-      tr.append(el('td', 'num', fmt(sum(u.done))), el('td', 'num', fmt(sum(u.target))));
+      const n = ndN(u), ndc = el('td', 'num' + (n ? ' nd' : ''), n ? fmt(n) : '–'); if (n) ndc.title = Object.entries(u.nd).map(([k, v]) => k.replace(/_/g, ' ') + ': ' + v).join(', ');
+      tr.append(el('td', 'num', fmt(sum(u.done))), ndc, el('td', 'num', fmt(sum(u.target))));
       tb.appendChild(tr);
     });
   };
@@ -486,10 +500,11 @@ function render() {
 
 function applySummary(s) {
   SUMMARY = s;
-  const byName = new Map(UNITS.map(u => [u.unit, u]));
+  const byName = new Map(UNITS.map(u => [u.unit, u])); UNITS.forEach(u => { u.nd = {}; });
   GROUPS.forEach((g, i) => {
     const grp = s.groups[g.key]; if (!grp) return;
     Object.entries(grp.done_by_unit).forEach(([code, n]) => { const u = byName.get(CODE_TO_UNIT[code]); if (u) u.done[i] = n; });
+    Object.entries(grp.status_by_unit || {}).forEach(([code, sts]) => { const u = byName.get(CODE_TO_UNIT[code]); if (u) Object.entries(sts).forEach(([st, n]) => { if (st !== 'completed') u.nd[st] = (u.nd[st] || 0) + n; }); });
   });
   UNITS.forEach(u => {
     if (u.status !== 'Not started') return;
@@ -501,7 +516,7 @@ function applySummary(s) {
   $('srcnote').textContent = ', updated automatically from the field questionnaires';
 }
 // ---- Day selector: all days, or one fieldwork day at a time (figures from summary.groups[g].days[day])
-let FULL = null, DAY = '', NEEDSIGN = false;
+let FULL = null, DAY = '', NEEDSIGN = false, UVIEW = '', UVIEW_SET = false;
 const dayLabel = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'});
 function emptyGroup(g) { return {label: g.label, submissions: 0, completed: 0, status: {}, done_by_unit: {}, status_by_unit: {}, by_day: {}, profile: {}, quality: {median_minutes: null, short_interviews: 0, with_gps: 0, duplicate_ids: 0, refused: 0}}; }
 // Single-day figures worked out from the signed-in field map records (used when the summary has no per-day split).
@@ -510,15 +525,16 @@ function dayFromPoints(day, g) {
   const ps = (window.TB_POINTS || []).filter(p => p.g === g.key && p.d === day), done = ps.filter(p => p.st === 'completed');
   const status = {}, dbu = {}; ps.forEach(p => { status[p.st] = (status[p.st] || 0) + 1; });
   done.forEach(p => { const c = code[p.unit] || p.unit; dbu[c] = (dbu[c] || 0) + 1; });
+  const sbu = {}; ps.forEach(p => { const c = code[p.unit] || p.unit; (sbu[c] = sbu[c] || {})[p.st] = (sbu[c][p.st] || 0) + 1; });
   const durs = done.map(p => p.dur).filter(x => x != null).sort((a, b) => a - b), mid = durs.length >> 1;
-  return {label: g.label, submissions: ps.length, completed: done.length, status, done_by_unit: dbu, status_by_unit: {}, by_day: done.length ? {[day]: done.length} : {}, profile: {},
+  return {label: g.label, submissions: ps.length, completed: done.length, status, done_by_unit: dbu, status_by_unit: sbu, by_day: done.length ? {[day]: done.length} : {}, profile: {},
     quality: {median_minutes: durs.length ? Math.round((durs.length % 2 ? durs[mid] : (durs[mid - 1] + durs[mid]) / 2) * 10) / 10 : null, short_interviews: done.filter(p => p.dur != null && p.dur < 15).length,
       with_gps: done.filter(p => p.lat != null && !p.est).length, duplicate_ids: 0, refused: status.refused || 0}};
 }
 window.addEventListener('tbpoints', () => { if (DAY) showDay(DAY); });
 function showDay(d) {
-  DAY = d || '';
-  UNITS = UNITS_RAW.map(r => ({region: r[0], district: r[1], unit: r[2], level: r[3], ra: r[4] === 1, status: r[5] || 'Not started', target: r[6], done: r[7].slice()}));
+  DAY = d || ''; if (!UVIEW_SET) UVIEW = '';
+  UNITS = UNITS_RAW.map(r => ({region: r[0], district: r[1], unit: r[2], level: r[3], ra: r[4] === 1, status: r[5] || 'Not started', target: r[6], done: r[7].slice(), nd: {}}));
   const hasDays = GROUPS.some(g => (FULL.groups[g.key] || {}).days), pts = !!window.TB_POINTS;
   const pick1 = g => hasDays ? (((FULL.groups[g.key] || {}).days || {})[DAY] || emptyGroup(g)) : pts ? dayFromPoints(DAY, g)
     : Object.assign(emptyGroup(g), {completed: ((FULL.groups[g.key] || {}).by_day || {})[DAY] || 0});
