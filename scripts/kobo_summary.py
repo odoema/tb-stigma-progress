@@ -142,6 +142,13 @@ def main():
         recs = fetch_all(server, token, uid)
         print(f"{key}: {len(recs)} submissions")
         groups[key] = summarise(key, recs, start)
+        # One sub-summary per fieldwork day, so the command centre can show a single day (e.g. only 9 December).
+        by_day_recs = defaultdict(list)
+        for raw in recs:
+            d = day_of(flatten(raw), FORMS[key]["date"])
+            if d and (not start or d >= start):
+                by_day_recs[d].append(raw)
+        groups[key]["days"] = {d: summarise(key, rs) for d, rs in sorted(by_day_recs.items())}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
         json.dump({"generated_at": datetime.now(timezone.utc).isoformat(timespec="minutes"), "count_from": start, "groups": groups}, f, indent=1, sort_keys=True)
