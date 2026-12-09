@@ -147,6 +147,7 @@
       if (p.st === 'completed' && !p.ras.length) flags.push('Unit has no assigned RA');
       return Object.assign({i, flags, done: p.st === 'completed'}, p);
     });
+    window.TB_POINTS = P; window.dispatchEvent(new Event('tbpoints'));   // lets the page build single-day figures
     // Estimated locations often coincide (e.g. several interviews placed at the same TB unit): give each a slot.
     const stack = {}; P.forEach(p => { if (p.est && p.lat != null) { const key = p.lat + ',' + p.lon; p.jit = stack[key] = (stack[key] == null ? 0 : stack[key] + 1); } });
     const features = GEO && GEO.features ? GEO.features : [];
@@ -199,6 +200,10 @@
     q('.fm-reset').onclick = () => { Object.assign(state, {groups: new Set(Object.keys(DATA.groups)), status: 'completed', from: DATA.from || '', to: '', region: '', int: ''});
       q('.fm-status').value = 'completed'; q('.fm-from').value = state.from; q('.fm-to').value = ''; q('.fm-region').value = ''; q('.fm-int').value = '';
       root.querySelectorAll('.fm-lg').forEach(l => l.classList.remove('off')); render(); fit(); };
+    // Follow the page's "Show data for" day selector (All days or a single fieldwork day).
+    const setDay = d => { state.from = d || DATA.from || ''; state.to = d || ''; q('.fm-from').value = state.from; q('.fm-to').value = state.to; };
+    if (window.TB_DAY) setDay(window.TB_DAY);
+    window.addEventListener('tbday', e => { setDay(e.detail); render(); });
     function passes(p, ignoreGroup) {
       if (!ignoreGroup && !state.groups.has(p.g)) return false;
       if (state.status === 'completed' && !p.done) return false;

@@ -82,6 +82,8 @@
   .mast .meta{color:#c4d3e6;font-size:13px;margin:6px 0 0}
   .mast .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
   .mast button{background:#fff;color:var(--brand);border-color:#fff;font-weight:600}
+  .daybar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:13px}.daybar b{margin-right:4px}.daybar button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:5px 12px;font:inherit;cursor:pointer}.daybar button.on{background:#fcdc04;color:#111;border-color:#fcdc04;font-weight:700}
+  .dayflag{display:inline-block;background:#fcdc04;color:#111;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px}
   .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 10px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
   .chip i{width:8px;height:8px;border-radius:50%;background:#47cd89;display:inline-block}
   .navbar{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.04)}
@@ -104,7 +106,7 @@
     .mast{background:none!important;color:#000}
     .mast .in{padding:0 0 8px}
     .mast h1,.mast .lead,.mast .meta,.eyebrow{color:#000!important}
-    .navbar,.mast .actions,.chip{display:none!important}
+    .navbar,.mast .actions,.chip,.daybar{display:none!important}
     .site-foot{border-top:1px solid #ccc;margin-top:10px}
     .site-foot .in{padding:8px 0}
     h2{color:#000}
@@ -120,6 +122,7 @@
     <p class="lead" id="lead">Loading…</p>
     <p class="meta">Ministry of Health / National TB and Leprosy Programme (NTLP), with technical support from Abnest Consultancy Uganda. Figures as of <strong id="asof">—</strong><span id="srcnote"></span>.</p>
     <div class="actions noprint"><button id="printBtn" type="button">Print progress report</button><span class="chip"><i></i>Totals only · no personal data</span></div>
+    <div class="daybar" id="daybar" hidden><b>Show data for:</b></div>
   </div>
 </header>
 <div class="navbar noprint"><nav aria-label="Sections"><a href="#overview">Overview</a><a href="#groups">Respondent groups</a><a href="#timeline">Timeline</a><a href="#quality">Data quality</a><a href="#regions">Regions</a><a href="#profile">Sample profile</a><a href="#units">TB units</a><a href="#fieldmap">Field map</a><a href="#methods">Methods</a><a href="#updates">Updates and data</a></nav></div>
@@ -306,7 +309,7 @@ const UPDATES = [
   {date: '2026-12-07', text: 'Connected to the four field questionnaires (Appendices I-IV): progress, timeline, response, data quality and sample profile now update automatically from KoboToolbox every 6 hours.'}
 ];
 
-let UNITS = UNITS_RAW.map(r => ({region: r[0], district: r[1], unit: r[2], level: r[3], ra: r[4] === 1, status: r[5] || 'Not started', target: r[6], done: r[7]}));
+let UNITS = UNITS_RAW.map(r => ({region: r[0], district: r[1], unit: r[2], level: r[3], ra: r[4] === 1, status: r[5] || 'Not started', target: r[6], done: r[7].slice()}));
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const fmt = v => Number(v).toLocaleString('en-GB');
@@ -326,7 +329,9 @@ function render() {
   $('k-complete').textContent = fmt(UNITS.filter(u => u.status === 'Complete').length);
   $('k-active').textContent = fmt(UNITS.filter(u => u.status === 'In field' || u.status === 'Mop-up').length);
   $('lead').textContent = (D === 0 ? 'Fieldwork has not yet started: no interviews are recorded.' : fmt(D) + ' of ' + fmt(T) + ' planned interviews are complete (' + pct(D, T) + ').')
-    + ' ' + (noRA ? noRA + ' of ' + UNITS.length + ' TB units are awaiting a research assistant.' : 'Every TB unit has a research assistant.');
+    + ' ' + (DAY ? '' : (noRA ? noRA + ' of ' + UNITS.length + ' TB units are awaiting a research assistant.' : 'Every TB unit has a research assistant.'));
+  if (DAY) { const ln = $('lead'), Dd = SUMMARY ? sum(GROUPS.map(g => (SUMMARY.groups[g.key] || {}).completed || 0)) : D; ln.textContent = (Dd === 0 ? 'No completed interviews received for this day yet.' : fmt(Dd) + ' interviews completed on this day.') + ' Percentages are against the full study target.'; ln.prepend(el('span', 'dayflag', dayLabel(DAY) + ' only'));
+    if (NEEDSIGN) { const a = el('a', '', ' Sign in to the field map below to see this day by TB unit, region and data quality.'); a.href = '#fieldmap'; a.style.color = '#fcdc04'; ln.appendChild(a); } }
 
   // Respondent groups overall
   const gb = $('groupBars'); gb.replaceChildren();
@@ -424,7 +429,7 @@ function render() {
   });
 
   // Units table
-  const pick = $('pick'); regions.forEach(r => pick.appendChild(new Option(r, r)));
+  const pick = $('pick'), keep = pick.value; pick.replaceChildren(new Option('All regions', ''), ...regions.map(r => new Option(r, r))); pick.value = regions.includes(keep) ? keep : '';
   const draw = () => {
     const tb = $('unitRows'); tb.replaceChildren();
     const rows = UNITS.filter(u => !pick.value || u.region === pick.value);
@@ -473,6 +478,47 @@ function applySummary(s) {
   dateText = t.toLocaleString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Kampala'}) + ' (Kampala time)';
   $('srcnote').textContent = ', updated automatically from the field questionnaires';
 }
+// ---- Day selector: all days, or one fieldwork day at a time (figures from summary.groups[g].days[day])
+let FULL = null, DAY = '', NEEDSIGN = false;
+const dayLabel = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'});
+function emptyGroup(g) { return {label: g.label, submissions: 0, completed: 0, status: {}, done_by_unit: {}, status_by_unit: {}, by_day: {}, profile: {}, quality: {median_minutes: null, short_interviews: 0, with_gps: 0, duplicate_ids: 0, refused: 0}}; }
+// Single-day figures worked out from the signed-in field map records (used when the summary has no per-day split).
+function dayFromPoints(day, g) {
+  const code = {}; Object.entries(CODE_TO_UNIT).forEach(([c, n]) => { code[n] = c; });
+  const ps = (window.TB_POINTS || []).filter(p => p.g === g.key && p.d === day), done = ps.filter(p => p.st === 'completed');
+  const status = {}, dbu = {}; ps.forEach(p => { status[p.st] = (status[p.st] || 0) + 1; });
+  done.forEach(p => { const c = code[p.unit] || p.unit; dbu[c] = (dbu[c] || 0) + 1; });
+  const durs = done.map(p => p.dur).filter(x => x != null).sort((a, b) => a - b), mid = durs.length >> 1;
+  return {label: g.label, submissions: ps.length, completed: done.length, status, done_by_unit: dbu, status_by_unit: {}, by_day: done.length ? {[day]: done.length} : {}, profile: {},
+    quality: {median_minutes: durs.length ? Math.round((durs.length % 2 ? durs[mid] : (durs[mid - 1] + durs[mid]) / 2) * 10) / 10 : null, short_interviews: done.filter(p => p.dur != null && p.dur < 15).length,
+      with_gps: done.filter(p => p.lat != null && !p.est).length, duplicate_ids: 0, refused: status.refused || 0}};
+}
+window.addEventListener('tbpoints', () => { if (DAY) showDay(DAY); });
+function showDay(d) {
+  DAY = d || '';
+  UNITS = UNITS_RAW.map(r => ({region: r[0], district: r[1], unit: r[2], level: r[3], ra: r[4] === 1, status: r[5] || 'Not started', target: r[6], done: r[7].slice()}));
+  const hasDays = GROUPS.some(g => (FULL.groups[g.key] || {}).days), pts = !!window.TB_POINTS;
+  const pick1 = g => hasDays ? (((FULL.groups[g.key] || {}).days || {})[DAY] || emptyGroup(g)) : pts ? dayFromPoints(DAY, g)
+    : Object.assign(emptyGroup(g), {completed: ((FULL.groups[g.key] || {}).by_day || {})[DAY] || 0});
+  NEEDSIGN = DAY && !hasDays && !pts;
+  const view = DAY ? Object.assign({}, FULL, {groups: Object.fromEntries(GROUPS.map(g => [g.key, pick1(g)]))}) : FULL;
+  applySummary(view);
+  document.querySelectorAll('#daybar button').forEach(b => b.classList.toggle('on', b.dataset.d === DAY));
+  try { localStorage.setItem('tbday', DAY); } catch (e) {}
+  window.TB_DAY = DAY; window.dispatchEvent(new CustomEvent('tbday', {detail: DAY}));
+  boot();
+}
+function buildDaybar() {
+  const days = new Set();
+  GROUPS.forEach(g => { const s = FULL.groups[g.key]; if (s) Object.keys(s.days || s.by_day || {}).forEach(d => days.add(d)); });
+  const today = new Date().toLocaleDateString('en-CA', {timeZone: 'Africa/Kampala'});
+  if (!FULL.count_from || today >= FULL.count_from) days.add(today);
+  const bar = $('daybar'); bar.hidden = false;
+  [['', 'All days']].concat([...days].sort().map(d => [d, dayLabel(d) + (d === today ? ' (today)' : '')])).forEach(([d, label]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.d = d; b.textContent = label; b.onclick = () => showDay(d); bar.appendChild(b); });
+  let saved = ''; try { saved = localStorage.getItem('tbday') || ''; } catch (e) {}
+  return days.has(saved) ? saved : '';
+}
 function printReport() {
   const pick = $('pick'); if (pick && pick.value) { pick.value = ''; pick.onchange && pick.onchange(); }
   window.print();
@@ -484,9 +530,8 @@ function boot() {
 }
 fetch('data/summary.json?t=' + Date.now(), {cache: 'no-store'})
   .then(r => r.ok ? r.json() : null)
-  .then(s => { if (s && s.groups && Object.keys(s.groups).length) applySummary(s); })
-  .catch(() => {})
-  .finally(boot);
+  .then(s => { if (s && s.groups && Object.keys(s.groups).length) { FULL = s; const d = buildDaybar(); if (d) return showDay(d); applySummary(s); } boot(); })
+  .catch(() => boot());
 </script>
 <script src="fieldmap.js" defer></script>
 </body>
