@@ -1,13 +1,13 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-09T07:30+00:00",
+ "generated_at": "2026-12-09T07:45+00:00",
  "groups": {
   "com": {
    "by_day": {
     "2026-12-08": 11,
-    "2026-12-09": 2
+    "2026-12-09": 3
    },
-   "completed": 13,
+   "completed": 14,
    "days": {
     "2026-12-08": {
      "by_day": {
@@ -53,84 +53,85 @@
     },
     "2026-12-09": {
      "by_day": {
-      "2026-12-09": 2
+      "2026-12-09": 3
      },
-     "completed": 2,
+     "completed": 3,
      "done_by_unit": {
-      "1100": 2
+      "1100": 3
      },
      "label": "Community adults",
      "profile": {
       "Age group": {
+       "18_24": 1,
        "25_44": 2
       },
       "Residence": {
-       "rural": 2
+       "rural": 3
       },
       "Sex": {
-       "female": 2
+       "female": 3
       }
      },
      "quality": {
       "duplicate_ids": 0,
-      "median_minutes": 48.0,
+      "median_minutes": 30.2,
       "refused": 0,
       "short_interviews": 0,
       "short_threshold_minutes": 15,
-      "with_gps": 1
+      "with_gps": 2
      },
      "status": {
-      "completed": 2
+      "completed": 3
      },
      "status_by_unit": {
       "1100": {
-       "completed": 2
+       "completed": 3
       }
      },
-     "submissions": 2
+     "submissions": 3
     }
    },
    "done_by_unit": {
-    "1100": 2,
+    "1100": 3,
     "703": 11
    },
    "label": "Community adults",
    "profile": {
     "Age group": {
-     "18_24": 3,
+     "18_24": 4,
      "25_44": 6,
      "45_64": 1,
      "65_plus": 3
     },
     "Residence": {
      "peri_urban": 11,
-     "rural": 2
+     "rural": 3
     },
     "Sex": {
-     "female": 11,
+     "female": 12,
      "male": 2
     }
    },
    "quality": {
     "duplicate_ids": 1,
-    "median_minutes": 30.8,
+    "median_minutes": 30.5,
     "refused": 0,
     "short_interviews": 0,
     "short_threshold_minutes": 15,
-    "with_gps": 6
+    "with_gps": 7
    },
    "status": {
-    "completed": 13
+    "completed": 14
    },
    "status_by_unit": {
     "1100": {
-     "completed": 2
+     "completed": 3
     },
     "703": {
      "completed": 11
     }
    },
-   "submissions": 13
+   "submissions": 14
   },
   "fam": {
    "by_day": {
