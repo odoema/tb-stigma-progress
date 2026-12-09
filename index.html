@@ -69,6 +69,7 @@
     @page{size:A4;margin:14mm 12mm}
   }
   .printonly{display:none}
+  [hidden]{display:none!important}
 
   /* ---- professional layout ---- */
   :root{--brand:#0f2a4a;--brand2:#1b4f8a;--gold:#c8a24a}
@@ -118,10 +119,10 @@
   <div class="in">
     <p class="eyebrow"><span class="bar"></span>Ministry of Health · National TB and Leprosy Programme</p>
     <h1>National TB Stigma Assessment, Uganda</h1>
-    <p class="printonly" style="font-size:13px;margin:4px 0 0"><strong>Fieldwork progress report</strong> · prepared from the public tracker at odoema.github.io/tb-stigma-progress</p>
+    <p class="printonly" id="printTitle" style="font-size:15px;margin:6px 0 0"><strong>Fieldwork progress report</strong></p>
     <p class="lead" id="lead">Loading…</p>
     <p class="meta">Ministry of Health / National TB and Leprosy Programme (NTLP), with technical support from Abnest Consultancy Uganda. Figures as of <strong id="asof">—</strong><span id="srcnote"></span>.</p>
-    <div class="actions noprint"><button id="printBtn" type="button">Print progress report</button><span class="chip"><i></i>Totals only · no personal data</span></div>
+    <div class="actions noprint"><button id="printBtn" type="button">Print progress report</button><button id="printAll" type="button" class="ghost" hidden>Print cumulative report (all days)</button><span class="chip"><i></i>Totals only · no personal data</span></div>
     <div class="daybar" id="daybar" hidden><b>Show data for:</b></div>
   </div>
 </header>
@@ -137,6 +138,21 @@
     <div class="card"><div class="tl">Units complete</div><div class="tn" id="k-complete">—</div><div class="tnote"><span id="k-active">—</span> in the field or mop-up</div></div>
   </section>
 
+  <section id="dayglance" class="card" hidden>
+    <h2 id="dgTitle">Day at a glance</h2>
+    <div class="dg" id="dgBody"></div>
+    <p class="sub" id="dgNote" style="margin:10px 0 0"></p>
+  </section>
+  <style>
+    .dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+    .dg div{border:1px solid var(--line,#e2e6ec);border-radius:10px;padding:10px 12px}
+    .dg b{display:block;font-size:24px;line-height:1.15;color:var(--brand,#0f2a4a)}
+    .dg span{font-size:12.5px;color:var(--muted,#5b6675)}
+    .dg .up{color:#127a3e}.dg .down{color:#b42318}
+    .mast button.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);font-weight:600}
+    .tlsel{font-weight:700}.tlsel>div:first-child::after{content:"  \25C0";color:#c8a24a}
+    @media print{#groups,#units,#quality,#profile{break-inside:auto!important}#dayglance{break-inside:avoid}.dg{grid-template-columns:repeat(3,1fr)}.dg b{font-size:18px}}
+  </style>
   <section id="groups" class="card">
     <h2>Progress by respondent group</h2>
     <p class="sub">Each respondent group has its own quota per TB unit. A unit is only complete when every group is complete.</p>
@@ -319,6 +335,7 @@ const bar = (w, color) => { const t = el('div', 'track'); const f = el('div', 'f
 let dateText = new Date(SNAPSHOT_DATE + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
 
 function render() {
+  if (TILE0.pct) { const tl = id => $(id).previousElementSibling, nt = id => $(id).nextElementSibling; tl('k-pct').textContent = TILE0.pct[0]; nt('k-pct').innerHTML = TILE0.pct[1]; tl('k-complete').textContent = TILE0.cmp[0]; nt('k-complete').innerHTML = TILE0.cmp[1]; }
   const T = sum(UNITS.map(u => sum(u.target))), D = sum(UNITS.map(u => sum(u.done)));
   const withRA = UNITS.filter(u => u.ra).length, noRA = UNITS.length - withRA;
   const regions = [...new Set(UNITS.map(u => u.region))].sort();
@@ -403,12 +420,13 @@ function render() {
   // Timeline
   const tlb = $('timelineBody'); tlb.replaceChildren();
   const days = {};
-  if (SUMMARY) GROUPS.forEach(g => { const s = SUMMARY.groups[g.key]; if (s) Object.entries(s.by_day).forEach(([d, n]) => { days[d] = (days[d] || 0) + n; }); });
+  const TSRC = DAY && FULL ? FULL : SUMMARY;
+  if (TSRC) GROUPS.forEach(g => { const s = TSRC.groups[g.key]; if (s) Object.entries(s.by_day).forEach(([d, n]) => { if (!DAY || d <= DAY) days[d] = (days[d] || 0) + n; }); });
   const dlist = Object.keys(days).sort();
   if (!dlist.length) tlb.appendChild(el('p', 'empty', 'Daily progress will appear here once completed interviews are received from the field.'));
   else {
     const max = Math.max(...dlist.map(d => days[d])); let run = 0;
-    dlist.forEach(d => { run += days[d]; const row = el('div', 'row'); row.append(el('div', '', new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'})), bar(days[d] / max, 'var(--accent)'), el('div', 'val', fmt(days[d]) + ' · total ' + fmt(run) + ' (' + pct(run, T) + ')')); tlb.appendChild(row); });
+    dlist.forEach(d => { run += days[d]; const row = el('div', 'row' + (d === DAY ? ' tlsel' : '')); row.append(el('div', '', new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'})), bar(days[d] / max, 'var(--accent)'), el('div', 'val', fmt(days[d]) + ' · total ' + fmt(run) + ' (' + pct(run, T) + ')')); tlb.appendChild(row); });
   }
 
   // Data quality
@@ -432,8 +450,10 @@ function render() {
   const pick = $('pick'), keep = pick.value; pick.replaceChildren(new Option('All regions', ''), ...regions.map(r => new Option(r, r))); pick.value = regions.includes(keep) ? keep : '';
   const draw = () => {
     const tb = $('unitRows'); tb.replaceChildren();
-    const rows = UNITS.filter(u => !pick.value || u.region === pick.value);
-    $('count').textContent = rows.length + ' unit' + (rows.length === 1 ? '' : 's') + ' shown';
+    const rows = UNITS.filter(u => (!pick.value || u.region === pick.value) && (!DAY || sum(u.done) > 0));
+    document.querySelector('#units h2').textContent = DAY ? 'TB units with completed interviews on ' + dayLabel(DAY) : 'All TB units';
+    $('count').textContent = rows.length + ' unit' + (rows.length === 1 ? '' : 's') + ' shown' + (DAY ? ' (units with no interviews that day are left out)' : '');
+    if (DAY && !rows.length) { const tr = el('tr'), td = el('td', 'empty', NEEDSIGN ? 'Sign in to the field map to list the TB units for this day.' : 'No completed interviews at any TB unit on this day.'); td.colSpan = 8; tr.appendChild(td); tb.appendChild(tr); }
     rows.forEach(u => {
       const tr = el('tr');
       tr.append(el('td', '', u.unit), el('td', '', u.district), el('td', '', u.region), el('td', '', u.level), el('td', u.ra ? '' : 'bad', u.ra ? 'Yes' : 'No'));
@@ -443,6 +463,8 @@ function render() {
     });
   };
   pick.onchange = draw; draw();
+
+  drawDay(T, D);
 
   // Methods figures
   $('m-units').textContent = UNITS.length; $('m-regions').textContent = regions.length;
@@ -519,13 +541,69 @@ function buildDaybar() {
   let saved = ''; try { saved = localStorage.getItem('tbday') || ''; } catch (e) {}
   return days.has(saved) ? saved : '';
 }
+// ---- Daily view extras: tiles, day at a glance, report titles
+const shortDate = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+const pct1 = (d, t) => { if (!t) return '—'; const v = 100 * d / t; return (v > 0 && v < 10 ? v.toFixed(1) : Math.round(v)) + '%'; };
+const longDate = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+const TILE0 = {};
+function fieldDays() { const s = new Set(); if (FULL) GROUPS.forEach(g => Object.keys((FULL.groups[g.key] || {}).by_day || {}).forEach(d => s.add(d))); return [...s].sort(); }
+function doneOn(d) { return FULL ? sum(GROUPS.map(g => (((FULL.groups[g.key] || {}).by_day || {})[d]) || 0)) : 0; }
+function unitsOn(d) {   // set of TB unit codes with completed interviews on day d (null if not known without sign-in)
+  const s = new Set(), byName = {}; Object.entries(CODE_TO_UNIT).forEach(([c, n]) => { byName[n] = c; });
+  if (FULL && GROUPS.some(g => (FULL.groups[g.key] || {}).days)) { GROUPS.forEach(g => Object.keys((((FULL.groups[g.key] || {}).days || {})[d] || {}).done_by_unit || {}).forEach(c => s.add(c))); return s; }
+  if (window.TB_POINTS) { window.TB_POINTS.forEach(p => { if (p.d === d && p.st === 'completed') s.add(byName[p.unit] || p.unit); }); return s; }
+  return null;
+}
+function drawDay(T, D) {
+  const tl = id => $(id).previousElementSibling, note = id => $(id).nextElementSibling;
+  if (!TILE0.pct) TILE0.pct = [tl('k-pct').textContent, note('k-pct').innerHTML], TILE0.cmp = [tl('k-complete').textContent, note('k-complete').innerHTML];
+  const days = fieldDays(), first = (FULL && FULL.count_from) || days[0], last = days[days.length - 1];
+  const dayNo = d => first ? Math.round((new Date(d + 'T12:00:00') - new Date(first + 'T12:00:00')) / 864e5) + 1 : null;
+  const box = $('dayglance');
+  if (!DAY) {
+    tl('k-pct').textContent = TILE0.pct[0]; note('k-pct').innerHTML = TILE0.pct[1]; tl('k-complete').textContent = TILE0.cmp[0]; note('k-complete').innerHTML = TILE0.cmp[1];
+    $('k-pct').textContent = pct(D, T); $('k-done').textContent = fmt(D); $('k-target').textContent = fmt(T);
+    box.hidden = true;
+    $('printTitle').innerHTML = '<strong>Cumulative fieldwork report</strong>' + (first && last ? ' · ' + (first === last ? shortDate(first) : shortDate(first).replace(/ \d{4}$/, '') + ' to ' + shortDate(last)) + ' (' + dayNo(last) + ' day' + (dayNo(last) === 1 ? '' : 's') + ' of fieldwork)' : '');
+    $('printBtn').textContent = 'Print cumulative report'; $('printAll').hidden = true;
+    return;
+  }
+  const today = SUMMARY ? sum(GROUPS.map(g => (SUMMARY.groups[g.key] || {}).completed || 0)) : 0;
+  const toDate = sum(days.filter(d => d <= DAY).map(doneOn)), prevDay = days.filter(d => d < DAY).pop(), prev = prevDay ? doneOn(prevDay) : null;
+  const subs = SUMMARY ? sum(GROUPS.map(g => (SUMMARY.groups[g.key] || {}).submissions || 0)) : 0, refused = SUMMARY ? sum(GROUPS.map(g => ((SUMMARY.groups[g.key] || {}).status || {}).refused || 0)) : 0;
+  const uNow = unitsOn(DAY), uBefore = new Set(); days.filter(d => d < DAY).forEach(d => { const s = unitsOn(d); if (s) s.forEach(c => uBefore.add(c)); });
+  const newUnits = uNow ? [...uNow].filter(c => !uBefore.has(c)).length : null;
+  const regionsNow = uNow ? new Set([...uNow].map(c => (UNITS.find(u => u.unit === CODE_TO_UNIT[c]) || {}).region).filter(Boolean)).size : null;
+  // tiles switch to the day's view
+  tl('k-pct').textContent = 'Interviews on ' + dayLabel(DAY); $('k-pct').textContent = fmt(today);
+  note('k-pct').textContent = 'Cumulative to date: ' + fmt(toDate) + ' of ' + fmt(T) + ' (' + pct1(toDate, T) + ')';
+  tl('k-complete').textContent = 'TB units active that day'; $('k-complete').textContent = uNow ? fmt(uNow.size) : '—';
+  note('k-complete').textContent = uNow ? (newUnits ? newUnits + ' reached for the first time' : 'no new units reached') : 'sign in to the field map to count';
+  const cards = [[fmt(today), 'completed interviews'],
+    [prev == null ? '—' : (today - prev >= 0 ? '+' : '') + fmt(today - prev), prev == null ? 'first day of fieldwork' : 'vs ' + dayLabel(prevDay) + ' (' + fmt(prev) + ')', prev == null ? '' : today >= prev ? 'up' : 'down'],
+    [fmt(toDate), 'cumulative to date (' + pct1(toDate, T) + ' of target)'],
+    [uNow ? fmt(uNow.size) : '—', 'TB units active' + (newUnits ? ', ' + newUnits + ' new' : '')],
+    [regionsNow == null ? '—' : regionsNow + ' of ' + new Set(UNITS.map(u => u.region)).size, 'regions with interviews'],
+    [subs ? pct(today, subs) : '—', 'of submissions completed' + (refused ? ' · ' + refused + ' refused' : '')]];
+  $('dgBody').innerHTML = cards.map(c => '<div><b class="' + (c[2] || '') + '">' + c[0] + '</b><span>' + c[1] + '</span></div>').join('');
+  $('dgTitle').textContent = 'Day at a glance: ' + longDate(DAY) + (dayNo(DAY) ? ' (day ' + dayNo(DAY) + ' of fieldwork)' : '');
+  $('dgNote').textContent = NEEDSIGN ? 'TB unit, region and data-quality figures for a single day appear after signing in to the field map below.' : 'Percentages of target are against the full study target of ' + fmt(T) + ' interviews.';
+  box.hidden = false;
+  $('printTitle').innerHTML = '<strong>Daily fieldwork report</strong> · ' + longDate(DAY) + (dayNo(DAY) ? ' (day ' + dayNo(DAY) + ' of fieldwork)' : '');
+  $('printBtn').textContent = 'Print report for ' + dayLabel(DAY); $('printAll').hidden = false;
+}
+let TITLE0 = document.title, RESTORE = null;
+function reportName() { const days = fieldDays(); return 'MoH TB Stigma Assessment - ' + (DAY ? 'Daily report ' + DAY : 'Cumulative report to ' + (days[days.length - 1] || '')); }
 function printReport() {
   const pick = $('pick'); if (pick && pick.value) { pick.value = ''; pick.onchange && pick.onchange(); }
   window.print();
 }
+function printAllDays() { RESTORE = DAY; showDay(''); setTimeout(() => window.print(), 300); }
+window.addEventListener('beforeprint', () => { TITLE0 = document.title; document.title = reportName(); });
+window.addEventListener('afterprint', () => { document.title = TITLE0; if (RESTORE) { const d = RESTORE; RESTORE = null; showDay(d); } });
 window.addEventListener('beforeprint', () => { const pick = $('pick'); if (pick && pick.value) { pick.value = ''; pick.onchange && pick.onchange(); } });
 function boot() {
-  $('printBtn').onclick = printReport; $('printBtn2').onclick = printReport;
+  $('printBtn').onclick = printReport; $('printBtn2').onclick = printReport; $('printAll').onclick = printAllDays;
   try { render(); } catch (e) { const er = $('error'); er.hidden = false; er.textContent = 'The figures could not be shown (' + e.message + ').'; }
 }
 fetch('data/summary.json?t=' + Date.now(), {cache: 'no-store'})
