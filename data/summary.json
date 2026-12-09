@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-09T06:14+00:00",
+ "generated_at": "2026-12-09T06:29+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -91,9 +91,9 @@
   "fam": {
    "by_day": {
     "2026-12-08": 2,
-    "2026-12-09": 1
+    "2026-12-09": 2
    },
-   "completed": 3,
+   "completed": 4,
    "days": {
     "2026-12-08": {
      "by_day": {
@@ -144,88 +144,91 @@
     },
     "2026-12-09": {
      "by_day": {
-      "2026-12-09": 1
+      "2026-12-09": 2
      },
-     "completed": 1,
+     "completed": 2,
      "done_by_unit": {
-      "2030": 1
+      "2030": 2
      },
      "label": "Family members",
      "profile": {
       "Age group": {
-       "25_44": 1
+       "25_44": 2
       },
       "Relationship": {
-       "sibling": 1
+       "sibling": 2
       },
       "Residence": {
+       "peri_urban": 1,
        "urban": 1
       },
       "Sex": {
+       "female": 1,
        "male": 1
       }
      },
      "quality": {
       "duplicate_ids": 0,
-      "median_minutes": 28.9,
+      "median_minutes": 24.5,
       "refused": 0,
       "short_interviews": 0,
       "short_threshold_minutes": 15,
-      "with_gps": 1
+      "with_gps": 2
      },
      "status": {
-      "completed": 1
+      "completed": 2
      },
      "status_by_unit": {
       "2030": {
-       "completed": 1
+       "completed": 2
       }
      },
-     "submissions": 1
+     "submissions": 2
     }
    },
    "done_by_unit": {
     "1005": 1,
-    "2030": 2
+    "2030": 3
    },
    "label": "Family members",
    "profile": {
     "Age group": {
-     "25_44": 3
+     "25_44": 4
     },
     "Relationship": {
-     "sibling": 2,
+     "sibling": 3,
      "spouse": 1
     },
     "Residence": {
+     "peri_urban": 1,
      "rural": 1,
      "urban": 2
     },
     "Sex": {
-     "female": 2,
+     "female": 3,
      "male": 1
     }
    },
    "quality": {
     "duplicate_ids": 0,
-    "median_minutes": 36.4,
+    "median_minutes": 32.7,
     "refused": 0,
     "short_interviews": 0,
     "short_threshold_minutes": 15,
-    "with_gps": 2
+    "with_gps": 3
    },
    "status": {
-    "completed": 3
+    "completed": 4
    },
    "status_by_unit": {
     "1005": {
      "completed": 1
     },
     "2030": {
-     "completed": 2
+     "completed": 3
     }
    },
-   "submissions": 3
+   "submissions": 4
   },
   "hw": {
    "by_day": {
