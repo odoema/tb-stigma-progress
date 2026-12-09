@@ -47,6 +47,21 @@
   #fieldmap-root table.fm-t th,#fieldmap-root table.fm-t td{padding:6px 8px;border-bottom:1px solid var(--line,#e2e6ec);text-align:left}
   #fieldmap-root table.fm-t th{color:var(--muted,#666);font-weight:600;cursor:pointer;white-space:nowrap}
   #fieldmap-root .num{text-align:right}
+  #fieldmap-root .fm-who{color:#1b4f8a;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:#9db7d6;text-underline-offset:2px;background:none;border:0;padding:0;font:inherit}
+  #fieldmap-root .fm-who:hover{color:#0f2a4a}
+  #fieldmap-root .fm-ra{scroll-margin-top:80px;border:2px solid #1b4f8a;border-radius:12px;padding:14px 16px;margin:0 0 12px;background:#f7faff}
+  #fieldmap-root .fm-ra-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  #fieldmap-root .fm-ra h3{margin:0;font-size:19px;color:#0f2a4a}#fieldmap-root .fm-ra .sub{font-size:12.5px;color:#5b6675;margin-top:2px}
+  #fieldmap-root .fm-ra-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+  #fieldmap-root .fm-ra-k div{background:#fff;border:1px solid #dbe3ee;border-radius:9px;padding:8px 10px}
+  #fieldmap-root .fm-ra-k b{display:block;font-size:20px;color:#0f2a4a}#fieldmap-root .fm-ra-k span{font-size:11.5px;color:#5b6675}
+  #fieldmap-root .fm-ra-k small{display:block;font-size:11px;color:#7a8594;margin-top:2px}
+  #fieldmap-root .fm-ra-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  #fieldmap-root .fm-ra-cols h5{margin:4px 0 6px;font-size:13px;color:#0f2a4a}
+  #fieldmap-root .fm-ra-bar{display:grid;grid-template-columns:minmax(110px,40%) 1fr 30px;gap:6px;align-items:center;font-size:12.5px;margin:3px 0}
+  #fieldmap-root .fm-ra-bar i{display:block;height:9px;border-radius:5px;background:#1b4f8a}#fieldmap-root .fm-ra-bar.sel{font-weight:700}#fieldmap-root .fm-ra-bar.sel i{background:#c8a24a}
+  #fieldmap-root .fm-ra-chk{margin:10px 0 0;padding:8px 10px;border-radius:8px;font-size:13px}
+  #fieldmap-root .fm-ra-chk.ok{background:#e8f5ec;color:#127a3e}#fieldmap-root .fm-ra-chk.warn{background:#fff4e5;color:#8a4b06}
   #fieldmap-root .fm-note{font-size:12px;color:var(--muted,#666);margin-top:10px;line-height:1.5}
   .fm-tip{position:fixed;pointer-events:none;background:#191919;color:#fff;padding:7px 10px;border-radius:6px;font-size:12px;line-height:1.45;max-width:280px;display:none;z-index:50}
   .fm-tip .t{font-weight:600}`;
@@ -113,6 +128,7 @@
         <div class="fm-kpi"><div class="v" data-k="g">0</div><div class="l">Without GPS</div></div>
         <div class="fm-kpi"><div class="v" data-k="f">0</div><div class="l">Flagged for checking</div></div>
       </div>
+      <div class="fm-ra" hidden></div>
       <div class="fm-main">
         <div class="fm-mapbox"><svg class="fm-map" role="img" aria-label="Map of Uganda showing interview locations"></svg>
           <div class="fm-zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button><button type="button" data-z="fit" aria-label="Reset view">&#8634;</button></div>
@@ -196,14 +212,14 @@
     q('.fm-from').onchange = e => { state.from = e.target.value; render(); };
     q('.fm-to').onchange = e => { state.to = e.target.value; render(); };
     q('.fm-region').onchange = e => { state.region = e.target.value; render(); zoomToRegion(); };
-    q('.fm-int').onchange = e => { state.int = e.target.value; render(); };
+    q('.fm-int').onchange = e => { state.int = e.target.value; render(); drawRA(); };
     q('.fm-reset').onclick = () => { Object.assign(state, {groups: new Set(Object.keys(DATA.groups)), status: 'completed', from: DATA.from || '', to: '', region: '', int: ''});
       q('.fm-status').value = 'completed'; q('.fm-from').value = state.from; q('.fm-to').value = ''; q('.fm-region').value = ''; q('.fm-int').value = '';
-      root.querySelectorAll('.fm-lg').forEach(l => l.classList.remove('off')); render(); fit(); };
+      root.querySelectorAll('.fm-lg').forEach(l => l.classList.remove('off')); render(); drawRA(); fit(); };
     // Follow the page's "Show data for" day selector (All days or a single fieldwork day).
     const setDay = d => { state.from = d || DATA.from || ''; state.to = d || ''; q('.fm-from').value = state.from; q('.fm-to').value = state.to; };
     if (window.TB_DAY) setDay(window.TB_DAY);
-    window.addEventListener('tbday', e => { setDay(e.detail); render(); });
+    window.addEventListener('tbday', e => { setDay(e.detail); render(); drawRA(); });
     function passes(p, ignoreGroup) {
       if (!ignoreGroup && !state.groups.has(p.g)) return false;
       if (state.status === 'completed' && !p.done) return false;
@@ -266,13 +282,64 @@
       const row = (kk, v) => { const dt = document.createElement('dt'); dt.textContent = kk; const dd = document.createElement('dd'); dd.textContent = v == null || v === '' ? 'Not recorded' : v; dl.append(dt, dd); };
       row('Status', p.st.replace(/_/g, ' ')); row('Date', p.d); row('TB unit', p.unit);
       row('District', p.district); row('Region', p.region);
-      row('Map location', p.lat == null ? null : p.dist ? p.dist + ' county' + (p.gpsRegion ? ', ' + p.gpsRegion : '') : 'Outside the boundary map'); row('Interviewer', p.ini);
+      row('Map location', p.lat == null ? null : p.dist ? p.dist + ' county' + (p.gpsRegion ? ', ' + p.gpsRegion : '') : 'Outside the boundary map'); row('Interviewer', p.ini); { const dds = dl.querySelectorAll('dd'); const dd = dds[dds.length - 1]; if (dd && dd.textContent === p.ini && p.ini) dd.replaceChildren(whoBtn(who(p))); }
       row('Assigned RA(s)', p.ras.length ? p.ras.join('; ') : 'None assigned');
       row('Duration', p.dur != null ? Math.round(p.dur) + ' minutes' : null); row(p.est ? 'Location' : 'GPS accuracy', p.est ? (p.est.n ? 'Estimated from ' + p.est.n + ' GPS reading' + (p.est.n === 1 ? '' : 's') + ' (' + p.est.basis + ')' : 'Estimated. ' + p.est.basis) : p.acc != null ? p.acc + ' m' : null); row('Record ID', p.id);
       box.appendChild(dl);
       if (p.flags.length) { const f = document.createElement('div'); f.style.marginTop = '8px'; p.flags.forEach(t => { const s = document.createElement('span'); s.className = 'fm-flag'; s.textContent = t; f.appendChild(s); }); box.appendChild(f); }
     }
     let sortKey = 'n', sortDir = -1;
+    // ---- Interviewer performance card (click an interviewer's initials anywhere in the field map)
+    function whoBtn(name) { const b = document.createElement('button'); b.type = 'button'; b.className = 'fm-who'; b.textContent = name; b.title = 'Show performance for ' + name; b.onclick = e => { e.stopPropagation(); openRA(name); }; return b; }
+    function openRA(name) { state.int = name; q('.fm-int').value = name; render(); drawRA(); q('.fm-ra').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+    function drawRA() {
+      const box = q('.fm-ra'), name = state.int;
+      if (!name) { box.hidden = true; box.replaceChildren(); return; }
+      const mine = P.filter(p => who(p) === name), done = mine.filter(p => p.done);
+      const all = P.filter(p => p.done), med = a => { const v = a.filter(x => x != null); return v.length ? Math.round(d3.median(v)) : null; };
+      const days = [...d3.rollup(done, v => v.length, p => p.d)].sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+      const teamDayCounts = [...d3.rollup(all, v => v.length, who, p => p.d).values()].flatMap(m => [...m.values()]);
+      const perDay = days.length ? done.length / days.length : 0, teamPerDay = teamDayCounts.length ? d3.mean(teamDayCounts) : 0;
+      const myMed = med(done.map(p => p.dur)), teamMed = med(all.map(p => p.dur));
+      const short = done.filter(p => p.dur != null && p.dur < SHORT).length, nogps = mine.filter(p => p.lat == null || p.est).length;
+      const refused = mine.filter(p => p.st === 'refused').length, flagged = mine.filter(p => p.flags.length);
+      const ras = [...new Set(mine.flatMap(p => p.ras.map(r => r.split(' (')[0])))];
+      const pc = (a, b) => b ? Math.round(100 * a / b) + '%' : '—';
+      const units = [...d3.rollup(done, v => v.length, p => p.unit)].sort((a, b) => b[1] - a[1]);
+      const groups = Object.entries(DATA.groups).map(([g, l]) => [l, done.filter(p => p.g === g).length]).filter(x => x[1]);
+      const checks = [];
+      if (short) checks.push(short + ' interview' + (short > 1 ? 's' : '') + ' under ' + SHORT + ' minutes');
+      if (myMed != null && teamMed && myMed < teamMed * 0.6) checks.push('typical interview (' + myMed + ' min) much shorter than the team (' + teamMed + ' min)');
+      if (mine.length && nogps / mine.length > 0.25) checks.push(pc(nogps, mine.length) + ' of submissions without GPS');
+      if (perDay && teamPerDay && perDay > teamPerDay * 2 && days.length) checks.push('about ' + perDay.toFixed(1) + ' interviews a day, over twice the team average (' + teamPerDay.toFixed(1) + ')');
+      const h = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+      box.replaceChildren();
+      const top = h('div', 'fm-ra-top'), left = h('div');
+      left.append(h('h3', '', 'Interviewer ' + name), h('div', 'sub', (ras.length ? 'Assigned research assistant(s) at these units: ' + ras.join(', ') + ' · ' : '') + 'All fieldwork days, all questionnaires'));
+      const close = h('button', 'fm-btn', 'Close and show everyone'); close.type = 'button'; close.onclick = () => { state.int = ''; q('.fm-int').value = ''; render(); drawRA(); };
+      top.append(left, close); box.appendChild(top);
+      const k = h('div', 'fm-ra-k');
+      [[done.length, 'completed interviews', pc(done.length, mine.length) + ' of ' + mine.length + ' submissions'],
+       [days.length, 'days with interviews', perDay ? perDay.toFixed(1) + ' a day (team ' + teamPerDay.toFixed(1) + ')' : ''],
+       [myMed == null ? '—' : myMed + ' min', 'median interview length', teamMed ? 'team median ' + teamMed + ' min' : ''],
+       [short, 'short interviews', 'under ' + SHORT + ' minutes'],
+       [pc(mine.length - nogps, mine.length), 'with a GPS reading', nogps + ' without'],
+       [refused, 'refusals recorded', ''],
+       [units.length, 'TB units worked', '']].forEach(([v, l, n]) => { const d = h('div'); d.append(h('b', '', String(v)), h('span', '', l)); if (n) d.appendChild(h('small', '', n)); k.appendChild(d); });
+      box.appendChild(k);
+      const cols = h('div', 'fm-ra-cols');
+      const barList = (title, list, sel) => { const c = h('div'); c.appendChild(h('h5', '', title)); const max = d3.max(list, x => x[1]) || 1;
+        if (!list.length) c.appendChild(h('div', 'fm-note', 'None yet.'));
+        list.forEach(([lab, v]) => { const r = h('div', 'fm-ra-bar' + (sel && lab === sel ? ' sel' : '')); const i = h('i'); i.style.width = Math.max(4, 100 * v / max) + '%'; const w = h('div'); w.appendChild(i); r.append(h('span', '', lab), w, h('span', 'num', String(v))); c.appendChild(r); }); return c; };
+      cols.append(barList('Completed interviews by day', days.map(([d, v]) => [new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'}), v]), window.TB_DAY ? new Date(window.TB_DAY + 'T12:00:00').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'}) : ''),
+        barList('By questionnaire', groups), barList('By TB unit', units.map(([u, v]) => [u.replace(/ Health Centre /, ' HC ').replace(/Regional Referral Hospital/, 'RRH'), v])));
+      box.appendChild(cols);
+      const chk = h('div', 'fm-ra-chk ' + (checks.length ? 'warn' : 'ok'), checks.length ? 'Points for the supervisor to check: ' + checks.join('; ') + '.' : 'No quality concerns in this interviewer\'s submissions.');
+      box.appendChild(chk);
+      if (flagged.length) { const fl = h('div', 'fm-note'); fl.textContent = flagged.length + ' flagged interview' + (flagged.length > 1 ? 's are' : ' is') + ' listed in "Flagged interviews" below (the table is now showing this interviewer only).'; box.appendChild(fl); }
+      box.appendChild(h('div', 'fm-note', 'For supportive supervision within the study team. Do not share outside the team or use to rank individuals. The map and tables below now show this interviewer only.'));
+      box.hidden = false;
+    }
     function render() {
       const shown = P.filter(p => passes(p)), onMap = shown.filter(p => p.lat != null);
       features.forEach(f => f._n = 0);
@@ -301,10 +368,10 @@
       const tb = q('.fm-int-t tbody'); tb.replaceChildren();
       if (!rows.length) { const td = tb.insertRow().insertCell(); td.colSpan = 12; td.textContent = 'No interviews match the filters.'; }
       const NUM = ['n', 'pwtb', 'fam', 'com', 'hw', 'med', 'short', 'nogps'];
-      rows.forEach(r => { const tr = tb.insertRow(); ['name', 'ras', 'units', 'n', 'pwtb', 'fam', 'com', 'hw', 'med', 'short', 'nogps', 'last'].forEach(c => { const td = tr.insertCell(); td.textContent = r[c] == null ? '—' : r[c]; if (NUM.includes(c)) td.className = 'num'; }); });
+      rows.forEach(r => { const tr = tb.insertRow(); ['name', 'ras', 'units', 'n', 'pwtb', 'fam', 'com', 'hw', 'med', 'short', 'nogps', 'last'].forEach(c => { const td = tr.insertCell(); if (c === 'name') td.appendChild(whoBtn(r.name)); else td.textContent = r[c] == null ? '—' : r[c]; if (NUM.includes(c)) td.className = 'num'; }); });
       const ft = q('.fm-flag-t tbody'); ft.replaceChildren();
       if (!flagged.length) { const td = ft.insertRow().insertCell(); td.colSpan = 6; td.textContent = 'Nothing flagged in this view.'; }
-      flagged.sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, 300).forEach(p => { const tr = ft.insertRow(); [p.d, DATA.groups[p.g], p.unit, who(p), p.flags.join('; '), p.id].forEach(v => { tr.insertCell().textContent = v == null ? '' : v; }); });
+      flagged.sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, 300).forEach(p => { const tr = ft.insertRow(); [p.d, DATA.groups[p.g], p.unit, who(p), p.flags.join('; '), p.id].forEach((v, j) => { const td = tr.insertCell(); if (j === 3) td.appendChild(whoBtn(v)); else td.textContent = v == null ? '' : v; }); });
     }
     root.querySelectorAll('.fm-int-t th').forEach(th => th.onclick = () => { const kk = th.dataset.k; sortDir = sortKey === kk ? -sortDir : (['name', 'ras', 'units', 'last'].includes(kk) ? 1 : -1); sortKey = kk; render(); });
     q('.fm-foot').textContent = 'Hollow markers are interviews without a GPS reading, placed at the median of matching GPS readings: same interviewer and TB unit on the same day first, then any day, then other interviews at the unit, then the location of the TB unit itself from OpenStreetMap. Stacked estimates are fanned out slightly so each can be clicked. Flags: no GPS; GPS outside Uganda; GPS accuracy worse than ' + LOWACC + ' m; completed in under ' + SHORT + ' minutes; form open more than ' + (LONG / 60) + ' hours before sending; unit with no assigned research assistant. Faded points are submissions not marked completed. Locations are rounded: about 1 km for people with TB and family members, 100 m for community households, 10 m for health workers. No respondent names, contacts or answers are included. Do not share screenshots outside the study team.' + (features.length ? ' Boundaries: geoBoundaries (gbOpen).' : '');
