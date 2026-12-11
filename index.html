@@ -6,10 +6,10 @@
 <title>National TB Stigma Assessment, Uganda · Fieldwork Progress</title>
 <meta name="description" content="Fieldwork progress for Uganda's national TB Stigma Assessment (MoH/NTLP). Totals only, no personal data.">
 <style>
-  :root{--bg:#f6f7f9;--panel:#fff;--fg:#1d2433;--muted:#5b6578;--line:#e2e6ec;--accent:#1f3864;--accent2:#4a90c2;--bad:#b42318;--ok:#067647;--warn:#b54708;--note:#fff8e6}
+  :root{--bg:#eef2f6;--panel:#fff;--fg:#1d2733;--muted:#5d6977;--line:#dde3ea;--accent:#0e5a9c;--accent2:#0e5a9c;--bad:#b42318;--ok:#067647;--warn:#b54708;--note:#fff8e6}
   @media (prefers-color-scheme: dark){:root{--bg:#12161d;--panel:#1a2029;--fg:#e8ebf0;--muted:#9aa4b5;--line:#2c3542;--accent:#7fa7e0;--accent2:#5fb3d9;--bad:#f97066;--ok:#47cd89;--warn:#fdb022;--note:#2a2617}}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
   .wrap{max-width:1180px;margin:0 auto;padding:24px 16px 48px}
   h1{font-size:28px;margin:0;font-weight:600}
   nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:12px 0 0}
@@ -39,7 +39,7 @@
   th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:7px 8px;position:sticky;top:0;background:var(--panel);vertical-align:bottom}
   td{border-bottom:1px solid var(--line);padding:7px 8px}
   .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;overflow:hidden}.seg button{font:inherit;font-size:13px;border:0;border-right:1px solid var(--line);background:transparent;color:inherit;padding:6px 11px;cursor:pointer;min-height:34px}.seg button:last-child{border-right:0}.seg button.on{background:#0f2a4a;color:#fff;font-weight:600}.seg button span{opacity:.75;margin-left:4px}
+  .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;overflow:hidden}.seg button{font:inherit;font-size:13px;border:0;border-right:1px solid var(--line);background:transparent;color:inherit;padding:6px 11px;cursor:pointer;min-height:34px}.seg button:last-child{border-right:0}.seg button.on{background:var(--brand,#0b3d6b);color:#fff;font-weight:600}.seg button span{opacity:.75;margin-left:4px}
   td.nd{color:#b54708;font-weight:600;cursor:help}
   .pill{display:inline-block;padding:1px 9px;border-radius:10px;border:1px solid var(--line);font-size:12px}
   .bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--warn)}
@@ -74,9 +74,10 @@
   [hidden]{display:none!important}
 
   /* ---- professional layout ---- */
-  :root{--brand:#0f2a4a;--brand2:#1b4f8a;--gold:#c8a24a}
-  body{font-size:15px}
-  .mast{background:linear-gradient(135deg,var(--brand) 0%,var(--brand2) 100%);color:#fff}
+  :root{--brand:#0b3d6b;--brand2:#0e5a9c;--gold:#fcdc04}
+  body{font-size:16px}
+  .mast{background:var(--brand);color:#fff}
+  .mast:before{content:"";display:block;height:6px;background:linear-gradient(90deg,#000 0 16.66%,var(--gold) 16.66% 33.33%,#d90000 33.33% 50%,#000 50% 66.66%,var(--gold) 66.66% 83.33%,#d90000 83.33% 100%)}
   .mast .in{max-width:1180px;margin:0 auto;padding:28px 16px 26px}
   .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin:0 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .eyebrow .bar{width:28px;height:3px;background:var(--gold);border-radius:2px;display:inline-block}
@@ -85,7 +86,7 @@
   .mast .meta{color:#c4d3e6;font-size:13px;margin:6px 0 0}
   .mast .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
   .mast button{background:#fff;color:var(--brand);border-color:#fff;font-weight:600}
-  .mast .actions .analysis-link{display:inline-block;background:#fff;color:var(--brand);border:1px solid #fff;border-radius:8px;padding:6px 12px;font-weight:600;text-decoration:none}
+  .mast .actions .analysis-link{display:inline-block;background:#fff;color:var(--brand);border:1px solid #fff;border-radius:10px;padding:6px 12px;font-weight:600;text-decoration:none}
   .mast .actions .analysis-link:hover{text-decoration:underline}
   .mast .analysis-access{font-size:12px;color:#dfe8f4}
   .daybar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:13px}.daybar b{margin-right:4px}.daybar button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:5px 12px;font:inherit;cursor:pointer}.daybar button.on{background:#fcdc04;color:#111;border-color:#fcdc04;font-weight:700}
@@ -99,7 +100,7 @@
   .wrap{padding-top:8px}
   section{scroll-margin-top:56px}
   .tiles .card{border-top:3px solid var(--brand2);box-shadow:0 1px 2px rgba(16,24,40,.04)}
-  .card{border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .card{border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
   h2{font-size:19px;font-weight:650;color:var(--accent);padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid var(--line)}
   .tn{color:var(--accent)}
   .site-foot{background:var(--panel);border-top:1px solid var(--line);margin-top:32px}
@@ -107,9 +108,10 @@
   .site-foot h4{margin:0 0 6px;font-size:13px;color:var(--fg)}
   .site-foot p{margin:0}
   .site-foot .base{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;font-size:12px}
-  @media (max-width:600px){.mast h1{font-size:23px}}
+  @media (max-width:600px){.mast h1{font-size:23px}.grid2{grid-template-columns:minmax(0,1fr)}}
   @media print{
     .mast{background:none!important;color:#000}
+    .mast:before{display:none}
     .mast .in{padding:0 0 8px}
     .mast h1,.mast .lead,.mast .meta,.eyebrow{color:#000!important}
     .navbar,.mast .actions,.chip,.daybar{display:none!important}
@@ -151,11 +153,11 @@
   <style>
     .dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
     .dg div{border:1px solid var(--line,#e2e6ec);border-radius:10px;padding:10px 12px}
-    .dg b{display:block;font-size:24px;line-height:1.15;color:var(--brand,#0f2a4a)}
-    .dg span{font-size:12.5px;color:var(--muted,#5b6675)}
+    .dg b{display:block;font-size:24px;line-height:1.15;color:var(--brand,#0b3d6b)}
+    .dg span{font-size:12.5px;color:var(--muted,#5d6977)}
     .dg .up{color:#127a3e}.dg .down{color:#b42318}
     .mast button.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);font-weight:600}
-    .tlsel{font-weight:700}.tlsel>div:first-child::after{content:"  \25C0";color:#c8a24a}
+    .tlsel{font-weight:700}.tlsel>div:first-child::after{content:"  \25C0";color:var(--gold,#fcdc04)}
     @media print{#groups,#units,#quality,#profile{break-inside:auto!important}#dayglance{break-inside:avoid}.dg{grid-template-columns:repeat(3,1fr)}.dg b{font-size:18px}}
   </style>
   <section id="groups" class="card">
