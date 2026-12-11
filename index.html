@@ -85,6 +85,9 @@
   .mast .meta{color:#c4d3e6;font-size:13px;margin:6px 0 0}
   .mast .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
   .mast button{background:#fff;color:var(--brand);border-color:#fff;font-weight:600}
+  .mast .actions .analysis-link{display:inline-block;background:#fff;color:var(--brand);border:1px solid #fff;border-radius:8px;padding:6px 12px;font-weight:600;text-decoration:none}
+  .mast .actions .analysis-link:hover{text-decoration:underline}
+  .mast .analysis-access{font-size:12px;color:#dfe8f4}
   .daybar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:13px}.daybar b{margin-right:4px}.daybar button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:5px 12px;font:inherit;cursor:pointer}.daybar button.on{background:#fcdc04;color:#111;border-color:#fcdc04;font-weight:700}
   .dayflag{display:inline-block;background:#fcdc04;color:#111;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px}
   .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 10px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
@@ -124,7 +127,7 @@
     <p class="printonly" id="printTitle" style="font-size:15px;margin:6px 0 0"><strong>Fieldwork progress report</strong></p>
     <p class="lead" id="lead">Loading…</p>
     <p class="meta">Ministry of Health / National TB and Leprosy Programme (NTLP), with technical support from Abnest Consultancy Uganda. Figures as of <strong id="asof">—</strong><span id="srcnote"></span>.</p>
-    <div class="actions noprint"><button id="printBtn" type="button">Print progress report</button><button id="printAll" type="button" class="ghost" hidden>Print cumulative report (all days)</button><span class="chip"><i></i>Totals only · no personal data</span></div>
+    <div class="actions noprint"><button id="printBtn" type="button">Print progress report</button><button id="printAll" type="button" class="ghost" hidden>Print cumulative report (all days)</button><a class="analysis-link" href="https://github.com/odoema/tb-stigma-analysis/blob/main/reports/analysis_report.html" target="_blank" rel="noopener noreferrer">Private analysis report</a><span class="analysis-access">Access to the private repository is required.</span><span class="chip"><i></i>Totals only · no personal data</span></div>
     <div class="daybar" id="daybar" hidden><b>Show data for:</b></div>
   </div>
 </header>
