@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TB Stigma Assessment Uganda: Analysis Report (internal)</title>
+<style>
+  :root{--fg:#1d2433;--muted:#5b6578;--line:#dfe3e9;--accent:#1f3864;--accent2:#4a90c2;--warn:#b54708;--bg:#f6f7f9;--panel:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+  h1{font-size:26px;margin:0 0 4px}
+  h2{font-size:20px;margin:0 0 4px;color:var(--accent)}
+  h3{font-size:15px;margin:18px 0 6px}
+  .muted{color:var(--muted)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin:16px 0}
+  .controls{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+  .controls label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:4px}
+  input,button{font:inherit}
+  button{padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+  button.secondary{background:#fff;color:var(--accent)}
+  .banner{background:#fff4e5;border:1px solid #f5c98b;border-radius:8px;padding:8px 12px;font-size:13px;margin:10px 0}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+  .kpi{border:1px solid var(--line);border-radius:8px;padding:10px}
+  .kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+  .kpi span{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
+  th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:6px}
+  td{border-bottom:1px solid var(--line);padding:6px;vertical-align:middle}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .barcell{width:34%}
+  .track{height:9px;background:#e9edf2;border-radius:5px;overflow:hidden}
+  .fill{height:100%;background:var(--accent);border-radius:5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .caution{color:var(--warn)}
+  .note{font-size:12px;color:var(--muted);margin:4px 0 0}
+  .group{page-break-before:always;break-before:page}
+  .empty{color:var(--muted);padding:12px 0}
+  footer{font-size:12px;color:var(--muted);margin-top:24px}
+  @media print{
+    body{background:#fff;font-size:11.5px}
+    .wrap{max-width:none;padding:0}
+    .noprint{display:none!important}
+    .card{border:none;padding:0;margin:10px 0}
+    tr,.kpi{break-inside:avoid}
+    h3{break-after:avoid}
+    @page{size:A4;margin:16mm 14mm}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>TB Stigma Assessment, Uganda: Analysis Report</h1>
+    <p class="muted">Ministry of Health / NTLP, with technical support from Abnest Consultancy Uganda. Prepared by the study M&amp;E team.</p>
+    <div class="banner"><strong>Cleared for public release.</strong> This descriptive analysis of completed interviews has been validated and formally cleared by the Ministry of Health.</div>
+  </header>
+
+  <section class="card noprint">
+    <div class="controls"><button id="print" type="button">Print analysis</button></div>
+    <p class="note" id="srcline"></p>
+  </section>
+
+  <main id="report"></main>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+// Analysis plan for the TB Stigma Assessment (Appendices I-IV).
+// Each indicator names the XLSForm question and the answer codes, exactly as in the field questionnaires.
+const LIKERT = {yes: ['3', '4'], valid: ['0', '1', '2', '3', '4']};          // likert5_na / likert5_na99 (97, 99 excluded)
+const YN = {yes: ['1'], valid: ['1', '0']};                                    // yn (and yn_na with 97 excluded)
+const YN4 = {yes: ['1'], valid: ['1', '0', '98']};                             // yn4 (99 = prefer not to answer, excluded)
+const YNDK = {yes: ['yes'], valid: ['yes', 'no', 'don_t_know']};               // yn_dk
+const YNPN = {yes: ['yes'], valid: ['yes', 'no']};                             // yn_pn
+const EVER = {yes: ['once', 'a_few_times', 'often'], valid: ['never', 'once', 'a_few_times', 'often']};   // freq_na
+const EVERH = {yes: ['sometimes', 'often', 'always'], valid: ['never', 'sometimes', 'often', 'always']}; // freq_h
+const FREQW = {yes: ['more_than_half_the_days', 'nearly_every_day'], valid: ['never', 'several_days', 'more_than_half_the_days', 'nearly_every_day']};
+const LQAS = {yes: ['2', '3'], valid: ['1', '2', '3']};
+
+const SPEC = {
+  pwtb: {
+    label: 'People with or who have had TB', appendix: 'Appendix I', detect: ['id01', 'stp_n'],
+    region: 'id04_region', sex: 'stp_j', age: 'stp_k', date: 'id05',
+    scale: {title: 'Self-stigma (Stop TB Partnership scale, 12 statements)', note: 'Score = mean of statements on a 0-4 agreement scale, rescaled to 0-100. Higher = more stigma.',
+      items: [['stp_a1', 'I feel hurt how others react to knowing I have TB'], ['stp_a2', 'I lose friends when I share that I have TB'], ['stp_a3', 'I feel alone'],
+        ['stp_a4', 'I keep a distance from others to avoid spreading TB'], ['stp_a5', 'I am afraid to tell those outside my family'], ['stp_a6', 'I am afraid of going to TB clinics because others may see me'],
+        ['stp_a7', 'I am afraid to tell others because they may think I have HIV'], ['stp_a8', 'I feel guilty because my family has the burden of caring for me'], ['stp_a9', 'I choose carefully who I tell about having TB'],
+        ['stp_a10', 'I feel guilty for getting TB because of my smoking, drinking or other behaviour'], ['stp_a11', 'I am worried about having HIV/AIDS'], ['stp_a12', 'I am afraid to tell my family that I have TB']]},
+    sections: [
+      {title: 'Experienced stigma and where it happened', items: [['stp_b', 'Ever felt stigmatised because of TB', YN], ['stp_b1', 'In hospitals or clinics', {yes: ['1'], valid: ['1', '0']}], ['stp_b2', 'From neighbours or community', {yes: ['1'], valid: ['1', '0']}], ['stp_b3', 'At home', {yes: ['1'], valid: ['1', '0']}], ['stp_b4', 'At work', {yes: ['1'], valid: ['1', '0']}]]},
+      {title: 'Stigma along the care cascade', items: [['q04', 'Fear of gossip or rejection delayed seeking care', YN], ['q06', 'Stigma concerns delayed starting treatment', YN], ['q10', 'Missed a dose because of fear others would find out', YN], ['q14', 'Stigma was a reason for stopping treatment', YN]]},
+      {title: 'Disclosure and social consequences', items: [['dsc_s02', 'TB disclosed to others without permission', YN], ['dsc_s04', 'Avoided telling someone for fear of consequences', YN], ['dsc_s06', 'People refused to share food, utensils or space', YN], ['dsc_s07', 'Gossip, insults, blame or threats', YN], ['dsc_s09', 'Excluded from religious or community events', YN], ['dsc_s10', 'Avoided community activities expecting stigma', YN], ['p06', 'Lost work, customers or income because of TB', YN]]},
+      {title: 'Health facility stigma and rights', items: [['t01', 'Health worker spoke disrespectfully', YN], ['t02', 'Diagnosis discussed where others could hear', YN], ['t03', 'Avoided a TB clinic because of its waiting area', YN], ['t04', 'Denied or delayed a service because of TB', YN], ['t06', 'Knows where to report TB discrimination', YN]]},
+      {title: 'Wellbeing and TB/HIV', items: [['u03', 'Withdrew from others because of shame or worry', YN], ['v01', 'Someone assumed they had HIV because of TB', YN], ['v02', 'Fear of HIV assumption affected seeking care', YN]]}
+    ],
+    knowledge: {title: 'TB knowledge (7 statements)', items: [['r01', 'TB spreads through the air when coughing', 'true'], ['r02', 'Sharing plates or cups is a usual way TB spreads', 'false'], ['r03', 'TB can be treated and cured', 'true'], ['r04', 'Having TB means a person has HIV', 'false'], ['r05', 'TB is a punishment for wrongdoing', 'false'], ['r06', 'TB is inherited from parents', 'false'], ['r07', 'Taking medicines as prescribed reduces transmission', 'true']]},
+    phq2: ['u01', 'u02']
+  },
+  fam: {
+    label: 'Family members', appendix: 'Appendix II', detect: ['fa_init', 'stp_l'],
+    region: 'fa_loc_region', sex: 'stp_j', age: 'stp_k', date: 'fa_date',
+    scale: {title: 'Courtesy stigma (Stop TB Partnership family scale, 10 statements)', note: 'Score = mean of statements on a 0-4 agreement scale, rescaled to 0-100. Higher = more stigma.',
+      items: [['stp_a1', 'My family member asks me to keep the TB a secret'], ['stp_a2', 'I feel ashamed because my family member has TB'], ['stp_a3', 'I hide that my family member has TB'], ['stp_a4', 'My family member hides the diagnosis from others'],
+        ['stp_a5', 'I avoid talking about TB in front of other family members'], ['stp_a6', 'I am afraid someone will see me at the health centre'], ['stp_a7', 'I use another word for TB with family'], ['stp_a8', 'I use another word for TB with others'],
+        ['stp_a9', 'I have noticed changes in my family member since the diagnosis'], ['stp_a10', 'I am worried about becoming infected']]},
+    sections: [
+      {title: 'Experienced courtesy stigma (ever)', items: [['stp_b', 'Ever felt stigmatised because of a family member\'s TB', YN], ['f01', 'Neighbours avoided them', EVER], ['f02', 'Excluded from community, religious or social events', EVER], ['f03', 'Gossip, insults or blame', EVER], ['f04', 'Refused to buy from, sell to or employ them', EVER], ['f05', 'Treated unfairly at a health facility', EVER], ['f06', 'Concealed the diagnosis to protect the family', EVER], ['f07', 'Feared losing job or customers', EVER], ['f08', 'Marriage or relationship discussions affected', EVER]]},
+      {title: 'Responses within the household', items: [['h01', 'Prevented from eating with the family', EVERH], ['h02', 'Asked to sleep separately', EVERH], ['h03', 'Excluded from household activities', EVERH], ['h04', 'Blamed for getting TB', EVERH], ['h05', 'Threatened with separation, divorce or eviction', EVERH], ['h06', 'Received emotional encouragement', EVERH], ['h07', 'Received help with clinic visits or medicines', EVERH]]},
+      {title: 'Stigma as a barrier to support', items: [['t01', 'Fear of gossip delayed helping the family member seek care', YNDK], ['t02', 'Fear of being recognised at a TB clinic delayed support', YNDK], ['t03', 'Stigma made it harder to support treatment', YNDK], ['v01', 'Others assumed the family had HIV', YNDK], ['v03', 'Fear of HIV assumption discouraged care or support', YNDK]]},
+      {title: 'Caregiver strain (more than half the days, last 2 weeks)', items: [['w01', 'Felt worried or stressed about the family member\'s TB', FREQW], ['w02', 'Felt overwhelmed by caregiving', FREQW], ['w03', 'Avoided others because of TB', FREQW]]}
+    ],
+    knowledge: {title: 'TB knowledge (10 statements)', items: [['k01', 'TB spreads through the air', 'true'], ['k02', 'TB is always spread by sharing plates or cups', 'false'], ['k03', 'TB can usually be treated', 'true'], ['k04', 'Every person with TB has HIV', 'false'], ['k05', 'TB is caused by witchcraft or a curse', 'false'], ['k06', 'Someone with TB must have behaved immorally', 'false'], ['k07', 'Household members may benefit from screening', 'true'], ['k08', 'Stopping TB medicine early can be harmful', 'true'], ['k09', 'People with TB remain infectious forever', 'false'], ['k10', 'Ventilation and infection control reduce spread', 'true']]}
+  },
+  com: {
+    label: 'Community adults', appendix: 'Appendix III', detect: ['co_init', 'co_a1'],
+    region: 'co_region', sex: 'co_j', age: 'co_k', date: 'co_date',
+    scale: {title: 'Perceived community stigma (Stop TB Partnership community scale, 11 statements)', note: 'Score = mean of statements on a 0-4 agreement scale, rescaled to 0-100. Higher = more stigma.',
+      items: [['co_a1', 'Some people would not eat or drink with friends who have TB'], ['co_a2', 'Some people feel uncomfortable near those with TB'], ['co_a3', 'Some community members behave differently towards a person with TB'], ['co_a4', 'Some people do not want those with TB playing with their children'],
+        ['co_a5', 'Some people keep their distance from people with TB'], ['co_a6', 'Some people think people with TB are disgusting'], ['co_a7', 'Some people do not want to talk to others with TB'], ['co_a8', 'Some people are afraid of those with TB'],
+        ['co_a9', 'Some people try not to touch others with TB'], ['co_a10', 'Some people would not eat or drink with relatives who have TB'], ['co_a11', 'Some people prefer that those with TB not live in the community']]},
+    sections: [
+      {title: 'Observed stigma and discrimination', items: [['co_b', 'Seen or heard of a community member stigmatised for TB', YN], ['u4_1', 'Witnessed unfair treatment of someone with TB (last 12 months)', YNDK], ['u4_4', 'TB status disclosed without consent', YNDK], ['u4_5', 'Unfair treatment delayed TB testing or treatment', YNDK], ['u4_6', 'Personally avoided someone because of TB', YNPN], ['u6_1', 'Heard TB described as a curse, inherited or punishment', YNDK], ['u6_4', 'Heard of someone losing work or customers because of TB', YNDK]]},
+      {title: 'Personal attitudes and norms (% agree)', items: [['u3_1', 'Comfortable talking with a neighbour who has TB', LIKERT], ['u3_2', 'A person who completed treatment should be welcomed back', LIKERT], ['u3_3', 'People with TB should keep it secret', LIKERT], ['u3_4', 'People with TB are often blamed', LIKERT], ['u3_5', 'Community members gossip about TB', LIKERT], ['u3_6', 'A woman with TB faces more rejection than a man', LIKERT], ['u3_7', 'TB damages chances of marriage', LIKERT], ['u3_8', 'People assume someone with TB has HIV', LIKERT], ['u3_9', 'People who recovered are still avoided', LIKERT], ['u3_10', 'Religious and cultural leaders can help reduce stigma', LIKERT], ['u3_11', 'People with TB deserve the same respect', LIKERT], ['u3_12', 'TB should be discussed openly', LIKERT]]},
+      {title: 'LQAS bridging items (% somewhat or very true)', items: [['lqas_l1', 'Some community members will behave differently', LQAS], ['lqas_l2', 'People feel uncomfortable near those with TB', LQAS], ['lqas_l3', 'Some do not want people with TB playing with children', LQAS], ['lqas_l4', 'People with TB feel hurt by others\' reactions', LQAS], ['lqas_l5', 'People with TB lose friends when they share', LQAS], ['lqas_l6', 'People with TB worry about having HIV', LQAS], ['lqas_l7', 'People with TB fear telling others', LQAS], ['lqas_l8', 'People with TB fear telling their families', LQAS], ['lqas_l9', 'People with TB choose carefully whom to tell', LQAS], ['lqas_l10', 'People with TB fear going to TB clinics', LQAS]]}
+    ],
+    knowledge: {title: 'TB knowledge (3 items)', items: [['u2_3', 'TB can be cured with treatment', 'yes'], ['u2_5', 'A healthy-looking person can have TB', 'yes'], ['u2_6', 'Everyone with TB also has HIV', 'no']]}
+  },
+  hw: {
+    label: 'Health workers', appendix: 'Appendix IV', detect: ['hc_init', 'hc_a1'],
+    region: 'hc_region', sex: 'hc_j', age: 'hc_k', date: 'hc_date',
+    scale: {title: 'Health worker stigma towards patients (Stop TB Partnership scale, 9 statements)', note: 'Score = mean of statements on a 0-4 agreement scale, rescaled to 0-100. Higher = more stigma.',
+      items: [['hc_a1', 'Some health workers are nervous about treating TB patients'], ['hc_a2', 'Some health workers feel pity for TB patients'], ['hc_a3', 'Some health workers don\'t like helping TB patients'], ['hc_a4', 'Some health workers stay away from TB patients'], ['hc_a5', 'Some health workers think developing TB is the patient\'s fault'],
+        ['hc_a6', 'Some health workers feel angry towards TB patients'], ['hc_a7', 'Some think it best for TB patients to be isolated'], ['hc_a8', 'Some feel TB patients are dangerous'], ['hc_a9', 'Some think taking TB treatment is a burden']]},
+    sections: [
+      {title: 'Stigma experienced and witnessed', items: [['hc_b', 'Felt stigmatised for working with TB patients', YN], ['hc_e', 'Seen or heard of colleagues stigmatised', YN], ['u401', 'Witnessed discrimination against a TB patient (12 months)', YN4], ['u504', 'Witnessed TB status disclosed without consent', YN4], ['u801', 'Personally experienced stigma for TB work (12 months)', YN4]]},
+      {title: 'Attitudes and self-reported practice (% agree)', items: [['u301', 'Worries about contracting TB at work', LIKERT], ['u302', 'Comfortable giving the same standard of care', LIKERT], ['u303', 'Would prefer not to be assigned to TB services', LIKERT], ['u306', 'Heard colleagues blame patients', LIKERT], ['u307', 'Seen TB patients treated disrespectfully', LIKERT], ['u308', 'Avoided non-essential contact with a TB patient', LIKERT], ['u309', 'Witnessed a TB patient denied or delayed care', LIKERT], ['u310', 'Feels safe raising concerns about discrimination', LIKERT], ['u311', 'Fear of TB affects interaction with patients', LIKERT]]},
+      {title: 'What patients report to health workers', items: [['u701', 'Fear of stigma delayed seeking care', YN4], ['u702', 'Fear of disclosure delayed treatment', YN4], ['u703', 'Missed doses or appointments because of stigma', YN4], ['u704', 'Fear of being seen at TB services', YN4], ['u705', 'Avoided home visits because of neighbours', YN4], ['u706', 'Additional stigma for TB/HIV', YN4]]},
+      {title: 'Facility readiness', items: [['u109', 'Trained on TB stigma, rights or confidentiality', YN], ['u501', 'Private place for TB consultations', YN4], ['u502', 'Records stored securely', YN4], ['u406', 'Process for patients to complain', YN4], ['u601', 'Written TB infection prevention plan', YN4], ['u603', 'Respirators consistently available', YN4], ['u604', 'Adequate ventilation in TB areas', YN4], ['u1001', 'Written patient rights charter', YN4], ['u1003', 'Leadership actively addresses stigma', YN4]]}
+    ],
+    knowledge: {title: 'TB knowledge (10 statements)', items: [['u201', 'TB spreads through the air', '1'], ['u202', 'Sharing utensils alone is a usual route', '0'], ['u203', 'TB can be cured', '1'], ['u204', 'Every person with TB has HIV', '0'], ['u205', 'A person with TB deserves blame', '0'], ['u206', 'People on treatment remain equally infectious', '0'], ['u207', 'Ventilation and respiratory protection reduce transmission', '1'], ['u208', 'Infection prevention should be explained to patients', '1'], ['u209', 'Patients should be told about confidentiality', '1'], ['u210', 'A history of TB means a person must always be isolated', '0']], invalid: ['99']}
+  }
+};
+const SEX = {female: 'Female', male: 'Male', transgender: 'Transgender', other: 'Other', prefer_not_to_answer: 'Prefer not to answer'};
+const AGE = {'18_24': '18-24', '25_44': '25-44', '45_64': '45-64', '65_plus': '65+'};
+const REGION = {acholi: 'Acholi', ankole: 'Ankole', bugisu: 'Bugisu', bukedi: 'Bukedi', bunyoro: 'Bunyoro', busoga: 'Busoga', kampala: 'Kampala', karamoja: 'Karamoja', kigezi: 'Kigezi', lango: 'Lango', north_buganda: 'North Buganda', south_buganda: 'South Buganda', teso: 'Teso', tooro: 'Tooro', west_nile: 'West Nile'};
+
+// ---------- computation (pure functions, no DOM) ----------
+function normaliseRows(rows) {
+  // Kobo exports may prefix columns with group paths ("ident/id04/tbu"); keep the last segment.
+  return rows.map(r => { const o = {}; for (const k in r) o[String(k).split('/').pop()] = r[k] == null ? '' : String(r[k]).trim(); return o; });
+}
+function detectGroup(row) {
+  for (const key in SPEC) if (SPEC[key].detect.every(f => f in row)) return key;
+  return null;
+}
+function prop(rows, field, rule) {
+  let n = 0, y = 0;
+  rows.forEach(r => { const v = r[field]; if (rule.valid.includes(v)) { n++; if (rule.yes.includes(v)) y++; } });
+  return {n, yes: y, pct: n ? y / n : null};
+}
+function scaleScore(row, items) {
+  const vals = items.map(([f]) => row[f]).filter(v => LIKERT.valid.includes(v)).map(Number);
+  if (vals.length < Math.ceil(items.length / 2)) return null; // need at least half the statements answered
+  return vals.reduce((a, b) => a + b, 0) / vals.length / 4 * 100;
+}
+function knowledgeScore(row, kn) {
+  const bad = new Set(['', 'dk', 'don_t_know', '98'].concat(kn.invalid || []));
+  const answered = kn.items.filter(([f]) => row[f] !== undefined && row[f] !== '' && !(kn.invalid || []).includes(row[f]));
+  if (!answered.length) return null;
+  const correct = answered.filter(([f, , ans]) => row[f] === ans).length;
+  return correct / kn.items.length * 100;
+}
+function mean(a) { return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null; }
+function by(rows, field, labels) {
+  const m = new Map();
+  rows.forEach(r => { const k = labels[r[field]] || (r[field] ? r[field] : 'Not recorded'); if (!m.has(k)) m.set(k, []); m.get(k).push(r); });
+  return [...m.entries()].sort((a, b) => b[1].length - a[1].length);
+}
+function analyseGroup(key, allRows, opts) {
+  const s = SPEC[key];
+  let rows = allRows.filter(r => !('final_status' in r) || r.final_status === 'completed');
+  if (opts && opts.from) rows = rows.filter(r => !r[s.date] || r[s.date].slice(0, 10) >= opts.from);
+  const scores = rows.map(r => scaleScore(r, s.scale.items));
+  rows.forEach((r, i) => { r.__scale = scores[i]; r.__know = s.knowledge ? knowledgeScore(r, s.knowledge) : null; });
+  const out = {key, label: s.label, appendix: s.appendix, n: rows.length, submitted: allRows.length};
+  out.scale = {mean: mean(scores.filter(x => x != null)), n: scores.filter(x => x != null).length,
+    items: s.scale.items.map(([f, l]) => Object.assign({field: f, label: l}, prop(rows, f, LIKERT)))};
+  out.sections = s.sections.map(sec => ({title: sec.title, items: sec.items.map(([f, l, rule]) => Object.assign({field: f, label: l}, prop(rows, f, rule)))}));
+  if (s.knowledge) {
+    const ks = rows.map(r => r.__know).filter(x => x != null);
+    out.knowledge = {title: s.knowledge.title, mean: mean(ks), n: ks.length, items: s.knowledge.items.map(([f, l, ans]) => Object.assign({field: f, label: l}, prop(rows, f, {yes: [ans], valid: rows.map(r => r[f]).filter(v => v !== '' && !(s.knowledge.invalid || []).includes(v))})))};
+  }
+  if (s.phq2) {
+    const valid = rows.filter(r => ['0', '1', '2', '3'].includes(r[s.phq2[0]]) && ['0', '1', '2', '3'].includes(r[s.phq2[1]]));
+    const pos = valid.filter(r => Number(r[s.phq2[0]]) + Number(r[s.phq2[1]]) >= 3).length;
+    out.phq2 = {n: valid.length, yes: pos, pct: valid.length ? pos / valid.length : null};
+  }
+  const dis = (field, labels) => by(rows, field, labels).map(([k, rs]) => ({group: k, n: rs.length, scale: mean(rs.map(r => r.__scale).filter(x => x != null)), know: mean(rs.map(r => r.__know).filter(x => x != null))}));
+  out.bySex = dis(s.sex, SEX); out.byAge = dis(s.age, AGE); out.byRegion = dis(s.region, REGION);
+  return out;
+}
+if (typeof module !== 'undefined') module.exports = {SPEC, normaliseRows, detectGroup, analyseGroup};
+
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const pct = v => v == null ? '—' : Math.round(v * 100) + '%';
+const one = v => v == null ? '—' : v.toFixed(1);
+const loaded = {};
+
+function barRow(tbody, label, p, n, extra) {
+  const tr = el('tr');
+  tr.appendChild(el('td', '', label));
+  const bc = el('td', 'barcell'); const t = el('div', 'track'); const f = el('div', 'fill'); f.style.width = (p == null ? 0 : p * 100) + '%'; t.appendChild(f); bc.appendChild(t); tr.appendChild(bc);
+  tr.appendChild(el('td', 'num', pct(p)));
+  const nc = el('td', 'num' + (n && n < 10 ? ' caution' : ''), n == null ? '—' : String(n)); tr.appendChild(nc);
+  if (extra) tr.appendChild(el('td', 'num', extra));
+  tbody.appendChild(tr);
+}
+function itemTable(parent, rows, head) {
+  const tb = el('table'); const th = el('thead'); const tr = el('tr');
+  [head || 'Indicator', '', '%', 'n'].forEach((h, i) => tr.appendChild(el('th', i >= 2 ? 'num' : '', h)));
+  th.appendChild(tr); tb.appendChild(th); const body = el('tbody'); tb.appendChild(body);
+  rows.forEach(r => barRow(body, r.label, r.pct, r.n));
+  parent.appendChild(tb);
+}
+function disTable(parent, title, rows, hasKnow) {
+  parent.appendChild(el('h3', '', title));
+  const tb = el('table'); const tr = el('tr');
+  ['Group', 'n', 'Stigma score (0-100)'].concat(hasKnow ? ['Knowledge (% correct)'] : []).forEach((h, i) => tr.appendChild(el('th', i ? 'num' : '', h)));
+  const th = el('thead'); th.appendChild(tr); tb.appendChild(th); const body = el('tbody');
+  rows.forEach(r => { const t = el('tr'); t.append(el('td', '', r.group), el('td', 'num' + (r.n < 10 ? ' caution' : ''), String(r.n)), el('td', 'num', one(r.scale))); if (hasKnow) t.appendChild(el('td', 'num', one(r.know))); body.appendChild(t); });
+  tb.appendChild(body); parent.appendChild(tb);
+}
+
+function render(results, from) {
+  const rep = $('report'); rep.replaceChildren();
+  // Overview
+  const ov = el('section', 'card'); ov.appendChild(el('h2', '', 'Overview'));
+  ov.appendChild(el('p', 'muted', 'Completed interviews included in this analysis' + (from ? ' (interviews from ' + from + ')' : '') + '. Percentages exclude "not applicable" and refused answers; "don\'t know" counts as a valid answer.'));
+  const k = el('div', 'kpis');
+  ['pwtb', 'fam', 'com', 'hw'].forEach(key => { const r = results[key]; const d = el('div', 'kpi'); d.append(el('b', '', r ? String(r.n) : '—'), el('span', '', SPEC[key].label + (r ? '' : ' (no file loaded)'))); k.appendChild(d); });
+  ov.appendChild(k);
+  const st = el('table'); st.innerHTML = '<thead><tr><th>Respondent group</th><th class="num">Records in file</th><th class="num">Completed</th><th class="num">Stigma score (0-100)</th><th class="num">Knowledge (% correct)</th></tr></thead>';
+  const sb = el('tbody'); ['pwtb', 'fam', 'com', 'hw'].forEach(key => { const r = results[key]; if (!r) return; const t = el('tr'); t.append(el('td', '', r.label + ' (' + r.appendix + ')'), el('td', 'num', String(r.submitted)), el('td', 'num', String(r.n)), el('td', 'num', one(r.scale.mean)), el('td', 'num', r.knowledge ? one(r.knowledge.mean) : '—')); sb.appendChild(t); });
+  st.appendChild(sb); ov.appendChild(st);
+  ov.appendChild(el('p', 'note', 'Stigma scores use each group\'s own Stop TB Partnership scale, so they describe each group separately and are not directly comparable across groups. Figures with n under 10 are shown in orange: interpret with caution.'));
+  rep.appendChild(ov);
+
+  ['pwtb', 'fam', 'com', 'hw'].forEach(key => {
+    const r = results[key]; if (!r) return;
+    const sec = el('section', 'card group');
+    sec.appendChild(el('h2', '', r.label));
+    sec.appendChild(el('p', 'muted', r.appendix + ' · ' + r.n + ' completed interviews'));
+    if (!r.n) { sec.appendChild(el('p', 'empty', 'No completed interviews yet.')); rep.appendChild(sec); return; }
+    const kp = el('div', 'kpis');
+    const add = (v, l) => { const d = el('div', 'kpi'); d.append(el('b', '', v), el('span', '', l)); kp.appendChild(d); };
+    add(one(r.scale.mean), 'Stigma score (0-100), n=' + r.scale.n);
+    if (r.knowledge) add(one(r.knowledge.mean), 'Knowledge, % correct, n=' + r.knowledge.n);
+    if (r.phq2) add(pct(r.phq2.pct), 'Screen positive for depressive symptoms (PHQ-2 ≥3), n=' + r.phq2.n);
+    if (r.sections[0] && r.sections[0].items[0]) add(pct(r.sections[0].items[0].pct), r.sections[0].items[0].label);
+    sec.appendChild(kp);
+
+    sec.appendChild(el('h3', '', SPEC[key].scale.title + ': % agree or strongly agree'));
+    itemTable(sec, r.scale.items.slice().sort((a, b) => (b.pct || 0) - (a.pct || 0)), 'Statement');
+    sec.appendChild(el('p', 'note', SPEC[key].scale.note));
+
+    r.sections.forEach(s => { sec.appendChild(el('h3', '', s.title)); itemTable(sec, s.items); });
+    if (r.knowledge) { sec.appendChild(el('h3', '', r.knowledge.title + ': % answering correctly')); itemTable(sec, r.knowledge.items, 'Statement'); }
+
+    disTable(sec, 'Stigma and knowledge by sex', r.bySex, !!r.knowledge);
+    disTable(sec, 'By age group', r.byAge, !!r.knowledge);
+    disTable(sec, 'By region', r.byRegion, !!r.knowledge);
+    rep.appendChild(sec);
+  });
+  $('foot').textContent = 'Report generated ' + new Date().toLocaleString('en-GB', {dateStyle: 'long', timeStyle: 'short'}) + ' from KoboToolbox exports. Descriptive statistics only; no weighting applied. Confidential.';
+}
+
+const DATA = {"generated_at":"2026-12-11T11:04:34.289Z","from":"2026-12-08","results":{"pwtb":{"key":"pwtb","label":"People with or who have had TB","appendix":"Appendix I","n":277,"submitted":334,"scale":{"mean":47.29954150220695,"n":272,"items":[{"field":"stp_a1","label":"I feel hurt how others react to knowing I have TB","n":274,"yes":153,"pct":0.5583941605839416},{"field":"stp_a2","label":"I lose friends when I share that I have TB","n":271,"yes":121,"pct":0.44649446494464945},{"field":"stp_a3","label":"I feel alone","n":273,"yes":124,"pct":0.4542124542124542},{"field":"stp_a4","label":"I keep a distance from others to avoid spreading TB","n":266,"yes":198,"pct":0.7443609022556391},{"field":"stp_a5","label":"I am afraid to tell those outside my family","n":268,"yes":126,"pct":0.4701492537313433},{"field":"stp_a6","label":"I am afraid of going to TB clinics because others may see me","n":274,"yes":55,"pct":0.20072992700729927},{"field":"stp_a7","label":"I am afraid to tell others because they may think I have HIV","n":269,"yes":107,"pct":0.39776951672862454},{"field":"stp_a8","label":"I feel guilty because my family has the burden of caring for me","n":273,"yes":137,"pct":0.5018315018315018},{"field":"stp_a9","label":"I choose carefully who I tell about having TB","n":262,"yes":185,"pct":0.7061068702290076},{"field":"stp_a10","label":"I feel guilty for getting TB because of my smoking, drinking or other behaviour","n":262,"yes":100,"pct":0.3816793893129771},{"field":"stp_a11","label":"I am worried about having HIV/AIDS","n":271,"yes":106,"pct":0.39114391143911437},{"field":"stp_a12","label":"I am afraid to tell my family that I have TB","n":272,"yes":71,"pct":0.2610294117647059}]},"sections":[{"title":"Experienced stigma and where it happened","items":[{"field":"stp_b","label":"Ever felt stigmatised because of TB","n":277,"yes":137,"pct":0.49458483754512633},{"field":"stp_b1","label":"In hospitals or clinics","n":135,"yes":34,"pct":0.2518518518518518},{"field":"stp_b2","label":"From neighbours or community","n":135,"yes":81,"pct":0.6},{"field":"stp_b3","label":"At home","n":135,"yes":59,"pct":0.43703703703703706},{"field":"stp_b4","label":"At work","n":127,"yes":48,"pct":0.3779527559055118}]},{"title":"Stigma along the care cascade","items":[{"field":"q04","label":"Fear of gossip or rejection delayed seeking care","n":275,"yes":90,"pct":0.32727272727272727},{"field":"q06","label":"Stigma concerns delayed starting treatment","n":273,"yes":74,"pct":0.27106227106227104},{"field":"q10","label":"Missed a dose because of fear others would find out","n":47,"yes":6,"pct":0.1276595744680851},{"field":"q14","label":"Stigma was a reason for stopping treatment","n":17,"yes":4,"pct":0.23529411764705882}]},{"title":"Disclosure and social consequences","items":[{"field":"dsc_s02","label":"TB disclosed to others without permission","n":277,"yes":69,"pct":0.2490974729241877},{"field":"dsc_s04","label":"Avoided telling someone for fear of consequences","n":277,"yes":119,"pct":0.4296028880866426},{"field":"dsc_s06","label":"People refused to share food, utensils or space","n":273,"yes":109,"pct":0.3992673992673993},{"field":"dsc_s07","label":"Gossip, insults, blame or threats","n":272,"yes":126,"pct":0.4632352941176471},{"field":"dsc_s09","label":"Excluded from religious or community events","n":271,"yes":40,"pct":0.14760147601476015},{"field":"dsc_s10","label":"Avoided community activities expecting stigma","n":272,"yes":109,"pct":0.4007352941176471},{"field":"p06","label":"Lost work, customers or income because of TB","n":277,"yes":73,"pct":0.26353790613718414}]},{"title":"Health facility stigma and rights","items":[{"field":"t01","label":"Health worker spoke disrespectfully","n":277,"yes":36,"pct":0.1299638989169675},{"field":"t02","label":"Diagnosis discussed where others could hear","n":277,"yes":35,"pct":0.1263537906137184},{"field":"t03","label":"Avoided a TB clinic because of its waiting area","n":276,"yes":42,"pct":0.15217391304347827},{"field":"t04","label":"Denied or delayed a service because of TB","n":276,"yes":23,"pct":0.08333333333333333},{"field":"t06","label":"Knows where to report TB discrimination","n":277,"yes":103,"pct":0.37184115523465705}]},{"title":"Wellbeing and TB/HIV","items":[{"field":"u03","label":"Withdrew from others because of shame or worry","n":275,"yes":77,"pct":0.28},{"field":"v01","label":"Someone assumed they had HIV because of TB","n":275,"yes":155,"pct":0.5636363636363636},{"field":"v02","label":"Fear of HIV assumption affected seeking care","n":275,"yes":74,"pct":0.2690909090909091}]}],"knowledge":{"title":"TB knowledge (7 statements)","mean":78.18463125322343,"n":277,"items":[{"field":"r01","label":"TB spreads through the air when coughing","n":277,"yes":256,"pct":0.924187725631769},{"field":"r02","label":"Sharing plates or cups is a usual way TB spreads","n":277,"yes":84,"pct":0.30324909747292417},{"field":"r03","label":"TB can be treated and cured","n":277,"yes":264,"pct":0.9530685920577617},{"field":"r04","label":"Having TB means a person has HIV","n":277,"yes":227,"pct":0.8194945848375451},{"field":"r05","label":"TB is a punishment for wrongdoing","n":277,"yes":209,"pct":0.7545126353790613},{"field":"r06","label":"TB is inherited from parents","n":277,"yes":212,"pct":0.7653429602888087},{"field":"r07","label":"Taking medicines as prescribed reduces transmission","n":277,"yes":264,"pct":0.9530685920577617}]},"phq2":{"n":274,"yes":44,"pct":0.16058394160583941},"bySex":[{"group":"Male","n":151,"scale":48.49392246075921,"know":78.0510879848628},{"group":"Female","n":126,"scale":45.89494949494947,"know":78.34467120181405}],"byAge":[{"group":"25-44","n":124,"scale":48.32082632702467,"know":77.99539170506914},{"group":"45-64","n":92,"scale":47.97286047286046,"know":79.34782608695646},{"group":"18-24","n":32,"scale":49.0255376344086,"know":78.57142857142858},{"group":"65+","n":29,"scale":39.080459770114935,"know":74.8768472906404}],"byRegion":[{"group":"North Buganda","n":37,"scale":41.593013468013474,"know":83.7837837837838},{"group":"Bukedi","n":36,"scale":38.96645021645022,"know":86.50793650793653},{"group":"Bunyoro","n":25,"scale":40.08969907407408,"know":75.42857142857143},{"group":"Kampala","n":25,"scale":51.643939393939384,"know":74.28571428571428},{"group":"Teso","n":24,"scale":44.79166666666666,"know":74.99999999999999},{"group":"Karamoja","n":22,"scale":44.84126984126984,"know":68.83116883116882},{"group":"Acholi","n":20,"scale":52.80303030303031,"know":82.14285714285714},{"group":"Bugisu","n":20,"scale":57.18842560947825,"know":84.2857142857143},{"group":"Kigezi","n":18,"scale":56.48148148148148,"know":67.46031746031746},{"group":"Busoga","n":15,"scale":47.083333333333336,"know":69.52380952380953},{"group":"Tooro","n":11,"scale":60.037878787878796,"know":74.02597402597402},{"group":"Ankole","n":10,"scale":41.333333333333336,"know":87.14285714285712},{"group":"South Buganda","n":7,"scale":42.55952380952381,"know":85.71428571428571},{"group":"Lango","n":7,"scale":71.02272727272728,"know":73.46938775510205}]},"fam":{"key":"fam","label":"Family members","appendix":"Appendix II","n":163,"submitted":191,"scale":{"mean":48.84330265848671,"n":163,"items":[{"field":"stp_a1","label":"My family member asks me to keep the TB a secret","n":160,"yes":92,"pct":0.575},{"field":"stp_a2","label":"I feel ashamed because my family member has TB","n":161,"yes":46,"pct":0.2857142857142857},{"field":"stp_a3","label":"I hide that my family member has TB","n":161,"yes":92,"pct":0.5714285714285714},{"field":"stp_a4","label":"My family member hides the diagnosis from others","n":162,"yes":97,"pct":0.5987654320987654},{"field":"stp_a5","label":"I avoid talking about TB in front of other family members","n":161,"yes":93,"pct":0.577639751552795},{"field":"stp_a6","label":"I am afraid someone will see me at the health centre","n":162,"yes":43,"pct":0.2654320987654321},{"field":"stp_a7","label":"I use another word for TB with family","n":159,"yes":52,"pct":0.3270440251572327},{"field":"stp_a8","label":"I use another word for TB with others","n":159,"yes":50,"pct":0.31446540880503143},{"field":"stp_a9","label":"I have noticed changes in my family member since the diagnosis","n":162,"yes":98,"pct":0.6049382716049383},{"field":"stp_a10","label":"I am worried about becoming infected","n":161,"yes":106,"pct":0.6583850931677019}]},"sections":[{"title":"Experienced courtesy stigma (ever)","items":[{"field":"stp_b","label":"Ever felt stigmatised because of a family member's TB","n":163,"yes":62,"pct":0.3803680981595092},{"field":"f01","label":"Neighbours avoided them","n":159,"yes":82,"pct":0.5157232704402516},{"field":"f02","label":"Excluded from community, religious or social events","n":160,"yes":46,"pct":0.2875},{"field":"f03","label":"Gossip, insults or blame","n":156,"yes":91,"pct":0.5833333333333334},{"field":"f04","label":"Refused to buy from, sell to or employ them","n":145,"yes":40,"pct":0.27586206896551724},{"field":"f05","label":"Treated unfairly at a health facility","n":158,"yes":27,"pct":0.17088607594936708},{"field":"f06","label":"Concealed the diagnosis to protect the family","n":158,"yes":89,"pct":0.5632911392405063},{"field":"f07","label":"Feared losing job or customers","n":135,"yes":56,"pct":0.4148148148148148},{"field":"f08","label":"Marriage or relationship discussions affected","n":143,"yes":36,"pct":0.2517482517482518}]},{"title":"Responses within the household","items":[{"field":"h01","label":"Prevented from eating with the family","n":160,"yes":92,"pct":0.575},{"field":"h02","label":"Asked to sleep separately","n":159,"yes":124,"pct":0.779874213836478},{"field":"h03","label":"Excluded from household activities","n":159,"yes":57,"pct":0.3584905660377358},{"field":"h04","label":"Blamed for getting TB","n":153,"yes":43,"pct":0.28104575163398693},{"field":"h05","label":"Threatened with separation, divorce or eviction","n":151,"yes":32,"pct":0.2119205298013245},{"field":"h06","label":"Received emotional encouragement","n":159,"yes":141,"pct":0.8867924528301887},{"field":"h07","label":"Received help with clinic visits or medicines","n":158,"yes":136,"pct":0.8607594936708861}]},{"title":"Stigma as a barrier to support","items":[{"field":"t01","label":"Fear of gossip delayed helping the family member seek care","n":163,"yes":51,"pct":0.3128834355828221},{"field":"t02","label":"Fear of being recognised at a TB clinic delayed support","n":163,"yes":45,"pct":0.27607361963190186},{"field":"t03","label":"Stigma made it harder to support treatment","n":162,"yes":40,"pct":0.24691358024691357},{"field":"v01","label":"Others assumed the family had HIV","n":163,"yes":73,"pct":0.44785276073619634},{"field":"v03","label":"Fear of HIV assumption discouraged care or support","n":163,"yes":46,"pct":0.2822085889570552}]},{"title":"Caregiver strain (more than half the days, last 2 weeks)","items":[{"field":"w01","label":"Felt worried or stressed about the family member's TB","n":154,"yes":15,"pct":0.09740259740259741},{"field":"w02","label":"Felt overwhelmed by caregiving","n":155,"yes":24,"pct":0.15483870967741936},{"field":"w03","label":"Avoided others because of TB","n":156,"yes":19,"pct":0.12179487179487179}]}],"knowledge":{"title":"TB knowledge (10 statements)","mean":79.56521739130434,"n":161,"items":[{"field":"k01","label":"TB spreads through the air","n":163,"yes":154,"pct":0.9447852760736196},{"field":"k02","label":"TB is always spread by sharing plates or cups","n":163,"yes":53,"pct":0.32515337423312884},{"field":"k03","label":"TB can usually be treated","n":163,"yes":153,"pct":0.9386503067484663},{"field":"k04","label":"Every person with TB has HIV","n":163,"yes":128,"pct":0.7852760736196319},{"field":"k05","label":"TB is caused by witchcraft or a curse","n":163,"yes":139,"pct":0.852760736196319},{"field":"k06","label":"Someone with TB must have behaved immorally","n":163,"yes":111,"pct":0.6809815950920245},{"field":"k07","label":"Household members may benefit from screening","n":163,"yes":145,"pct":0.8895705521472392},{"field":"k08","label":"Stopping TB medicine early can be harmful","n":163,"yes":140,"pct":0.8588957055214724},{"field":"k09","label":"People with TB remain infectious forever","n":163,"yes":114,"pct":0.6993865030674846},{"field":"k10","label":"Ventilation and infection control reduce spread","n":163,"yes":144,"pct":0.8834355828220859}]},"bySex":[{"group":"Female","n":109,"scale":51.42902650356778,"know":81.02803738317758},{"group":"Male","n":54,"scale":43.623971193415635,"know":76.66666666666667}],"byAge":[{"group":"25-44","n":99,"scale":51.89393939393939,"know":80.3061224489796},{"group":"45-64","n":40,"scale":43.04861111111111,"know":81.28205128205128},{"group":"18-24","n":19,"scale":46.224415204678365,"know":71.57894736842105},{"group":"65+","n":5,"scale":44.75,"know":82}],"byRegion":[{"group":"North Buganda","n":24,"scale":51.171875,"know":85.83333333333333},{"group":"Teso","n":20,"scale":43.28472222222222,"know":83.5},{"group":"Kigezi","n":16,"scale":25.546875,"know":70.625},{"group":"Karamoja","n":16,"scale":53.90625,"know":70.625},{"group":"Bukedi","n":16,"scale":50,"know":91.875},{"group":"Bugisu","n":15,"scale":51.833333333333336,"know":88.66666666666667},{"group":"Acholi","n":10,"scale":45.5,"know":72},{"group":"Busoga","n":9,"scale":46.72839506172839,"know":64.44444444444444},{"group":"Tooro","n":9,"scale":55,"know":84.44444444444444},{"group":"Bunyoro","n":8,"scale":62.29166666666667,"know":75.71428571428571},{"group":"Ankole","n":8,"scale":47.8125,"know":85.71428571428571},{"group":"Lango","n":7,"scale":79.28571428571429,"know":62.857142857142854},{"group":"South Buganda","n":4,"scale":46.25,"know":87.5},{"group":"Kampala","n":1,"scale":27.500000000000004,"know":40}]},"com":{"key":"com","label":"Community adults","appendix":"Appendix III","n":513,"submitted":531,"scale":{"mean":65.42150655820245,"n":513,"items":[{"field":"co_a1","label":"Some people would not eat or drink with friends who have TB","n":509,"yes":370,"pct":0.7269155206286837},{"field":"co_a2","label":"Some people feel uncomfortable near those with TB","n":510,"yes":380,"pct":0.7450980392156863},{"field":"co_a3","label":"Some community members behave differently towards a person with TB","n":510,"yes":321,"pct":0.6294117647058823},{"field":"co_a4","label":"Some people do not want those with TB playing with their children","n":509,"yes":384,"pct":0.7544204322200393},{"field":"co_a5","label":"Some people keep their distance from people with TB","n":510,"yes":408,"pct":0.8},{"field":"co_a6","label":"Some people think people with TB are disgusting","n":506,"yes":285,"pct":0.5632411067193676},{"field":"co_a7","label":"Some people do not want to talk to others with TB","n":506,"yes":321,"pct":0.6343873517786561},{"field":"co_a8","label":"Some people are afraid of those with TB","n":511,"yes":382,"pct":0.7475538160469667},{"field":"co_a9","label":"Some people try not to touch others with TB","n":511,"yes":344,"pct":0.6731898238747553},{"field":"co_a10","label":"Some people would not eat or drink with relatives who have TB","n":511,"yes":371,"pct":0.726027397260274},{"field":"co_a11","label":"Some people prefer that those with TB not live in the community","n":508,"yes":248,"pct":0.4881889763779528}]},"sections":[{"title":"Observed stigma and discrimination","items":[{"field":"co_b","label":"Seen or heard of a community member stigmatised for TB","n":513,"yes":166,"pct":0.3235867446393762},{"field":"u4_1","label":"Witnessed unfair treatment of someone with TB (last 12 months)","n":513,"yes":104,"pct":0.20272904483430798},{"field":"u4_4","label":"TB status disclosed without consent","n":61,"yes":47,"pct":0.7704918032786885},{"field":"u4_5","label":"Unfair treatment delayed TB testing or treatment","n":61,"yes":38,"pct":0.6229508196721312},{"field":"u4_6","label":"Personally avoided someone because of TB","n":479,"yes":119,"pct":0.24843423799582465},{"field":"u6_1","label":"Heard TB described as a curse, inherited or punishment","n":512,"yes":154,"pct":0.30078125},{"field":"u6_4","label":"Heard of someone losing work or customers because of TB","n":507,"yes":152,"pct":0.29980276134122286}]},{"title":"Personal attitudes and norms (% agree)","items":[{"field":"u3_1","label":"Comfortable talking with a neighbour who has TB","n":505,"yes":322,"pct":0.6376237623762376},{"field":"u3_2","label":"A person who completed treatment should be welcomed back","n":503,"yes":411,"pct":0.8170974155069582},{"field":"u3_3","label":"People with TB should keep it secret","n":503,"yes":175,"pct":0.34791252485089463},{"field":"u3_4","label":"People with TB are often blamed","n":502,"yes":141,"pct":0.28087649402390436},{"field":"u3_5","label":"Community members gossip about TB","n":500,"yes":383,"pct":0.766},{"field":"u3_6","label":"A woman with TB faces more rejection than a man","n":494,"yes":180,"pct":0.3643724696356275},{"field":"u3_7","label":"TB damages chances of marriage","n":496,"yes":282,"pct":0.5685483870967742},{"field":"u3_8","label":"People assume someone with TB has HIV","n":497,"yes":307,"pct":0.6177062374245473},{"field":"u3_9","label":"People who recovered are still avoided","n":498,"yes":200,"pct":0.40160642570281124},{"field":"u3_10","label":"Religious and cultural leaders can help reduce stigma","n":497,"yes":305,"pct":0.613682092555332},{"field":"u3_11","label":"People with TB deserve the same respect","n":501,"yes":413,"pct":0.8243512974051896},{"field":"u3_12","label":"TB should be discussed openly","n":505,"yes":411,"pct":0.8138613861386138}]},{"title":"LQAS bridging items (% somewhat or very true)","items":[{"field":"lqas_l1","label":"Some community members will behave differently","n":0,"yes":0,"pct":null},{"field":"lqas_l2","label":"People feel uncomfortable near those with TB","n":0,"yes":0,"pct":null},{"field":"lqas_l3","label":"Some do not want people with TB playing with children","n":0,"yes":0,"pct":null},{"field":"lqas_l4","label":"People with TB feel hurt by others' reactions","n":0,"yes":0,"pct":null},{"field":"lqas_l5","label":"People with TB lose friends when they share","n":0,"yes":0,"pct":null},{"field":"lqas_l6","label":"People with TB worry about having HIV","n":0,"yes":0,"pct":null},{"field":"lqas_l7","label":"People with TB fear telling others","n":0,"yes":0,"pct":null},{"field":"lqas_l8","label":"People with TB fear telling their families","n":0,"yes":0,"pct":null},{"field":"lqas_l9","label":"People with TB choose carefully whom to tell","n":0,"yes":0,"pct":null},{"field":"lqas_l10","label":"People with TB fear going to TB clinics","n":0,"yes":0,"pct":null}]}],"knowledge":{"title":"TB knowledge (3 items)","mean":72.24409448818895,"n":508,"items":[{"field":"u2_3","label":"TB can be cured with treatment","n":513,"yes":452,"pct":0.8810916179337231},{"field":"u2_5","label":"A healthy-looking person can have TB","n":513,"yes":367,"pct":0.7153996101364523},{"field":"u2_6","label":"Everyone with TB also has HIV","n":513,"yes":282,"pct":0.5497076023391813}]},"bySex":[{"group":"Female","n":305,"scale":66.74162290350814,"know":72.58771929824562},{"group":"Male","n":208,"scale":63.485759032634014,"know":71.73202614379083}],"byAge":[{"group":"25-44","n":277,"scale":67.01587822526444,"know":73.69696969696973},{"group":"45-64","n":127,"scale":64.94049749463136,"know":72.00000000000003},{"group":"18-24","n":74,"scale":61.9217512967513,"know":68.03652968036529},{"group":"65+","n":35,"scale":61.948051948051955,"know":70.47619047619045}],"byRegion":[{"group":"Teso","n":115,"scale":62.552646025472114,"know":76.10619469026548},{"group":"North Buganda","n":75,"scale":53.539393939393946,"know":60.36036036036034},{"group":"Bugisu","n":65,"scale":67.35314685314685,"know":71.79487179487177},{"group":"Bukedi","n":47,"scale":67.95938104448743,"know":78.26086956521738},{"group":"Bunyoro","n":45,"scale":59.35101010101009,"know":77.03703703703702},{"group":"Busoga","n":38,"scale":78.22966507177033,"know":81.57894736842107},{"group":"Kigezi","n":35,"scale":88.44155844155844,"know":74.28571428571429},{"group":"Ankole","n":24,"scale":52.36742424242425,"know":66.66666666666667},{"group":"Kampala","n":23,"scale":76.17588932806325,"know":69.56521739130434},{"group":"Tooro","n":21,"scale":73.74768089053802,"know":64.99999999999999},{"group":"Lango","n":16,"scale":70.99431818181819,"know":60.41666666666665},{"group":"Acholi","n":7,"scale":41.23376623376623,"know":80.95238095238095},{"group":"South Buganda","n":2,"scale":29.545454545454547,"know":83.33333333333333}]},"hw":{"key":"hw","label":"Health workers","appendix":"Appendix IV","n":329,"submitted":339,"scale":{"mean":46.901940439784525,"n":327,"items":[{"field":"hc_a1","label":"Some health workers are nervous about treating TB patients","n":324,"yes":162,"pct":0.5},{"field":"hc_a2","label":"Some health workers feel pity for TB patients","n":321,"yes":197,"pct":0.6137071651090342},{"field":"hc_a3","label":"Some health workers don't like helping TB patients","n":324,"yes":108,"pct":0.3333333333333333},{"field":"hc_a4","label":"Some health workers stay away from TB patients","n":322,"yes":132,"pct":0.40993788819875776},{"field":"hc_a5","label":"Some health workers think developing TB is the patient's fault","n":326,"yes":47,"pct":0.1441717791411043},{"field":"hc_a6","label":"Some health workers feel angry towards TB patients","n":324,"yes":71,"pct":0.2191358024691358},{"field":"hc_a7","label":"Some think it best for TB patients to be isolated","n":321,"yes":217,"pct":0.67601246105919},{"field":"hc_a8","label":"Some feel TB patients are dangerous","n":324,"yes":141,"pct":0.4351851851851852},{"field":"hc_a9","label":"Some think taking TB treatment is a burden","n":326,"yes":190,"pct":0.5828220858895705}]},"sections":[{"title":"Stigma experienced and witnessed","items":[{"field":"hc_b","label":"Felt stigmatised for working with TB patients","n":329,"yes":90,"pct":0.2735562310030395},{"field":"hc_e","label":"Seen or heard of colleagues stigmatised","n":329,"yes":89,"pct":0.270516717325228},{"field":"u401","label":"Witnessed discrimination against a TB patient (12 months)","n":277,"yes":30,"pct":0.10830324909747292},{"field":"u504","label":"Witnessed TB status disclosed without consent","n":277,"yes":47,"pct":0.16967509025270758},{"field":"u801","label":"Personally experienced stigma for TB work (12 months)","n":279,"yes":37,"pct":0.13261648745519714}]},{"title":"Attitudes and self-reported practice (% agree)","items":[{"field":"u301","label":"Worries about contracting TB at work","n":270,"yes":88,"pct":0.32592592592592595},{"field":"u302","label":"Comfortable giving the same standard of care","n":271,"yes":211,"pct":0.7785977859778598},{"field":"u303","label":"Would prefer not to be assigned to TB services","n":270,"yes":26,"pct":0.0962962962962963},{"field":"u306","label":"Heard colleagues blame patients","n":267,"yes":68,"pct":0.2546816479400749},{"field":"u307","label":"Seen TB patients treated disrespectfully","n":273,"yes":62,"pct":0.2271062271062271},{"field":"u308","label":"Avoided non-essential contact with a TB patient","n":271,"yes":40,"pct":0.14760147601476015},{"field":"u309","label":"Witnessed a TB patient denied or delayed care","n":272,"yes":45,"pct":0.16544117647058823},{"field":"u310","label":"Feels safe raising concerns about discrimination","n":269,"yes":195,"pct":0.724907063197026},{"field":"u311","label":"Fear of TB affects interaction with patients","n":267,"yes":63,"pct":0.23595505617977527}]},{"title":"What patients report to health workers","items":[{"field":"u701","label":"Fear of stigma delayed seeking care","n":275,"yes":180,"pct":0.6545454545454545},{"field":"u702","label":"Fear of disclosure delayed treatment","n":275,"yes":173,"pct":0.6290909090909091},{"field":"u703","label":"Missed doses or appointments because of stigma","n":274,"yes":161,"pct":0.5875912408759124},{"field":"u704","label":"Fear of being seen at TB services","n":271,"yes":161,"pct":0.5940959409594095},{"field":"u705","label":"Avoided home visits because of neighbours","n":273,"yes":180,"pct":0.6593406593406593},{"field":"u706","label":"Additional stigma for TB/HIV","n":274,"yes":164,"pct":0.5985401459854015}]},{"title":"Facility readiness","items":[{"field":"u109","label":"Trained on TB stigma, rights or confidentiality","n":279,"yes":97,"pct":0.34767025089605735},{"field":"u501","label":"Private place for TB consultations","n":276,"yes":227,"pct":0.822463768115942},{"field":"u502","label":"Records stored securely","n":276,"yes":258,"pct":0.9347826086956522},{"field":"u406","label":"Process for patients to complain","n":276,"yes":207,"pct":0.75},{"field":"u601","label":"Written TB infection prevention plan","n":276,"yes":252,"pct":0.9130434782608695},{"field":"u603","label":"Respirators consistently available","n":274,"yes":203,"pct":0.7408759124087592},{"field":"u604","label":"Adequate ventilation in TB areas","n":274,"yes":246,"pct":0.8978102189781022},{"field":"u1001","label":"Written patient rights charter","n":276,"yes":216,"pct":0.782608695652174},{"field":"u1003","label":"Leadership actively addresses stigma","n":272,"yes":239,"pct":0.8786764705882353}]}],"knowledge":{"title":"TB knowledge (10 statements)","mean":91.50537634408602,"n":279,"items":[{"field":"u201","label":"TB spreads through the air","n":329,"yes":271,"pct":0.8237082066869301},{"field":"u202","label":"Sharing utensils alone is a usual route","n":328,"yes":181,"pct":0.551829268292683},{"field":"u203","label":"TB can be cured","n":329,"yes":276,"pct":0.8389057750759878},{"field":"u204","label":"Every person with TB has HIV","n":328,"yes":273,"pct":0.8323170731707317},{"field":"u205","label":"A person with TB deserves blame","n":326,"yes":268,"pct":0.8220858895705522},{"field":"u206","label":"People on treatment remain equally infectious","n":328,"yes":211,"pct":0.6432926829268293},{"field":"u207","label":"Ventilation and respiratory protection reduce transmission","n":329,"yes":266,"pct":0.8085106382978723},{"field":"u208","label":"Infection prevention should be explained to patients","n":329,"yes":277,"pct":0.8419452887537994},{"field":"u209","label":"Patients should be told about confidentiality","n":328,"yes":269,"pct":0.8201219512195121},{"field":"u210","label":"A history of TB means a person must always be isolated","n":328,"yes":261,"pct":0.7957317073170732}]},"bySex":[{"group":"Female","n":168,"scale":47.2240637772075,"know":90.63380281690141},{"group":"Male","n":161,"scale":46.56572420634919,"know":92.4087591240876}],"byAge":[{"group":"25-44","n":245,"scale":46.899005486968484,"know":92.05741626794259},{"group":"45-64","n":66,"scale":47.62506012506013,"know":90.18518518518519},{"group":"18-24","n":16,"scale":45.13888888888889,"know":88.66666666666667},{"group":"65+","n":2,"scale":37.5,"know":90}],"byRegion":[{"group":"Teso","n":33,"scale":41.07744107744106,"know":91.72413793103448},{"group":"Bukedi","n":33,"scale":52.95664983164985,"know":94.6875},{"group":"Karamoja","n":29,"scale":46.09742747673783,"know":84.5},{"group":"North Buganda","n":26,"scale":51.17063492063492,"know":91.25},{"group":"Bugisu","n":26,"scale":37.55341880341879,"know":88.42105263157895},{"group":"Kigezi","n":24,"scale":35.416666666666664,"know":87.08333333333333},{"group":"Tooro","n":24,"scale":42.24537037037037,"know":89.58333333333333},{"group":"Bunyoro","n":24,"scale":51.620370370370374,"know":93.6842105263158},{"group":"Busoga","n":21,"scale":45.23809523809523,"know":96.19047619047619},{"group":"Lango","n":18,"scale":55.432098765432094,"know":87.5},{"group":"Acholi","n":17,"scale":50,"know":94.375},{"group":"Ankole","n":14,"scale":57.738095238095234,"know":91.42857142857143},{"group":"West Nile","n":14,"scale":45.016788766788764,"know":96.36363636363636},{"group":"Kampala","n":13,"scale":58.76068376068376,"know":91.53846153846153},{"group":"South Buganda","n":13,"scale":44.871794871794876,"know":94.44444444444444}]}}};
+render(DATA.results, DATA.from);
+$('foot').textContent = 'Report generated automatically from KoboToolbox on ' + new Date(DATA.generated_at).toLocaleString('en-GB', {dateStyle: 'long', timeStyle: 'short', timeZone: 'Africa/Kampala'}) + ' (Kampala time). Descriptive statistics only; no weighting applied. Cleared for public release.';
+$('srcline').textContent = 'Data pulled directly from KoboToolbox: ' + Object.values(DATA.results).map(r => r.label + ' ' + r.n).join(' · ') + (DATA.from ? ' (interviews from ' + DATA.from + ')' : '') + '.';
+$('print').onclick = () => window.print();
+</script>
+</body>
+</html>
