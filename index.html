@@ -128,7 +128,7 @@
     <div class="daybar" id="daybar" hidden><b>Show data for:</b></div>
   </div>
 </header>
-<div class="navbar noprint"><nav aria-label="Sections"><a href="#overview">Overview</a><a href="#groups">Respondent groups</a><a href="#timeline">Timeline</a><a href="#quality">Data quality</a><a href="#regions">Regions</a><a href="#profile">Sample profile</a><a href="#units">TB units</a><a href="#fieldmap">Field map</a><a href="#methods">Methods</a><a href="#updates">Updates and data</a></nav></div>
+<div class="navbar noprint"><nav aria-label="Sections"><a href="#overview">Overview</a><a href="#groups">Respondent groups</a><a href="#timeline">Timeline</a><a href="#quality">Data quality</a><a href="#regions">Regions</a><a href="#profile">Sample profile</a><a href="#units">TB units</a><a href="#fieldmap">Field map</a><a href="#timeintel">Time intelligence</a><a href="#methods">Methods</a><a href="#updates">Updates and data</a></nav></div>
 <div class="wrap">
 
   <div id="error" class="err" hidden></div>
@@ -230,6 +230,12 @@
     <p class="sub">Where interviews took place and who conducted them. The map data is encrypted; sign in with the study team email and password to open it in this browser.</p>
     <div id="fieldmap-root"><p class="sub">Loading sign-in&hellip;</p></div>
   </section>
+  <section id="timeintel" class="card noprint">
+    <h2>Interview time intelligence <span class="sub" style="font-weight:400">(study team only)</span></h2>
+    <p class="sub">How long survey interviews take and where the KoboToolbox timestamps need checking: forms left open for hours, interviews too short to be complete, overlaps, heavy days and duplicate IDs. Rebuilt every hour; the data is encrypted and opens with the study team sign-in.</p>
+    <div id="timeintel-root"><p class="sub">Loading sign-in&hellip;</p></div>
+  </section>
+
 
   <section id="methods" class="card methods">
     <h2>Methods</h2>
@@ -628,5 +634,6 @@ fetch('data/summary.json?t=' + Date.now(), {cache: 'no-store'})
   .catch(() => boot());
 </script>
 <script src="fieldmap.js" defer></script>
+<script src="timeintel.js" defer></script>
 </body>
 </html>

@@ -98,6 +98,7 @@
       root.querySelector('#fm-pass').value = '';
       if (!window.d3) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = D3_URL; s.onload = ok; s.onerror = () => no(new Error('d3')); document.head.appendChild(s); });
       showMap(payload.data, payload.geo, doc.updated);
+      try { window.dispatchEvent(new CustomEvent('tb-team-unlock', {detail: {email, pass}})); } catch (_) {}   // also opens interview time intelligence
     } catch (err) {
       msg.textContent = err.message === 'badpass' ? 'Email or password not recognised.'
         : err.message === 'nofile' ? 'The field map has not been published yet. Try again later.'
