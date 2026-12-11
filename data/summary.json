@@ -1,15 +1,15 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-11T15:44+00:00",
+ "generated_at": "2026-12-11T16:00+00:00",
  "groups": {
   "com": {
    "by_day": {
     "2026-12-08": 18,
     "2026-12-09": 190,
     "2026-12-10": 235,
-    "2026-12-11": 209
+    "2026-12-11": 218
    },
-   "completed": 652,
+   "completed": 661,
    "days": {
     "2026-12-08": {
      "by_day": {
@@ -368,16 +368,17 @@
     },
     "2026-12-11": {
      "by_day": {
-      "2026-12-11": 209
+      "2026-12-11": 218
      },
-     "completed": 209,
+     "completed": 218,
      "done_by_unit": {
       "1039": 7,
+      "1063": 3,
       "1307": 5,
       "1365": 5,
       "1393": 1,
       "1606": 2,
-      "1932": 11,
+      "1932": 17,
       "1942": 32,
       "203": 9,
       "2030": 6,
@@ -398,37 +399,40 @@
      "label": "Community adults",
      "profile": {
       "Age group": {
-       "18_24": 16,
-       "25_44": 111,
-       "45_64": 74,
+       "18_24": 17,
+       "25_44": 117,
+       "45_64": 76,
        "65_plus": 8
       },
       "Residence": {
-       "peri_urban": 96,
-       "rural": 79,
+       "peri_urban": 99,
+       "rural": 85,
        "urban": 34
       },
       "Sex": {
-       "female": 123,
-       "male": 86
+       "female": 127,
+       "male": 91
       }
      },
      "quality": {
       "duplicate_ids": 29,
-      "median_minutes": 21.9,
+      "median_minutes": 23.4,
       "refused": 0,
       "short_interviews": 54,
       "short_threshold_minutes": 15,
-      "with_gps": 139
+      "with_gps": 141
      },
      "status": {
-      "completed": 209,
+      "completed": 218,
       "household_not_interviewed": 3,
       "ineligible": 2
      },
      "status_by_unit": {
       "1039": {
        "completed": 7
+      },
+      "1063": {
+       "completed": 3
       },
       "1307": {
        "completed": 5
@@ -445,7 +449,7 @@
        "ineligible": 1
       },
       "1932": {
-       "completed": 11
+       "completed": 17
       },
       "1942": {
        "completed": 32
@@ -499,14 +503,14 @@
        "completed": 3
       }
      },
-     "submissions": 214
+     "submissions": 223
     }
    },
    "done_by_unit": {
     "1005": 4,
     "1039": 8,
     "1049": 5,
-    "1063": 22,
+    "1063": 25,
     "1100": 17,
     "1213": 4,
     "1307": 12,
@@ -519,7 +523,7 @@
     "1606": 4,
     "1764": 8,
     "177": 3,
-    "1932": 11,
+    "1932": 17,
     "1942": 32,
     "203": 9,
     "2030": 11,
@@ -554,31 +558,31 @@
    "label": "Community adults",
    "profile": {
     "Age group": {
-     "18_24": 82,
-     "25_44": 345,
-     "45_64": 183,
+     "18_24": 83,
+     "25_44": 351,
+     "45_64": 185,
      "65_plus": 42
     },
     "Residence": {
-     "peri_urban": 239,
-     "rural": 258,
+     "peri_urban": 242,
+     "rural": 264,
      "urban": 155
     },
     "Sex": {
-     "female": 391,
-     "male": 261
+     "female": 395,
+     "male": 266
     }
    },
    "quality": {
-    "duplicate_ids": 70,
-    "median_minutes": 34.2,
+    "duplicate_ids": 73,
+    "median_minutes": 35.3,
     "refused": 3,
     "short_interviews": 113,
     "short_threshold_minutes": 15,
-    "with_gps": 424
+    "with_gps": 426
    },
    "status": {
-    "completed": 652,
+    "completed": 661,
     "household_not_interviewed": 8,
     "ineligible": 3,
     "refused": 3,
@@ -595,7 +599,7 @@
      "completed": 5
     },
     "1063": {
-     "completed": 22
+     "completed": 25
     },
     "1100": {
      "completed": 17
@@ -639,7 +643,7 @@
      "selected_adult_absent": 1
     },
     "1932": {
-     "completed": 11
+     "completed": 17
     },
     "1942": {
      "completed": 32
@@ -741,7 +745,7 @@
      "completed": 21
     }
    },
-   "submissions": 670
+   "submissions": 679
   },
   "fam": {
    "by_day": {
@@ -1530,9 +1534,9 @@
     "2026-12-08": 140,
     "2026-12-09": 116,
     "2026-12-10": 63,
-    "2026-12-11": 20
+    "2026-12-11": 25
    },
-   "completed": 339,
+   "completed": 344,
    "days": {
     "2026-12-08": {
      "by_day": {
@@ -2073,15 +2077,16 @@
     },
     "2026-12-11": {
      "by_day": {
-      "2026-12-11": 20
+      "2026-12-11": 25
      },
-     "completed": 20,
+     "completed": 25,
      "done_by_unit": {
       "1063": 1,
       "1330": 1,
       "1942": 1,
       "231": 3,
       "254": 1,
+      "478": 5,
       "590": 5,
       "631": 4,
       "680": 4
@@ -2089,7 +2094,8 @@
      "label": "Health workers",
      "profile": {
       "Age group": {
-       "25_44": 16,
+       "18_24": 1,
+       "25_44": 20,
        "45_64": 4
       },
       "Cadre": {
@@ -2097,30 +2103,30 @@
        "10": 2,
        "11": 1,
        "2": 2,
-       "3": 4,
-       "4": 2,
-       "5": 2,
+       "3": 6,
+       "4": 3,
+       "5": 3,
        "6": 1,
-       "7": 2,
+       "7": 3,
        "8": 1,
        "9": 1,
        "not_recorded": 1
       },
       "Sex": {
-       "female": 11,
+       "female": 16,
        "male": 9
       }
      },
      "quality": {
       "duplicate_ids": 0,
-      "median_minutes": 42.1,
+      "median_minutes": 44.4,
       "refused": 0,
       "short_interviews": 0,
       "short_threshold_minutes": 15,
-      "with_gps": 11
+      "with_gps": 15
      },
      "status": {
-      "completed": 20
+      "completed": 25
      },
      "status_by_unit": {
       "1063": {
@@ -2138,6 +2144,9 @@
       "254": {
        "completed": 1
       },
+      "478": {
+       "completed": 5
+      },
       "590": {
        "completed": 5
       },
@@ -2148,7 +2157,7 @@
        "completed": 4
       }
      },
-     "submissions": 20
+     "submissions": 25
     }
    },
    "done_by_unit": {
@@ -2202,6 +2211,7 @@
     "407": 5,
     "428": 5,
     "444": 5,
+    "478": 5,
     "560": 4,
     "59": 5,
     "590": 5,
@@ -2231,8 +2241,8 @@
    "label": "Health workers",
    "profile": {
     "Age group": {
-     "18_24": 16,
-     "25_44": 253,
+     "18_24": 17,
+     "25_44": 257,
      "45_64": 68,
      "65_plus": 2
     },
@@ -2241,30 +2251,30 @@
      "10": 9,
      "11": 27,
      "2": 38,
-     "3": 105,
-     "4": 15,
-     "5": 31,
+     "3": 107,
+     "4": 16,
+     "5": 32,
      "6": 3,
-     "7": 13,
+     "7": 14,
      "8": 11,
      "9": 25,
      "not_recorded": 53
     },
     "Sex": {
-     "female": 176,
+     "female": 181,
      "male": 163
     }
    },
    "quality": {
     "duplicate_ids": 13,
-    "median_minutes": 50.7,
+    "median_minutes": 50.6,
     "refused": 0,
     "short_interviews": 28,
     "short_threshold_minutes": 15,
-    "with_gps": 162
+    "with_gps": 166
    },
    "status": {
-    "completed": 339,
+    "completed": 344,
     "ineligible": 7
    },
    "status_by_unit": {
@@ -2423,6 +2433,9 @@
     "444": {
      "completed": 5
     },
+    "478": {
+     "completed": 5
+    },
     "560": {
      "completed": 4
     },
@@ -2501,7 +2514,7 @@
      "completed": 5
     }
    },
-   "submissions": 346
+   "submissions": 351
   },
   "pwtb": {
    "by_day": {
