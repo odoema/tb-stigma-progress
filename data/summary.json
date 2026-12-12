@@ -1,15 +1,16 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-12T06:44+00:00",
+ "generated_at": "2026-12-12T07:00+00:00",
  "groups": {
   "com": {
    "by_day": {
     "2026-12-08": 18,
     "2026-12-09": 193,
     "2026-12-10": 258,
-    "2026-12-11": 292
+    "2026-12-11": 292,
+    "2026-12-12": 1
    },
-   "completed": 761,
+   "completed": 762,
    "days": {
     "2026-12-08": {
      "by_day": {
@@ -532,6 +533,44 @@
       }
      },
      "submissions": 297
+    },
+    "2026-12-12": {
+     "by_day": {
+      "2026-12-12": 1
+     },
+     "completed": 1,
+     "done_by_unit": {
+      "659": 1
+     },
+     "label": "Community adults",
+     "profile": {
+      "Age group": {
+       "25_44": 1
+      },
+      "Residence": {
+       "rural": 1
+      },
+      "Sex": {
+       "female": 1
+      }
+     },
+     "quality": {
+      "duplicate_ids": 0,
+      "median_minutes": 21.1,
+      "refused": 0,
+      "short_interviews": 0,
+      "short_threshold_minutes": 15,
+      "with_gps": 0
+     },
+     "status": {
+      "completed": 1
+     },
+     "status_by_unit": {
+      "659": {
+       "completed": 1
+      }
+     },
+     "submissions": 1
     }
    },
    "done_by_unit": {
@@ -573,7 +612,7 @@
     "608": 9,
     "618": 5,
     "634": 22,
-    "659": 21,
+    "659": 22,
     "663": 30,
     "703": 19,
     "75": 13,
@@ -589,22 +628,22 @@
    "profile": {
     "Age group": {
      "18_24": 92,
-     "25_44": 407,
+     "25_44": 408,
      "45_64": 218,
      "65_plus": 44
     },
     "Residence": {
      "peri_urban": 266,
-     "rural": 316,
+     "rural": 317,
      "urban": 179
     },
     "Sex": {
-     "female": 457,
+     "female": 458,
      "male": 304
     }
    },
    "quality": {
-    "duplicate_ids": 94,
+    "duplicate_ids": 95,
     "median_minutes": 38.8,
     "refused": 3,
     "short_interviews": 119,
@@ -612,7 +651,7 @@
     "with_gps": 498
    },
    "status": {
-    "completed": 761,
+    "completed": 762,
     "household_not_interviewed": 8,
     "ineligible": 3,
     "refused": 3,
@@ -741,7 +780,7 @@
      "completed": 22
     },
     "659": {
-     "completed": 21
+     "completed": 22
     },
     "663": {
      "completed": 30,
@@ -781,7 +820,7 @@
      "completed": 21
     }
    },
-   "submissions": 779
+   "submissions": 780
   },
   "fam": {
    "by_day": {
