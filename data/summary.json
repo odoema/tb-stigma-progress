@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-13T11:49+00:00",
+ "generated_at": "2026-12-13T12:04+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -846,7 +846,8 @@
       "with_gps": 25
      },
      "status": {
-      "completed": 31
+      "completed": 31,
+      "household_not_interviewed": 1
      },
      "status_by_unit": {
       "1100": {
@@ -869,9 +870,12 @@
       },
       "281": {
        "completed": 5
+      },
+      "704": {
+       "household_not_interviewed": 1
       }
      },
-     "submissions": 31
+     "submissions": 32
     }
    },
    "done_by_unit": {
@@ -972,7 +976,7 @@
    },
    "status": {
     "completed": 1201,
-    "household_not_interviewed": 16,
+    "household_not_interviewed": 17,
     "ineligible": 8,
     "refused": 4,
     "selected_adult_absent": 11
@@ -1156,7 +1160,8 @@
      "completed": 19
     },
     "704": {
-     "completed": 1
+     "completed": 1,
+     "household_not_interviewed": 1
     },
     "747": {
      "completed": 5
@@ -1206,7 +1211,7 @@
      "completed": 35
     }
    },
-   "submissions": 1240
+   "submissions": 1241
   },
   "fam": {
    "by_day": {
@@ -3676,7 +3681,7 @@
       }
      },
      "quality": {
-      "duplicate_ids": 9,
+      "duplicate_ids": 10,
       "median_minutes": 48.7,
       "refused": 0,
       "short_interviews": 6,
@@ -3685,7 +3690,7 @@
      },
      "status": {
       "completed": 162,
-      "ineligible": 16,
+      "ineligible": 18,
       "not_reached": 12
      },
      "status_by_unit": {
@@ -3798,7 +3803,8 @@
        "completed": 7
       },
       "704": {
-       "completed": 1
+       "completed": 1,
+       "ineligible": 2
       },
       "747": {
        "completed": 3
@@ -3835,7 +3841,7 @@
        "completed": 3
       }
      },
-     "submissions": 190
+     "submissions": 192
     },
     "2026-12-11": {
      "by_day": {
@@ -4315,7 +4321,7 @@
     }
    },
    "quality": {
-    "duplicate_ids": 45,
+    "duplicate_ids": 46,
     "median_minutes": 44.6,
     "refused": 4,
     "short_interviews": 18,
@@ -4324,7 +4330,7 @@
    },
    "status": {
     "completed": 463,
-    "ineligible": 37,
+    "ineligible": 39,
     "not_reached": 39,
     "refused": 4
    },
@@ -4522,7 +4528,8 @@
      "completed": 8
     },
     "704": {
-     "completed": 1
+     "completed": 1,
+     "ineligible": 2
     },
     "747": {
      "completed": 10
@@ -4577,7 +4584,7 @@
      "not_reached": 1
     }
    },
-   "submissions": 543
+   "submissions": 545
   }
  }
 }
