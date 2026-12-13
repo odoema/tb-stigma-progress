@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-13T06:46+00:00",
+ "generated_at": "2026-12-13T07:01+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -3982,6 +3982,35 @@
       }
      },
      "submissions": 27
+    },
+    "2026-12-13": {
+     "by_day": {},
+     "completed": 0,
+     "done_by_unit": {},
+     "label": "People with TB",
+     "profile": {
+      "Age group": {},
+      "Residence": {},
+      "Sex": {},
+      "Type of TB": {}
+     },
+     "quality": {
+      "duplicate_ids": 0,
+      "median_minutes": null,
+      "refused": 0,
+      "short_interviews": 0,
+      "short_threshold_minutes": 15,
+      "with_gps": 0
+     },
+     "status": {
+      "ineligible": 2
+     },
+     "status_by_unit": {
+      "927": {
+       "ineligible": 2
+      }
+     },
+     "submissions": 2
     }
    },
    "done_by_unit": {
@@ -4091,7 +4120,7 @@
    },
    "status": {
     "completed": 454,
-    "ineligible": 35,
+    "ineligible": 37,
     "not_reached": 38,
     "refused": 4
    },
@@ -4317,7 +4346,7 @@
     },
     "927": {
      "completed": 1,
-     "ineligible": 1,
+     "ineligible": 3,
      "not_reached": 7,
      "refused": 1
     },
@@ -4337,7 +4366,7 @@
      "not_reached": 1
     }
    },
-   "submissions": 531
+   "submissions": 533
   }
  }
 }
