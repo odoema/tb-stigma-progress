@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-16T20:37+00:00",
+ "generated_at": "2026-12-16T20:52+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -3398,7 +3398,7 @@
      },
      "status": {
       "completed": 52,
-      "ineligible": 4,
+      "ineligible": 5,
       "refused": 1
      },
      "status_by_unit": {
@@ -3444,7 +3444,7 @@
       },
       "365": {
        "completed": 5,
-       "ineligible": 1
+       "ineligible": 2
       },
       "478": {
        "completed": 1
@@ -3468,7 +3468,7 @@
        "completed": 2
       }
      },
-     "submissions": 57
+     "submissions": 58
     }
    },
    "done_by_unit": {
@@ -3599,7 +3599,7 @@
    },
    "status": {
     "completed": 587,
-    "ineligible": 88,
+    "ineligible": 89,
     "refused": 4
    },
    "status_by_unit": {
@@ -3761,7 +3761,7 @@
     },
     "365": {
      "completed": 5,
-     "ineligible": 1
+     "ineligible": 2
     },
     "394": {
      "completed": 10
@@ -3898,7 +3898,7 @@
      "completed": 6
     }
    },
-   "submissions": 679
+   "submissions": 680
   },
   "hw": {
    "by_day": {
