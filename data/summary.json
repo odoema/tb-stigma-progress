@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-17T07:59+00:00",
+ "generated_at": "2026-12-17T08:14+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -4019,9 +4019,10 @@
     "2026-12-13": 4,
     "2026-12-14": 27,
     "2026-12-15": 23,
-    "2026-12-16": 11
+    "2026-12-16": 11,
+    "2026-12-17": 1
    },
-   "completed": 451,
+   "completed": 452,
    "days": {
     "2026-12-08": {
      "by_day": {
@@ -5011,6 +5012,44 @@
       }
      },
      "submissions": 13
+    },
+    "2026-12-17": {
+     "by_day": {
+      "2026-12-17": 1
+     },
+     "completed": 1,
+     "done_by_unit": {
+      "70": 1
+     },
+     "label": "Health workers",
+     "profile": {
+      "Age group": {
+       "25_44": 1
+      },
+      "Cadre": {
+       "3": 1
+      },
+      "Sex": {
+       "male": 1
+      }
+     },
+     "quality": {
+      "duplicate_ids": 0,
+      "median_minutes": 25.3,
+      "refused": 0,
+      "short_interviews": 0,
+      "short_threshold_minutes": 15,
+      "with_gps": 1
+     },
+     "status": {
+      "completed": 1
+     },
+     "status_by_unit": {
+      "70": {
+       "completed": 1
+      }
+     },
+     "submissions": 1
     }
    },
    "done_by_unit": {
@@ -5090,7 +5129,7 @@
     "663": 2,
     "664": 5,
     "680": 4,
-    "70": 1,
+    "70": 2,
     "703": 5,
     "704": 5,
     "747": 5,
@@ -5116,7 +5155,7 @@
    "profile": {
     "Age group": {
      "18_24": 19,
-     "25_44": 335,
+     "25_44": 336,
      "45_64": 95,
      "65_plus": 2
     },
@@ -5125,7 +5164,7 @@
      "10": 9,
      "11": 32,
      "2": 51,
-     "3": 149,
+     "3": 150,
      "4": 17,
      "5": 44,
      "6": 5,
@@ -5136,19 +5175,19 @@
     },
     "Sex": {
      "female": 234,
-     "male": 217
+     "male": 218
     }
    },
    "quality": {
     "duplicate_ids": 26,
-    "median_minutes": 53.9,
+    "median_minutes": 53.8,
     "refused": 0,
     "short_interviews": 33,
     "short_threshold_minutes": 15,
-    "with_gps": 221
+    "with_gps": 222
    },
    "status": {
-    "completed": 451,
+    "completed": 452,
     "ineligible": 14
    },
    "status_by_unit": {
@@ -5388,7 +5427,7 @@
      "completed": 4
     },
     "70": {
-     "completed": 1
+     "completed": 2
     },
     "703": {
      "completed": 5
@@ -5454,7 +5493,7 @@
      "completed": 5
     }
    },
-   "submissions": 465
+   "submissions": 466
   },
   "pwtb": {
    "by_day": {
