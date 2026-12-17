@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-17T06:58+00:00",
+ "generated_at": "2026-12-17T07:13+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -5448,9 +5448,9 @@
     "2026-12-14": 127,
     "2026-12-15": 101,
     "2026-12-16": 58,
-    "2026-12-17": 1
+    "2026-12-17": 2
    },
-   "completed": 843,
+   "completed": 844,
    "days": {
     "2026-12-08": {
      "by_day": {
@@ -6999,44 +6999,44 @@
     },
     "2026-12-17": {
      "by_day": {
-      "2026-12-17": 1
+      "2026-12-17": 2
      },
-     "completed": 1,
+     "completed": 2,
      "done_by_unit": {
-      "1365": 1
+      "1365": 2
      },
      "label": "People with TB",
      "profile": {
       "Age group": {
-       "25_44": 1
+       "25_44": 2
       },
       "Residence": {
-       "urban": 1
+       "urban": 2
       },
       "Sex": {
-       "male": 1
+       "male": 2
       },
       "Type of TB": {
-       "pulm": 1
+       "pulm": 2
       }
      },
      "quality": {
       "duplicate_ids": 0,
-      "median_minutes": 27.3,
+      "median_minutes": 26.3,
       "refused": 0,
       "short_interviews": 0,
       "short_threshold_minutes": 15,
       "with_gps": 0
      },
      "status": {
-      "completed": 1
+      "completed": 2
      },
      "status_by_unit": {
       "1365": {
-       "completed": 1
+       "completed": 2
       }
      },
-     "submissions": 1
+     "submissions": 2
     }
    },
    "done_by_unit": {
@@ -7061,7 +7061,7 @@
     "1336": 13,
     "134": 9,
     "1361": 12,
-    "1365": 7,
+    "1365": 8,
     "1367": 5,
     "148": 12,
     "1484": 8,
@@ -7141,7 +7141,7 @@
    "profile": {
     "Age group": {
      "18_24": 88,
-     "25_44": 396,
+     "25_44": 397,
      "45_64": 281,
      "65_plus": 78
     },
@@ -7151,11 +7151,11 @@
      "peri_urban": 180,
      "refugee_settlement": 30,
      "rural": 474,
-     "urban": 127
+     "urban": 128
     },
     "Sex": {
      "female": 352,
-     "male": 490,
+     "male": 491,
      "transgender": 1
     },
     "Type of TB": {
@@ -7163,20 +7163,20 @@
      "extra": 11,
      "mdr": 36,
      "not_recorded": 24,
-     "pulm": 690,
+     "pulm": 691,
      "xdr": 4
     }
    },
    "quality": {
     "duplicate_ids": 82,
-    "median_minutes": 51.7,
+    "median_minutes": 51.6,
     "refused": 9,
     "short_interviews": 27,
     "short_threshold_minutes": 15,
     "with_gps": 636
    },
    "status": {
-    "completed": 843,
+    "completed": 844,
     "ineligible": 67,
     "not_reached": 61,
     "refused": 9
@@ -7255,7 +7255,7 @@
      "completed": 12
     },
     "1365": {
-     "completed": 7
+     "completed": 8
     },
     "1367": {
      "completed": 5,
@@ -7529,7 +7529,7 @@
      "not_reached": 1
     }
    },
-   "submissions": 980
+   "submissions": 981
   }
  }
 }
