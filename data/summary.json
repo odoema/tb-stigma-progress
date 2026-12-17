@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-17T05:42+00:00",
+ "generated_at": "2026-12-17T05:57+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -5385,9 +5385,10 @@
     "2026-12-13": 46,
     "2026-12-14": 127,
     "2026-12-15": 101,
-    "2026-12-16": 58
+    "2026-12-16": 58,
+    "2026-12-17": 1
    },
-   "completed": 842,
+   "completed": 843,
    "days": {
     "2026-12-08": {
      "by_day": {
@@ -6933,6 +6934,47 @@
       }
      },
      "submissions": 67
+    },
+    "2026-12-17": {
+     "by_day": {
+      "2026-12-17": 1
+     },
+     "completed": 1,
+     "done_by_unit": {
+      "1365": 1
+     },
+     "label": "People with TB",
+     "profile": {
+      "Age group": {
+       "25_44": 1
+      },
+      "Residence": {
+       "urban": 1
+      },
+      "Sex": {
+       "male": 1
+      },
+      "Type of TB": {
+       "pulm": 1
+      }
+     },
+     "quality": {
+      "duplicate_ids": 0,
+      "median_minutes": 27.3,
+      "refused": 0,
+      "short_interviews": 0,
+      "short_threshold_minutes": 15,
+      "with_gps": 0
+     },
+     "status": {
+      "completed": 1
+     },
+     "status_by_unit": {
+      "1365": {
+       "completed": 1
+      }
+     },
+     "submissions": 1
     }
    },
    "done_by_unit": {
@@ -6957,7 +6999,7 @@
     "1336": 13,
     "134": 9,
     "1361": 12,
-    "1365": 6,
+    "1365": 7,
     "1367": 5,
     "148": 12,
     "1484": 8,
@@ -7037,7 +7079,7 @@
    "profile": {
     "Age group": {
      "18_24": 88,
-     "25_44": 395,
+     "25_44": 396,
      "45_64": 281,
      "65_plus": 78
     },
@@ -7047,11 +7089,11 @@
      "peri_urban": 180,
      "refugee_settlement": 30,
      "rural": 474,
-     "urban": 126
+     "urban": 127
     },
     "Sex": {
      "female": 352,
-     "male": 489,
+     "male": 490,
      "transgender": 1
     },
     "Type of TB": {
@@ -7059,7 +7101,7 @@
      "extra": 11,
      "mdr": 36,
      "not_recorded": 24,
-     "pulm": 689,
+     "pulm": 690,
      "xdr": 4
     }
    },
@@ -7072,7 +7114,7 @@
     "with_gps": 636
    },
    "status": {
-    "completed": 842,
+    "completed": 843,
     "ineligible": 67,
     "not_reached": 61,
     "refused": 9
@@ -7151,7 +7193,7 @@
      "completed": 12
     },
     "1365": {
-     "completed": 6
+     "completed": 7
     },
     "1367": {
      "completed": 5,
@@ -7425,7 +7467,7 @@
      "not_reached": 1
     }
    },
-   "submissions": 979
+   "submissions": 980
   }
  }
 }
