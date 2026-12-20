@@ -31,9 +31,72 @@ function bind(root) {
   });
 }
 
+
+/* ---------- "where stigma happens": details for one card ---------- */
+const BYLAB = {sub: 'Region', gender: 'Sex', age_t: 'Age', res: 'Residence', level: 'Facility level', hiv: 'HIV status', tsince: 'Time since diagnosis'};
+function whereDetail(p, d, st, pl) {
+  const X = D.national.places_drill, c = X.pwtb[d[0]][p[0]], F = X.fam && X.fam[d[0]] && X.fam[d[0]][p[0]];
+  const pc = o => o.n ? o.k / o.n * 100 : null, r0 = v => Math.round(v) + '%';
+  closeWhere();
+  const ov = document.createElement('div'); ov.id = 'wdet'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', `${p[1]}, ${d[1]}`);
+  const card = document.createElement('div'); card.className = 'wcard'; ov.appendChild(card);
+  const v = pc(c), place = p[1].toLowerCase(), stage = d[1].toLowerCase();
+  const ci = c.lo != null && c.hi != null ? `95% CI ${r0(c.lo * 100)}–${r0(c.hi * 100)}` : '';
+  const fam = F && F.n >= 10 ? `<div class="wfam"><b>${r0(pc(F))}</b> of family members who felt stigmatised named ${place} at this stage too (${F.k} of ${F.n}).</div>` : '';
+  card.innerHTML = `<button class="wx" aria-label="Close">×</button>
+   <div class="kicker">${p[1]} · ${d[1]}</div>
+   <div class="wtop"><div class="wbig">${r0(v)}</div><div class="wsum"><b>${c.k} of ${c.n}</b> people with TB who felt stigmatised said they felt it <b>${p[0] === 'c1' ? 'at a health facility' : p[0] === 'c2' ? 'in the community' : p[0] === 'c3' ? 'at home' : 'at work'}</b> when <b>${stage}</b>.<div class="wci">${ci}${ci ? ' · ' : ''}allows for clustering by TB unit</div>${fam}</div></div>
+   <div class="wgrid"><div><h4>This place across the care journey</h4><svg class="wj" viewBox="0 0 560 250"></svg>
+     <h4>All places at this stage</h4><svg class="wp" viewBox="0 0 560 190"></svg></div>
+     <div><h4>Who reported it</h4><div class="wtabs"></div><svg class="wb" viewBox="0 0 640 520"></svg><div class="wnote">Share of each group naming ${place} at this stage. Groups with fewer than 10 people are not shown.</div></div></div>`;
+  $('#stage').appendChild(ov);
+  card.querySelector('.wx').onclick = closeWhere; ov.onclick = e => { if (e.target === ov) closeWhere(); };
+  // journey: same place, all stages
+  const J = st.map(s2 => [s2, pc(X.pwtb[s2[0]][p[0]])]);
+  const jx = d3.scaleBand().domain(st.map(s2 => s2[0])).range([10, 550]).padding(.18), jy = d3.scaleLinear().domain([0, 70]).range([200, 10]);
+  const jg = d3.select(card).select('.wj').selectAll('g').data(J).join('g').attr('transform', q => `translate(${jx(q[0][0])},0)`);
+  jg.append('rect').attr('width', jx.bandwidth()).attr('y', q => jy(q[1])).attr('height', q => 200 - jy(q[1])).attr('rx', 6).attr('fill', q => q[0][0] === d[0] ? '#fcdc04' : '#2b5b8c');
+  jg.append('text').attr('x', jx.bandwidth() / 2).attr('y', q => jy(q[1]) - 8).attr('text-anchor', 'middle').attr('font-size', 17).attr('font-weight', q => q[0][0] === d[0] ? 800 : 500).attr('fill', '#fff').text(q => r0(q[1]));
+  jg.append('foreignObject').attr('y', 206).attr('x', -6).attr('width', jx.bandwidth() + 12).attr('height', 44)
+    .html(q => `<div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px;line-height:1.15;text-align:center;color:${q[0][0] === d[0] ? '#fcdc04' : '#a9b8cc'}">${q[0][1]}</div>`);
+  jg.style('cursor', 'pointer').on('click', (e, q) => whereDetail(p, q[0], st, pl));
+  // places at this stage
+  const P2 = pl.map(q => [q, pc(X.pwtb[d[0]][q[0]])]);
+  const px = d3.scaleLinear().domain([0, 70]).range([0, 330]);
+  const pg = d3.select(card).select('.wp').selectAll('g').data(P2).join('g').attr('transform', (q, i) => `translate(0,${8 + i * 44})`).style('cursor', 'pointer').on('click', (e, q) => whereDetail(q[0], d, st, pl));
+  pg.append('text').attr('x', 160).attr('y', 18).attr('text-anchor', 'end').attr('font-size', 18).attr('fill', q => q[0][0] === p[0] ? '#fcdc04' : '#e6edf6').attr('font-weight', q => q[0][0] === p[0] ? 800 : 500).text(q => q[0][1]);
+  pg.append('rect').attr('x', 176).attr('y', 2).attr('height', 26).attr('rx', 5).attr('width', q => px(q[1])).attr('fill', q => q[0][0] === p[0] ? '#fcdc04' : '#2b5b8c');
+  pg.append('text').attr('x', q => 184 + px(q[1])).attr('y', 21).attr('font-size', 17).attr('fill', '#fff').text(q => r0(q[1]));
+  // subgroup tabs
+  const keys = Object.keys(c.by).filter(k => BYLAB[k]);
+  const tabs = d3.select(card).select('.wtabs').selectAll('button').data(keys).join('button').text(k => BYLAB[k]);
+  const draw = k => {
+    tabs.classed('on', q => q === k);
+    const rows = Object.entries(c.by[k]).filter(([l, o]) => o.n > 0).map(([l, o]) => ({l, n: o.n, k: o.k, v: o.n >= 10 ? pc(o) : null}));
+    if (k === 'sub') rows.sort((a, b) => (b.v ?? -1) - (a.v ?? -1));
+    const rh = Math.min(44, 440 / Math.max(rows.length, 1)), sx = d3.scaleLinear().domain([0, 100]).range([0, 300]);
+    const svg = d3.select(card).select('.wb'); svg.selectAll('*').remove();
+    svg.attr('viewBox', `0 0 640 450`).attr('preserveAspectRatio', 'xMinYMin meet');
+    const g = svg.selectAll('g').data(rows).join('g').attr('transform', (q, i) => `translate(0,${4 + i * rh})`);
+    const fs = Math.max(13, Math.min(18, rh * .45));
+    g.append('text').attr('x', 230).attr('y', rh / 2).attr('dy', '.35em').attr('text-anchor', 'end').attr('font-size', fs).attr('fill', '#e6edf6').text(q => q.l.length > 30 ? q.l.slice(0, 29) + '…' : q.l).append('title').text(q => q.l);
+    g.append('rect').attr('x', 244).attr('y', rh * .18).attr('height', rh * .64).attr('width', 300).attr('rx', 4).attr('fill', 'rgba(255,255,255,.05)');
+    g.append('rect').attr('x', 244).attr('y', rh * .18).attr('height', rh * .64).attr('rx', 4).attr('fill', '#fcdc04').attr('width', 0)
+      .transition().duration(RM || STATIC ? 0 : 500).attr('width', q => q.v == null ? 0 : sx(q.v));
+    g.append('text').attr('x', 554).attr('y', rh / 2).attr('dy', '.35em').attr('font-size', fs).attr('fill', '#fff').attr('font-weight', 700)
+      .text(q => q.v == null ? '—' : r0(q.v));
+    g.append('text').attr('x', 600).attr('y', rh / 2).attr('dy', '.35em').attr('font-size', fs - 2).attr('fill', '#7389a6').text(q => q.v == null ? `n=${q.n}` : `${q.k}/${q.n}`);
+  };
+  tabs.on('click', (e, k) => { e.stopPropagation(); draw(k); });
+  draw(keys[0]);
+  card.querySelector('.wx').focus();
+}
+function closeWhere() { const o = $('#wdet'); if (o) o.remove(); }
+
 /* ---------- navigation with morph ---------- */
 function frags(s) { return $$('.f', s); }
 function go(n, st = 0, instant = false) {
+  closeWhere();
   n = Math.max(0, Math.min(slides.length - 1, n));
   const from = slides[cur], to = slides[n];
   if (n !== cur) {
@@ -92,6 +155,7 @@ function buildOverview() {
 const mapIdx = () => slides.findIndex(s => s.dataset.render === 'map');
 document.addEventListener('keydown', e => {
   if (e.target.matches('input,select,textarea')) { if (e.key === 'Escape') e.target.blur(); return; }
+  if ($('#wdet')) { if (e.key === 'Escape') closeWhere(); return; }
   const k = e.key;
   if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
   else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
@@ -269,9 +333,13 @@ const R = {
       const r = cells.append('rect').attr('x', 4).attr('y', 4).attr('width', cw - 8).attr('height', rh - 8).attr('rx', 10).attr('fill', '#0e2d52');
       T(r, 700).delay((d, i) => ri * 150 + i * 80).attr('fill', d => col(v(d)));
       cells.append('text').attr('x', cw / 2).attr('y', rh / 2).attr('dy', '.35em').attr('text-anchor', 'middle').attr('font-size', d => best(d) ? 30 : 24).attr('font-weight', d => best(d) ? 900 : 500)
-        .attr('fill', d => v(d) > 38 ? '#06192e' : '#e6edf6').text(d => Math.round(v(d)) + '%');
+        .attr('fill', d => v(d) > 38 ? '#06192e' : '#e6edf6').attr('pointer-events', 'none').text(d => Math.round(v(d)) + '%');
+      if (D.national.places_drill) cells.attr('class', 'hcell').attr('tabindex', 0).attr('role', 'button')
+        .attr('aria-label', d => `${p[1]}, ${d[1]}: ${Math.round(v(d))}%. Show details`)
+        .on('click', (e, d) => { e.stopPropagation(); whereDetail(p, d, st, pl); })
+        .on('keydown', (e, d) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); whereDetail(p, d, st, pl); } });
     });
-    svg.append('text').attr('x', L).attr('y', top + 4 * rh + 30).attr('fill', '#7389a6').attr('font-size', 15).text(`Base: ${b} people with TB who felt stigmatised. Largest value at each stage in bold.`);
+    svg.append('text').attr('x', L).attr('y', top + 4 * rh + 30).attr('fill', '#7389a6').attr('font-size', 15).text(`Base: ${b} people with TB who felt stigmatised. Largest value at each stage in bold.` + (D.national.places_drill ? ' Click any card for details.' : ''));
   },
   acts(s) {
     const t = N.t24, f = N.t25;

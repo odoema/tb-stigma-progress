@@ -132,3 +132,26 @@ body.static{--hudh:0px}
 .zoomhint{position:absolute;right:18px;bottom:18px;font-size:13px;color:var(--dim);z-index:4;pointer-events:none}
 body.static .zoomctl,body.static .zoomhint{display:none}
 #mapsvg path,#mapsvg circle{vector-effect:non-scaling-stroke}
+
+#wheresvg .hcell{cursor:pointer;outline:none}
+#wheresvg .hcell rect{transition:stroke .15s, filter .15s}
+#wheresvg .hcell:hover rect,#wheresvg .hcell:focus rect{stroke:#fff;stroke-width:3;filter:brightness(1.15)}
+#wdet{position:absolute;inset:0;background:rgba(3,10,20,.72);z-index:50;display:flex;align-items:center;justify-content:center;animation:wfade .25s ease}
+@keyframes wfade{from{opacity:0}to{opacity:1}}
+.wcard{position:relative;width:1440px;max-height:820px;overflow:auto;background:#0b2340;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:34px 44px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:wpop .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes wpop{from{transform:translateY(20px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.wx{position:absolute;right:22px;top:16px;width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-size:30px;cursor:pointer}
+.wx:hover{background:rgba(255,255,255,.08)}
+.wtop{display:flex;gap:34px;align-items:center;margin:6px 0 18px}
+.wbig{font-size:118px;font-weight:900;color:#fcdc04;line-height:1}
+.wsum{font-size:22px;line-height:1.4;color:#e6edf6;max-width:1100px}
+.wci{font-size:15px;color:#7389a6;margin-top:6px}
+.wfam{font-size:17px;color:#a9b8cc;margin-top:8px}.wfam b{color:#ffd166}
+.wgrid{display:grid;grid-template-columns:560px 1fr;gap:44px}
+.wgrid svg{width:100%;display:block}
+.wcard h4{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#a9b8cc;margin:6px 0 10px}
+.wtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.wtabs button{background:transparent;border:1px solid rgba(255,255,255,.2);color:#e6edf6;border-radius:999px;padding:7px 14px;font-size:15px;cursor:pointer;font-family:inherit}
+.wtabs button.on{background:#fcdc04;color:#06192e;border-color:#fcdc04;font-weight:700}
+.wnote{font-size:13px;color:#7389a6;margin-top:6px}
+.wgrid .wb{height:450px}
