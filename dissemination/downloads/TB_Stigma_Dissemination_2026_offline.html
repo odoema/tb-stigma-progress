@@ -541,7 +541,7 @@ function prev() {
 function update() {
   $('#bar i').style.width = ((cur + 1) / slides.length * 100) + '%';
   $('#count').textContent = `${cur + 1} / ${slides.length} · ${slides[cur].dataset.chapter || ''}`;
-  history.replaceState(null, '', '#' + (cur + 1));
+  try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) { /* sandboxed preview: address can't change */ }
   const nt = $('.notes', slides[cur]); $('#notes').textContent = nt ? nt.textContent.trim() : '';
   $$('#ovgrid .th').forEach((t, i) => t.classList.toggle('cur', i === cur));
 }
@@ -567,7 +567,7 @@ document.addEventListener('keydown', e => {
   else if (k === 'o' || k === 'O') ov(); else if (k === 'Escape') { ov(false); $('#help').classList.remove('open'); $('#menu').classList.remove('open'); }
   else if (k === 'n' || k === 'N') $('#notes').classList.toggle('open');
   else if (k === 'm' || k === 'M') go(mapIdx());
-  else if (k === 'f' || k === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+  else if (k === 'f' || k === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.()?.catch?.(() => {}); else document.exitFullscreen?.(); }
   else if (k === '?') $('#help').classList.toggle('open');
 });
 let tx = null;
