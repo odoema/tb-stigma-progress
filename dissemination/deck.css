@@ -125,3 +125,10 @@ body.fs #hud,body.fs #count{transition:opacity .4s}
 body.fs.idle #hud,body.fs.idle #count{opacity:0;pointer-events:none}
 @media print{#viewport{inset:0}}
 body.static{--hudh:0px}
+#mapsvg{cursor:grab;touch-action:none}#mapsvg:active{cursor:grabbing}
+.zoomctl{position:absolute;right:18px;top:110px;display:flex;flex-direction:column;gap:6px;z-index:4}
+.zoomctl button{width:44px;height:44px;border-radius:10px;background:rgba(10,36,66,.92);border:1px solid var(--line2);font-size:24px;line-height:1;cursor:pointer;color:var(--fg)}
+.zoomctl button:hover{background:#123864}
+.zoomhint{position:absolute;right:18px;bottom:18px;font-size:13px;color:var(--dim);z-index:4;pointer-events:none}
+body.static .zoomctl,body.static .zoomhint{display:none}
+#mapsvg path,#mapsvg circle{vector-effect:non-scaling-stroke}
