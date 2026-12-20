@@ -40,11 +40,11 @@ function go(n, st = 0, instant = false) {
     const fromRects = {};
     $$('[data-m]', from).forEach(e => fromRects[e.dataset.m] = e.getBoundingClientRect());
     slides.forEach(s => s.classList.remove('active', 'leaving'));
-    to.classList.add('active');
+    to.getAnimations().forEach(a => a.cancel()); to.classList.add('active');
     frags(to).forEach((f, i) => f.classList.toggle('in', i < st || STATIC));
     if (!instant && !RM && !STATIC) {
       from.classList.add('leaving');
-      from.animate([{opacity: 1}, {opacity: 0}], {duration: 420, easing: 'ease', fill: 'forwards'}).onfinish = () => from.classList.remove('leaving');
+      const fa = from.animate([{opacity: 1}, {opacity: 0}], {duration: 420, easing: 'ease', fill: 'forwards'}); fa.onfinish = () => { from.classList.remove('leaving'); fa.cancel(); };
       const scale = stage.getBoundingClientRect().width / 1600;
       $$('[data-m]', to).forEach(e => {
         const a = fromRects[e.dataset.m]; if (!a) return;
@@ -68,8 +68,7 @@ function next() {
   else go(cur + 1);
 }
 function prev() {
-  if (step > 0) { step--; frags(slides[cur])[step].classList.remove('in'); update(); }
-  else if (cur > 0) { const n = cur - 1; go(n, frags(slides[n]).length); }
+  if (cur > 0) { const n = cur - 1; go(n, frags(slides[n]).length); }
 }
 function update() {
   $('#bar i').style.width = ((cur + 1) / slides.length * 100) + '%';
