@@ -15,8 +15,8 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#020b16;color:var(--fg);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow:hidden}
 button,select,input{font:inherit;color:inherit}
-#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#stage{position:relative;width:1600px;height:900px;transform-origin:center center;background:var(--bg);overflow:hidden;border-radius:2px}
+#viewport{position:fixed;inset:0 0 var(--hudh,56px) 0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;flex:none;width:1600px;height:900px;transform-origin:center center;background:var(--bg);overflow:hidden;border-radius:2px}
 .slide{position:absolute;inset:0;padding:70px 90px 80px;opacity:0;visibility:hidden;pointer-events:none}
 .slide.active{opacity:1;visibility:visible;pointer-events:auto}
 .slide.leaving{visibility:visible;opacity:1}
@@ -119,3 +119,9 @@ svg text{font-family:var(--font)}
 }
 @media (prefers-reduced-motion:reduce){.f{transition:none}}
 .grid2>svg,.grid2>div>svg{width:100%!important;height:auto!important}.grid2>*{min-width:0}
+
+body.fs{--hudh:0px}
+body.fs #hud,body.fs #count{transition:opacity .4s}
+body.fs.idle #hud,body.fs.idle #count{opacity:0;pointer-events:none}
+@media print{#viewport{inset:0}}
+body.static{--hudh:0px}

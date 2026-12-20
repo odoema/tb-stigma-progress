@@ -13,10 +13,13 @@ const get = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
 
 /* ---------- scaling ---------- */
 function fit() {
-  const s = Math.min(innerWidth / 1600, innerHeight / 900);
+  document.body.classList.toggle('fs', !!document.fullscreenElement);
+  const vp = document.getElementById('viewport').getBoundingClientRect();
+  const s = Math.min(vp.width / 1600, vp.height / 900);
   stage.style.transform = `scale(${s})`;
 }
-addEventListener('resize', fit); fit();
+addEventListener('resize', fit); document.addEventListener('fullscreenchange', fit); fit();
+let idleT; addEventListener('mousemove', () => { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add('idle'), 2500); });
 
 /* ---------- data binding ---------- */
 function bind(root) {
@@ -406,7 +409,7 @@ Promise.all([load('data/deck_data.json'), load('data/uganda.topo.json')]).then((
   cur = -1; const start = (h > 0 ? h - 1 : 0);
   slides.forEach(s => s.classList.remove('active'));
   cur = start === 0 ? 1 : 0; go(start, 0, true);
-  if (STATIC) document.body.classList.add('static');
+  if (STATIC) { document.body.classList.add('static'); fit(); }
   window.deckGo = (i) => go(i, 0, true);
   window.deckReady = true;
 });
