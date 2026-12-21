@@ -47,8 +47,9 @@ p,li{font-size:24px;line-height:1.45;color:var(--mut)}
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
 .foot{position:absolute;left:90px;right:90px;bottom:34px;font-size:15px;color:var(--dim);display:flex;justify-content:space-between;gap:20px}
 .src{font-size:15px;color:var(--dim)}
-.f{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.f{opacity:0;transform:translateY(14px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .f.in{opacity:1;transform:none}
+.slide:not(.active) .f{transition:none}
 svg text{font-family:var(--font)}
 .axis text{fill:var(--mut);font-size:16px}.axis line,.axis path{stroke:var(--line2)}
 .tag{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:4px;background:#000;color:#fcdc04}

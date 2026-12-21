@@ -104,23 +104,25 @@ function go(n, st = 0, instant = false) {
     $$('[data-m]', from).forEach(e => fromRects[e.dataset.m] = e.getBoundingClientRect());
     slides.forEach(s => s.classList.remove('active', 'leaving'));
     to.getAnimations().forEach(a => a.cancel()); to.classList.add('active');
-    frags(to).forEach((f, i) => f.classList.toggle('in', i < st || STATIC));
+    const fl = frags(to);
+    if (STATIC || instant || RM || st >= fl.length) fl.forEach(f => { f.style.transitionDelay = ''; f.classList.add('in'); });
+    else { fl.forEach(f => f.classList.remove('in')); void to.offsetWidth; fl.forEach((f, i) => { f.style.transitionDelay = (120 + Math.min(i, 8) * 70) + 'ms'; f.classList.add('in'); }); }
     if (!instant && !RM && !STATIC) {
       from.classList.add('leaving');
-      const fa = from.animate([{opacity: 1}, {opacity: 0}], {duration: 420, easing: 'ease', fill: 'forwards'}); fa.onfinish = () => { from.classList.remove('leaving'); fa.cancel(); };
+      const fa = from.animate([{opacity: 1}, {opacity: 0}], {duration: 240, easing: 'ease-out', fill: 'forwards'}); fa.onfinish = () => { from.classList.remove('leaving'); fa.cancel(); };
       const scale = stage.getBoundingClientRect().width / 1600;
       $$('[data-m]', to).forEach(e => {
         const a = fromRects[e.dataset.m]; if (!a) return;
         const b = e.getBoundingClientRect();
         const dx = (a.left - b.left) / scale, dy = (a.top - b.top) / scale, sx = a.width / b.width, sy = a.height / b.height;
         e.animate([{transformOrigin: 'top left', transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})`}, {transformOrigin: 'top left', transform: 'none'}],
-          {duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)'});
+          {duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)'});
       });
-      $$('[data-m]', from).forEach(e => { if (!$(`[data-m="${e.dataset.m}"]`, to)) return; e.style.opacity = 0; setTimeout(() => e.style.opacity = '', 450); });
-      const others = $$(':scope > *:not([data-m]):not(.bgfx)', to).filter(e => !e.querySelector('[data-m]'));
-      others.forEach((e, i) => e.animate([{opacity: 0, transform: 'translateY(24px)'}, {opacity: 1, transform: 'none'}], {duration: 650, delay: 120 + i * 70, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards'}));
+      $$('[data-m]', from).forEach(e => { if (!$(`[data-m="${e.dataset.m}"]`, to)) return; e.style.opacity = 0; setTimeout(() => e.style.opacity = '', 260); });
+      const others = $$(':scope > *:not([data-m]):not(.bgfx)', to).filter(e => !e.querySelector('[data-m]') && !e.classList.contains('f') && !e.querySelector('.f'));
+      others.forEach((e, i) => e.animate([{opacity: 0, transform: 'translateY(24px)'}, {opacity: 1, transform: 'none'}], {duration: 420, delay: 60 + Math.min(i, 5) * 45, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards'}));
     }
-    cur = n; step = STATIC ? frags(to).length : st;
+    cur = n; step = frags(to).length;
     render(to);
   }
   update();
@@ -184,7 +186,11 @@ $('#help').onclick = () => $('#help').classList.remove('open');
 
 /* ---------- helpers for charts ---------- */
 function T(sel, ms) {
-  if (!(RM || STATIC)) return sel.transition().duration(ms || 900).ease(d3.easeCubicOut);
+  if (!(RM || STATIC)) {
+    const t = sel.transition().duration(Math.round((ms || 900) * .6)).ease(d3.easeCubicOut), od = t.delay;
+    t.delay = function (f) { return od.call(this, typeof f === 'function' ? function (d, i, n) { return Math.min(700, f.call(this, d, i, n) * .45); } : Math.min(700, f * .45)); };
+    return t;
+  }
   const w = {delay: () => w, duration: () => w, ease: () => w,
     attr(n, v) { sel.attr(n, v); return w; }, style(n, v) { sel.style(n, v); return w; },
     tween(n, f) { sel.each(function (d, i) { const g = f.call(this, d, i); if (g) g.call(this, 1); }); return w; }};
@@ -296,7 +302,7 @@ const R = {
       const tx = svg.append('text').attr('x', 150).attr('y', 145).attr('text-anchor', 'middle').attr('font-size', 58).attr('font-weight', 900).attr('fill', '#141414');
       const end = -Math.PI * .75 + Math.PI * 1.5 * d.pct / 100;
       if (RM || STATIC) { fg.attr('d', arc.endAngle(end)()); tx.text(Math.round(d.pct) + '%'); }
-      else fg.transition().duration(1400).ease(d3.easeCubicOut).attrTween('d', () => { const i = d3.interpolate(-Math.PI * .75, end); return t => arc.endAngle(i(t))(); })
+      else fg.transition().duration(850).ease(d3.easeCubicOut).attrTween('d', () => { const i = d3.interpolate(-Math.PI * .75, end); return t => arc.endAngle(i(t))(); })
         .tween('text', () => { const i = d3.interpolate(0, d.pct); return t => tx.text(Math.round(i(t)) + '%'); });
     });
   },
@@ -369,7 +375,7 @@ const R = {
       const tx = svg.append('text').attr('x', 130).attr('y', 148).attr('text-anchor', 'middle').attr('font-size', 54).attr('font-weight', 900).attr('fill', '#141414');
       const e = 2 * Math.PI * o.pct / 100;
       if (RM || STATIC) { p.attr('d', arc({startAngle: 0, endAngle: e})); tx.text(Math.round(o.pct) + '%'); }
-      else p.transition().duration(1400).ease(d3.easeCubicOut).attrTween('d', () => t2 => arc({startAngle: 0, endAngle: e * t2})).tween('text', () => t2 => tx.text(Math.round(o.pct * t2) + '%'));
+      else p.transition().duration(850).ease(d3.easeCubicOut).attrTween('d', () => t2 => arc({startAngle: 0, endAngle: e * t2})).tween('text', () => t2 => tx.text(Math.round(o.pct * t2) + '%'));
     });
   },
   paradox(s) {
@@ -455,7 +461,7 @@ const R = {
     const pie = d3.pie().sort(null).value(d => d[1])(parts), arc = d3.arc().innerRadius(110).outerRadius(175);
     const g = s2.append('g').attr('transform', 'translate(190,225)');
     const p = g.selectAll('path').data(pie).join('path').attr('fill', d => d.data[2]).attr('stroke', '#141414').attr('stroke-width', 3);
-    if (RM || STATIC) p.attr('d', arc); else p.transition().duration(1200).attrTween('d', d => { const i = d3.interpolate({startAngle: d.startAngle, endAngle: d.startAngle}, d); return t => arc(i(t)); });
+    if (RM || STATIC) p.attr('d', arc); else p.transition().duration(800).attrTween('d', d => { const i = d3.interpolate({startAngle: d.startAngle, endAngle: d.startAngle}, d); return t => arc(i(t)); });
     g.append('text').attr('text-anchor', 'middle').attr('y', -4).attr('fill', '#141414').attr('font-size', 40).attr('font-weight', 900).text('87%');
     g.append('text').attr('text-anchor', 'middle').attr('y', 26).attr('fill', '#4a4a4a').attr('font-size', 16).text('community-based');
     const lg = s2.selectAll('.lg').data(parts).join('g').attr('transform', (d, i) => `translate(400,${80 + i * 66})`);
@@ -485,6 +491,7 @@ Promise.all([load('data/deck_data.json'), load('data/uganda.topo.json')]).then((
   cur = start === 0 ? 1 : 0; go(start, 0, true);
   if (STATIC) { document.body.classList.add('static'); fit(); }
   window.deckGo = (i) => go(i, 0, true);
+  window.__deck = {go: (i) => go(i), cur: () => cur};
   window.deckReady = true;
 });
 
