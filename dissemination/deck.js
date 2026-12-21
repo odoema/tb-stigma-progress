@@ -145,6 +145,7 @@ function update() {
   st.classList.toggle('cover', sl.dataset.kind === 'cover');
   st.classList.toggle('divider', sl.dataset.kind === 'divider');
   st.classList.toggle('mapon', sl.dataset.render === 'map');
+  st.classList.toggle('split', sl.dataset.kind === 'split');
   const pg = $('#mfpg'), ch = $('#mfch');
   if (pg) pg.textContent = cur + 1;
   if (ch) ch.textContent = sl.dataset.chapter || '';
@@ -245,6 +246,20 @@ const R = {
   title2(s) { R.title(s, '#endmap'); },
   glance(s) {
     $$('[data-count]', s).forEach(el => countUp(el, N.n[el.dataset.count]));
+    const bar = (id, parts) => { const el = $(id, s); if (!el) return; const tot = parts.reduce((a, p) => a + p[1], 0);
+      el.innerHTML = parts.map(([l, v, c]) => `<div style="flex:${v} 1 0;background:${c}" title="${l}: ${v.toLocaleString('en-GB')}"><b>${v.toLocaleString('en-GB')}</b><span>${l}</span></div>`).join(''); };
+    bar('#gbSurvey', [['people with TB', N.n.pwtb, GCOL.pwtb], ['family members', N.n.fam, GCOL.fam], ['community residents', N.n.com, GCOL.com], ['health workers', N.n.hw, GCOL.hw]]);
+    bar('#gbRec', [['FGDs', 217, '#000'], ['IDIs', 121, '#d90000'], ['KIIs', 93, '#c99a00'], ['costing', 103, '#8a8478']]);
+  },
+  wheel(s) {
+    const g = d3.select('#wseg'); g.selectAll('*').remove();
+    const cols = ['#000', '#d90000', '#c99a00', '#000', '#d90000', '#c99a00'], order = [2, 1, 0, 3, 4, 5];
+    const arc = d3.arc().innerRadius(96).outerRadius(190).padAngle(.03).cornerRadius(6);
+    const pie = d3.pie().value(1).sort(null).startAngle(-Math.PI).endAngle(Math.PI)(d3.range(6));
+    pie.forEach((d, k) => { const i = order[k];
+      const p = g.append('path').attr('d', arc(d)).attr('fill', cols[i]);
+      const c = arc.centroid(d); g.append('text').attr('x', c[0]).attr('y', c[1] + 14).attr('text-anchor', 'middle').attr('font-size', 44).attr('font-weight', 900).attr('fill', cols[i] === '#c99a00' ? '#000' : (cols[i] === '#000' ? '#fcdc04' : '#fff')).text(i + 1);
+      if (!RM && !STATIC) p.attr('opacity', 0).transition().delay(80 + k * 70).duration(300).attr('opacity', 1); });
   },
   methods(s) {
     const svg = d3.select('#methodsvg'); svg.selectAll('*').remove();

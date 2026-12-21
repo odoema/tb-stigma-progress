@@ -240,9 +240,127 @@ body.static #hud,body.static #count,body.static #bar{display:none}
 .lvl>div{font-size:20px;padding:18px 18px}.lvl .rh{font-size:21px}.lvl .rh small{font-size:14px}.lvl .h{font-size:16px}
 .tl .st h3{font-size:27px}.tl .st p{font-size:21px}.tl .st b{font-size:16px}
 .card ul li{font-size:inherit;line-height:inherit}
+/* ===== creative layouts ===== */
+.ic{width:100%;height:100%;fill:currentColor}
+/* road (objectives) */
+.road{position:relative;height:220px;margin-top:18px}
+.roadsvg{position:absolute;inset:0;width:100%;height:220px}
+.stn{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateX(-50%)}
+.stn .badge{width:104px;height:104px;border-radius:50%;background:#fcdc04;border:8px solid #000;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;color:#000;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.stn .badge.r{background:#d90000;color:#fff}.stn .badge.k{background:#000;color:#fcdc04;border-color:#fcdc04}
+.stn b{font-size:22px;letter-spacing:.14em;text-transform:uppercase;background:#fff;padding:2px 10px}
+.roadtx{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;margin-top:26px}
+.roadtx h3{font-size:28px;line-height:1.2;color:#000}.roadtx p{font-size:21px;margin:0}
+/* timeline (policy) */
+.tline{position:relative;height:560px;margin:10px 40px 0 20px}
+.tline .axis{position:absolute;left:0;right:0;top:270px;height:14px;background:linear-gradient(180deg,#000 0 33%,#fcdc04 33% 66%,#d90000 66%)}
+.ev{position:absolute;width:250px;padding-left:18px;border-left:3px solid #000}
+.ev.up{bottom:290px}.ev.dn{top:290px}
+.ev:before{content:'';position:absolute;left:-11px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #000}
+.ev.up:before{bottom:-26px}.ev.dn:before{top:-26px}
+.ev .yr{display:block;font-size:30px;font-weight:900;color:#d90000;line-height:1}
+.ev b{display:block;font-size:20px;margin:6px 0 4px;color:#000}
+.ev span:last-child{font-size:16.5px;color:#3f3f3f;line-height:1.35;display:block}
+.ev.hot{background:#fcdc04;border-left:6px solid #d90000;padding:12px 16px 14px 18px;border-radius:0 10px 10px 0}
+.ev.hot .yr{color:#000}
+/* rings (stigma forms) */
+.rings{display:grid;grid-template-columns:470px 1fr;gap:50px;align-items:center;margin-top:4px}
+.ringsvg{width:470px;height:470px}
+.ringsvg .rl{font-size:17px;font-weight:900;letter-spacing:.14em;fill:#000}
+.ringkey{display:flex;flex-direction:column;gap:22px}
+.ringkey>div,.semkey>div{display:flex;gap:18px;align-items:flex-start}
+.ringkey i,.semkey i{flex:none;width:30px;height:30px;border-radius:50%;margin-top:4px}
+.ringkey b{display:block;font-size:25px;color:#000}.ringkey span{font-size:20px;color:#3f3f3f}
+.chain{display:flex;align-items:center;gap:0;margin-top:14px}
+.chain span{background:#f3efe6;padding:12px 18px;font-size:18px;font-weight:700;color:#262626;border-radius:8px}
+.chain span:first-child{font-weight:500}
+.chain span.end{background:#d90000;color:#fff}
+.chain em{width:44px;height:4px;background:#000;position:relative;flex:none}.chain em:after{content:'';position:absolute;right:-2px;top:-6px;border:8px solid transparent;border-left:12px solid #000}
+/* funding split */
+.fsplit{position:absolute;inset:15px 0 40px 0;display:grid;grid-template-columns:560px 1fr}
+.fl{background:#000;color:#fff;padding:110px 60px 40px;display:flex;flex-direction:column}
+.mega{font-size:190px;font-weight:900;color:#fcdc04;line-height:.85;letter-spacing:-.05em}
+.fcap{font-size:24px;color:#fff;margin:22px 0 0;line-height:1.4}
+.fall{width:360px;margin-top:auto}
+.fr{padding:110px 90px 40px 70px;display:flex;flex-direction:column;gap:14px}
+.frow{display:flex;gap:22px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:21px;color:#262626}
+.frow .n{font-size:54px;font-weight:900;color:#000;min-width:150px;letter-spacing:-.03em}
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:6px}
+.ledger h4{font-size:16px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.ledger h4:before{content:'';width:28px;height:28px;border-radius:50%;display:inline-flex;font-size:24px;font-weight:900;color:#fff;align-items:center;justify-content:center;line-height:1}
+.ledger h4.minus{color:#d90000}.ledger h4.minus:before{content:'−';background:#d90000}
+.ledger h4.plus{color:#2e7d5b}.ledger h4.plus:before{content:'+';background:#2e7d5b}
+.ledger ul{margin:0;padding:0;list-style:none}.ledger li{font-size:19px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.punch{font-size:26px;font-weight:800;color:#000;margin:auto 0 0;border-left:8px solid #fcdc04;padding-left:16px}
+/* gap rows (rationale) */
+.gaprow{display:grid;grid-template-columns:420px repeat(4,1fr);gap:18px;align-items:center;margin-top:20px;padding:16px 20px;border-radius:14px;background:#f7f5f0}
+.gaprow.now{background:#fffbe3;border:2px solid #000}
+.gl b{display:block;font-size:22px;color:#000;letter-spacing:.04em;text-transform:uppercase}.gl span{font-size:17px;color:#3f3f3f}
+.who{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.who svg{width:78px;height:78px}.who span{font-size:16px;font-weight:700;color:#262626;text-align:center}
+.who.off{color:#cfc8b8}.who.off span{color:#8a8478}.who.off svg{opacity:.55}
+.who i{position:absolute;top:2px;left:50%;transform:translateX(14px);width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid #cfc8b8;font-style:normal;font-weight:900;font-size:22px;color:#8a8478;display:flex;align-items:center;justify-content:center}
+.who.on.p{color:#b3001b}.who.on.fm{color:#d9a300}.who.on.c{color:#2b2b2b}.who.on.h{color:#3e6a8a}
+.why3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:26px}
+.why3>div{font-size:19px;color:#3f3f3f;border-top:6px solid #000;padding-top:12px;line-height:1.45}.why3 b{color:#000}
+/* glance */
+.glance{display:grid;grid-template-columns:400px 1fr;gap:40px;align-items:center;margin-top:18px}
+.gbig .num{font-size:150px;font-weight:900;letter-spacing:-.05em;line-height:.9;color:#000}
+.gbig span{font-size:24px;color:#3f3f3f;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.gb{display:flex;height:84px;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.gb>div{display:flex;flex-direction:column;justify-content:center;padding:0 14px;color:#fff;min-width:0;overflow:hidden;white-space:nowrap}
+.gb>div b{font-size:30px;font-weight:900;line-height:1}.gb>div span{font-size:14.5px;opacity:.92}
+.glab{font-size:15px;color:#6e6e6e;margin:8px 0 22px;letter-spacing:.04em}
+.gfacts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:10px;border-top:2px solid #000;border-bottom:2px solid #000}
+.gfacts>div{padding:16px 20px;border-right:1px solid var(--line)}.gfacts>div:last-child{border-right:0}
+.gfacts b{display:block;font-size:56px;font-weight:900;color:#d90000;line-height:1;letter-spacing:-.03em}.gfacts span{font-size:18px;color:#262626}
+.ethic{margin-top:18px;font-size:17px;color:#3f3f3f;background:#f7f5f0;border-left:8px solid #2e7d5b;padding:12px 18px}.ethic b{color:#000;margin-right:10px}
+/* socio-ecological model */
+.sem{display:grid;grid-template-columns:540px 1fr;gap:50px;align-items:center;margin-top:0}
+.semsvg{width:540px;height:540px}.semsvg .sl{font-size:17px;font-weight:900;letter-spacing:.16em;fill:#000;text-anchor:middle}
+.semkey{display:flex;flex-direction:column;gap:20px}
+.semkey b{display:block;font-size:24px;color:#000}.semkey span{display:block;font-size:19px;color:#3f3f3f}.semkey em{display:block;font-style:normal;font-size:17px;color:#2e7d5b;font-weight:700;margin-top:4px}
+.semkey em:before{content:'✓ '}
+/* wheel */
+.wheel{display:grid;grid-template-columns:1fr 470px 1fr;gap:30px;align-items:center;margin-top:6px}
+.wsvg{width:470px;height:470px}
+.wc1{font-size:36px;font-weight:900;text-anchor:middle;fill:#000;letter-spacing:.02em}.wc2{font-size:18px;font-weight:700;text-anchor:middle;fill:#d90000;letter-spacing:.1em}
+.wl,.wr{display:flex;flex-direction:column;gap:34px}.wl{text-align:right}
+.wi b{display:block;font-size:25px;color:#000;margin-bottom:6px}.wi span{font-size:18.5px;color:#3f3f3f;line-height:1.4;display:block}
+/* resolution sheet */
+.resol{margin-top:14px;background:#fff;border:2px solid #000;border-radius:6px;box-shadow:10px 10px 0 #fcdc04;max-width:1380px}
+.rhead{display:flex;justify-content:space-between;background:#000;color:#fff;padding:12px 22px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.rrow{display:grid;grid-template-columns:90px 1fr 100px 100px;align-items:center;border-bottom:1px solid var(--line);padding:16px 22px;font-size:22px;color:#141414;gap:10px}
+.rrow.rh2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#6e6e6e;padding:10px 22px;font-weight:800}
+.rrow .no{font-size:38px;font-weight:900;color:#d90000}
+.rrow .bx{width:38px;height:38px;border:3px solid #000;border-radius:4px;justify-self:center}
+.rrow.rh2 span:nth-child(3),.rrow.rh2 span:nth-child(4){text-align:center}
+.rsign{display:flex;gap:80px;padding:22px 22px 20px;font-size:15px;color:#6e6e6e}
+.rsign span{flex:1;border-top:1px solid #000;padding-top:6px;max-width:360px}
+/* balance (limits) */
+.scsvg{width:100%;height:120px;margin-top:10px}
+.pans{display:grid;grid-template-columns:1fr 1fr;gap:160px;margin:-6px 140px 0}
+.pan h3{font-size:32px;margin:0 0 12px;padding-bottom:10px;border-bottom:4px solid currentColor}
+.pan.pro h3{color:#2e7d5b}.pan.con h3{color:#d90000}
+.pan p{font-size:23px;color:#262626;margin:0;padding:12px 0 12px 46px;position:relative;border-bottom:1px solid var(--line)}
+.pan p:before{position:absolute;left:0;top:11px;width:32px;height:32px;border-radius:50%;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:20px}
+.pan.pro p:before{content:'✓';background:#2e7d5b}.pan.con p:before{content:'!';background:#d90000}
+/* thank-you wall */
+.tywall{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 30px;margin-top:4px;max-width:1420px}
+.tywall span{font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.tywall .t1{font-size:84px;color:#000}.tywall .t2{font-size:60px;color:#d90000}.tywall .t3{font-size:46px;color:#000}.tywall .t4{font-size:56px;color:#c99a00}.tywall .t5{font-size:66px;color:#d90000}.tywall .t6{font-size:44px;color:#000}.tywall .t7{font-size:58px;color:#c99a00}.tywall .t8{font-size:40px;color:#8a8478;font-style:italic;font-weight:700}
+.ackl{display:grid;grid-template-columns:1fr 1fr;gap:6px 60px;margin-top:30px;border-top:3px solid #000;padding-top:16px}
+.ackl p{font-size:19px;margin:0;padding:8px 0;border-bottom:1px solid var(--line);color:#3f3f3f}.ackl b{color:#000;margin-right:8px}
+
+#stage.split .mohhead{opacity:0}
+.mega{font-size:158px}
+.gbig .num{font-size:128px}
+.ackl{margin-top:40px;gap:10px 60px}.ackl p{font-size:21px;padding:12px 0}
+.tywall{margin-top:14px}
 </style>
 </head>
 <body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-p" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.2"/><path d="M3.5 23c0-4.9 3.8-8.6 8.5-8.6s8.5 3.7 8.5 8.6z"/></symbol></svg>
 <div id="viewport"><div id="stage">
 
 <!-- COVER -->
@@ -325,77 +443,104 @@ body.static #hud,body.static #count,body.static #bar{display:none}
 <!-- STIGMA -->
 <section class="slide" data-title="Understanding TB stigma" data-chapter="Background">
   <p class="kicker">Background · What we mean by TB stigma</p>
-  <h2 data-m="h">Stigma takes four forms, and each one keeps people away from care</h2>
-  <div class="grid4" style="margin-top:24px;gap:20px">
-    <div class="card f"><span class="tag">Anticipated</span><h3 style="margin-top:14px">Fear of rejection</h3><p style="font-size:19px;margin:0">The expectation or fear of rejection, discrimination or exclusion by household or community members because of TB.</p></div>
-    <div class="card f"><span class="tag">Internalised</span><h3 style="margin-top:14px">Self-stigma</h3><p style="font-size:19px;margin:0">Shame, guilt, inferiority or self-blame felt by people with TB, including how they think others see them.</p></div>
-    <div class="card f"><span class="tag">Enacted</span><h3 style="margin-top:14px">Discrimination</h3><p style="font-size:19px;margin:0">Actual experiences of discrimination, rejection, exclusion or unfair treatment because of TB.</p></div>
-    <div class="card f"><span class="tag">Compound</span><h3 style="margin-top:14px">TB read as HIV</h3><p style="font-size:19px;margin:0">People with TB are also stigmatised because they are presumed to be living with HIV.</p></div>
+  <h2 data-m="h">Stigma works from the inside out, and each layer keeps people from care</h2>
+  <div class="rings">
+    <svg viewBox="0 0 520 520" class="ringsvg">
+      <circle cx="260" cy="260" r="250" fill="none" stroke="#6a4c93" stroke-width="3" stroke-dasharray="10 8"/>
+      <circle cx="260" cy="260" r="205" fill="#fde3e3"/>
+      <circle cx="260" cy="260" r="150" fill="#fff3b0"/>
+      <circle cx="260" cy="260" r="92" fill="#000"/>
+      <g transform="translate(229 198) scale(2.6)" fill="#fcdc04"><circle cx="12" cy="7" r="4"/><path d="M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8z"/></g>
+      <text x="260" y="140" text-anchor="middle" class="rl">ANTICIPATED</text>
+      <text x="260" y="84" text-anchor="middle" class="rl" fill="#b3001b">ENACTED</text>
+      <text x="260" y="32" text-anchor="middle" class="rl" fill="#6a4c93">COMPOUND · TB/HIV</text>
+      <text x="260" y="318" text-anchor="middle" class="rl" fill="#fcdc04" style="font-size:12px;letter-spacing:.1em">INTERNALISED</text>
+    </svg>
+    <div class="ringkey">
+      <div class="f"><i style="background:#000"></i><div><b>Internalised (self) stigma</b><span>Shame, guilt or self-blame felt by the person with TB.</span></div></div>
+      <div class="f"><i style="background:#f2c200"></i><div><b>Anticipated stigma</b><span>Fear of rejection or exclusion by household or community.</span></div></div>
+      <div class="f"><i style="background:#e05a5a"></i><div><b>Enacted stigma</b><span>Actual discrimination, rejection or unfair treatment.</span></div></div>
+      <div class="f"><i style="background:#fff;border:3px dashed #6a4c93"></i><div><b>Compound TB/HIV stigma</b><span>Stigmatised because TB is assumed to mean HIV.</span></div></div>
+    </div>
   </div>
-  <div class="grid2" style="margin-top:22px;gap:22px">
-    <div class="card f" style="border-top-color:#d90000"><h3>Why it matters</h3><p style="font-size:20px;margin:0">Because TB is linked with poverty, HIV and marginalised groups, people with TB face gossip, isolation, loss of work, broken relationships and poor treatment in health facilities. Fear of these reactions <b style="color:#141414">discourages disclosure, delays care-seeking and interrupts treatment.</b></p></div>
-    <div class="card f"><h3>What the evidence says</h3><p style="font-size:20px;margin:0">Studies link TB stigma to HIV misconceptions and cultural beliefs, to depression in drug-resistant TB, and to health-worker attitudes. Community engagement, psychosocial support and health education are promising, but evidence on scale-up is limited.</p></div>
-  </div>
-  <div class="foot"><span class="src">Definitions as used in the report and data collection tools (Definitions of key terms); background evidence from section 1.1.</span></div>
-  <div class="notes">These are the report's working definitions. The surveys measure each form separately: self-stigma for people with TB, secondary stigma for families, community stigma, and health-worker attitudes.</div>
+  <div class="chain f"><span>Gossip, isolation, lost work, broken relationships, poor treatment</span><em></em><span>Diagnosis hidden</span><em></em><span>Care delayed</span><em></em><span class="end">Treatment interrupted</span></div>
+  <div class="foot"><span class="src">Working definitions used in the report and tools; evidence from report section 1.1.</span></div>
+  <div class="notes">Studies link TB stigma to HIV misconceptions and cultural beliefs, to depression in drug-resistant TB, and to health-worker attitudes. Community engagement, psychosocial support and health education are promising, but evidence on scale-up is limited.</div>
 </section>
 
 <!-- FUNDING -->
-<section class="slide" data-title="A tighter funding environment" data-chapter="Background">
-  <p class="kicker">Background · Financing</p>
-  <h2 data-m="h">The burden is being tackled with less money, which makes it more important to target what works</h2>
-  <div class="grid3" style="margin-top:26px;gap:22px">
-    <div class="card stat f" style="border-top-color:#d90000"><div class="v num" style="color:#c8102e">−23%</div><div class="l">fall in net official development assistance in 2025, the largest annual contraction on record</div></div>
-    <div class="card stat f"><div class="v num">80%</div><div class="l">of all international TB financing comes from the Global Fund</div></div>
-    <div class="card stat f"><div class="v num">2 million+</div><div class="l">people with TB worldwide not diagnosed, treated or notified in 2024 (8.3 million found of 10.7 million)</div></div>
+<section class="slide" data-title="A tighter funding environment" data-chapter="Background" data-kind="split" style="padding:0">
+  <div class="fsplit">
+    <div class="fl">
+      <p class="kicker" style="color:#fcdc04">Background · Financing</p>
+      <div class="mega num">−23%</div>
+      <p class="fcap">Net official development assistance in 2025: the largest annual fall on record</p>
+      <svg viewBox="0 0 360 150" class="fall"><rect x="10" y="20" width="70" height="120" fill="#555"/><rect x="100" y="34" width="70" height="106" fill="#555"/><rect x="190" y="30" width="70" height="110" fill="#555"/><rect x="280" y="62" width="70" height="78" fill="#d90000"/></svg>
+    </div>
+    <div class="fr">
+      <h2 data-m="h" style="font-size:42px">Less money, so every shilling must reach where stigma bites</h2>
+      <div class="frow f"><div class="n num">80%</div><div>of all international TB financing comes from the Global Fund</div></div>
+      <div class="frow f"><div class="n num">2M+</div><div>people with TB missed worldwide in 2024: 8.3 million found of 10.7 million</div></div>
+      <div class="ledger f">
+        <div><h4 class="minus">Cut in 2025</h4><ul><li>Community activities</li><li>Contact investigation</li><li>Active case finding</li><li><b>TB stigma reduction</b></li></ul></div>
+        <div><h4 class="plus">Built in Uganda</h4><ul><li>Near-point-of-care TB testing (1 of 13 countries)</li><li>National budget line for community health workers</li><li>CHEW payroll moving to government</li><li>Co-financing 106% realised, 2024–2025</li></ul></div>
+      </div>
+      <p class="punch f">Better testing has limited effect if fear keeps people away.</p>
+    </div>
   </div>
-  <div class="grid2" style="margin-top:22px;gap:22px">
-    <div class="card f"><h3>What was cut</h3><p style="font-size:20px;margin:0">Countries reported fewer community activities, less contact investigation, interrupted active case finding and <b style="color:#141414">limited TB stigma reduction</b>. The Global Fund names stigma and discrimination as major barriers that deter people from seeking care.</p></div>
-    <div class="card f" style="border-top-color:#2e7d5b"><h3>What Uganda has built</h3><p style="font-size:20px;margin:0">One of 13 countries introducing near-point-of-care molecular TB tests; a national budget line for community health workers, with CHEW payroll moving to government; co-financing commitments 106% realised for 2024–2025. <b style="color:#141414">Better testing has limited effect if fear keeps people away.</b></p></div>
-  </div>
-  <div class="foot"><span class="src">Source: Global Fund Results Report 2026, as cited in section 1.1 of the draft report.</span></div>
-  <div class="notes">Treatment coverage in Global Fund-supported countries rose from 44% in 2010 to 79% in 2024 and TB deaths fell by 43% between 2002 and 2024, but the gap in finding people remains. Uganda's nationally financed community health channels are a vehicle for stigma reduction.</div>
+  <div class="notes">Source: Global Fund Results Report 2026, as cited in section 1.1 of the report. The Global Fund names stigma and discrimination as major barriers that deter people from seeking care.</div>
 </section>
 
 <!-- RATIONALE -->
 <section class="slide" data-title="Rationale for the assessment" data-chapter="Background">
   <p class="kicker">Rationale for the assessment</p>
-  <h2 data-m="h">Uganda lacked national evidence on TB stigma across all the people it affects</h2>
-  <div class="col" style="margin-top:16px;gap:12px;max-width:1420px">
-    <div class="card f" style="display:flex;gap:26px;align-items:flex-start;padding:16px 24px"><div class="big" style="font-size:50px;min-width:76px">01</div><div><h3>Evidence was limited and local</h3><p style="margin:0;font-size:19px">Most studies were facility-based or confined to single districts. A Kampala study found standard stigma questions need local adaptation before use.</p></div></div>
-    <div class="card f" style="display:flex;gap:26px;align-items:flex-start;padding:16px 24px"><div class="big" style="font-size:50px;min-width:76px">02</div><div><h3>The largest study saw only part of the picture</h3><p style="margin:0;font-size:19px">LQAS data from 77 districts (2021/22) found high community stigma, a median score of 24 out of 30, but did not cover people with TB, their families or health workers, nor the link between stigma and use of services.</p></div></div>
-    <div class="card f" style="display:flex;gap:26px;align-items:flex-start;padding:16px 24px"><div class="big" style="font-size:50px;min-width:76px">03</div><div><h3>Funding cuts demand priorities</h3><p style="margin:0;font-size:19px">With stigma reduction and community engagement among the activities hit in 2025, programmes need to know which groups, settings and stages of care to prioritise.</p></div></div>
+  <h2 data-m="h">Earlier evidence heard one voice. Uganda needed all four.</h2>
+  <div class="gaprow"><div class="gl"><b>Before</b><span>Largest study: LQAS 2021/22, 77 districts. High community stigma (median 24 of 30), but no link to use of services.</span></div>
+    <div class="who off f"><svg class="ic"><use href="#i-p"/></svg><span>People with TB</span><i>?</i></div><div class="who off f"><svg class="ic"><use href="#i-p"/></svg><span>Family members</span><i>?</i></div><div class="who on c f"><svg class="ic"><use href="#i-p"/></svg><span>Community</span></div><div class="who off f"><svg class="ic"><use href="#i-p"/></svg><span>Health workers</span><i>?</i></div></div>
+  <div class="gaprow now"><div class="gl"><b>This assessment</b><span>All four groups, interviewed in the same 112 TB units, linked to how people use TB services.</span></div>
+    <div class="who on p f"><svg class="ic"><use href="#i-p"/></svg><span>People with TB</span></div><div class="who on fm f"><svg class="ic"><use href="#i-p"/></svg><span>Family members</span></div><div class="who on c f"><svg class="ic"><use href="#i-p"/></svg><span>Community</span></div><div class="who on h f"><svg class="ic"><use href="#i-p"/></svg><span>Health workers</span></div></div>
+  <div class="why3">
+    <div class="f"><b>Local, not national.</b> Most studies were facility-based or single-district; a Kampala study showed stigma questions need local adaptation.</div>
+    <div class="f"><b>Cuts force choices.</b> With stigma work among the 2025 cuts, programmes must know which groups, settings and stages of care to prioritise.</div>
+    <div class="f"><b>The Ministry's ask.</b> National evidence on the level, drivers and consequences of TB stigma, and a costed plan to reduce it.</div>
   </div>
-  <div class="card gold f" style="margin-top:12px;padding:16px 24px"><p style="margin:0;font-size:21px;color:#141414">The Ministry of Health therefore required <b>nationally relevant evidence</b> on the level, drivers and consequences of TB stigma, and <b>a costed plan of actions</b> to reduce it, to guide the NTLP and its partners.</p></div>
-  <div class="foot"><span class="src">Section 1.2 of the draft report. A national survey in Ethiopia covering people with TB, families and the general population provides a regional comparison.</span></div>
-  <div class="notes">This is why the assessment interviewed all four groups in the same 112 TB units, and why it ends with a costed plan.</div>
+  <div class="foot"><span class="src">Report section 1.2. A national survey in Ethiopia covering people with TB, families and the general population provides a regional comparison.</span></div>
+  <div class="notes">This is why the assessment interviewed all four groups in the same TB units and ends with a costed plan.</div>
 </section>
 
 <!-- POLICY -->
 <section class="slide" data-title="Policy context" data-chapter="Background">
   <p class="kicker">Policy context</p>
-  <h2 data-m="h">Ending TB stigma is already a national and global commitment. This assessment supplies the evidence and the costs.</h2>
-  <div class="align">
-    <div class="card f"><div class="yr">MoH Strategic Plan 2020/21–2024/25</div><h3>Eliminate stigma</h3><p>Calls on the health sector to scale up interventions aimed at eliminating stigma and discrimination.</p></div>
-    <div class="card f"><div class="yr">NTLP Strategic Plan 2025/26–2029/30</div><h3>Next five-year plan</h3><p>Under development with WHO and partners: the costed stigma actions can be built in from the start.</p></div>
-    <div class="card f"><div class="yr">UN High-Level Meeting on TB, 2023</div><h3>Eliminate all forms</h3><p>Member States committed to eliminate TB-related stigma, discrimination and human rights barriers, and to a health and social benefits package for 100% of people with TB by 2027.</p></div>
-    <div class="card f"><div class="yr">Global Fund · Stop TB Partnership</div><h3>Remove barriers</h3><p>Stigma reduction is part of removing human rights and gender barriers to TB services; the Stop TB Partnership tool used here is the recognised standard.</p></div>
+  <h2 data-m="h">Ending TB stigma is already a commitment. This assessment adds the evidence and the price tag.</h2>
+  <div class="tline">
+    <div class="axis"></div>
+    <div class="ev up f" style="left:0%"><span class="yr">2019</span><b>Stop TB Partnership</b><span>TB Stigma Assessment tool launched: the method used here</span></div>
+    <div class="ev dn f" style="left:17%"><span class="yr">2020/21</span><b>MoH Strategic Plan</b><span>"Scale up interventions aimed at eliminating stigma and discrimination"</span></div>
+    <div class="ev up f" style="left:36%"><span class="yr">2023</span><b>UN High-Level Meeting</b><span>Eliminate all forms of TB stigma and discrimination; social benefits for 100% of people with TB by 2027</span></div>
+    <div class="ev dn f" style="left:55%"><span class="yr">2025</span><b>NTLP Strategic Plan 2025/26–2029/30</b><span>Development begins with WHO and partners</span></div>
+    <div class="ev up hot f" style="left:73%"><span class="yr">Dec 2026</span><b>This assessment</b><span>First national TB stigma baseline and costed plan</span></div>
+    <div class="ev dn f" style="left:88%"><span class="yr">2027</span><b>UNHLM target year</b><span>Progress to be reported</span></div>
   </div>
-  <div class="card gold f" style="margin-top:22px"><p style="margin:0;color:#141414;font-size:22px"><b>Before this assessment</b>, Uganda had no national TB stigma baseline and no costed stigma elimination plan. Both are delivered here.</p></div>
-  <div class="foot"><span class="src">Sources: MoH Strategic Plan 2020/21–2024/25; WHO (2025) on the NTLP strategic plan 2025/26–2029/30; UNGA political declaration on TB (2023); Stop TB Partnership CRG country profile, Uganda.</span></div>
-  <div class="notes">Link the study to the Ministry's own commitments. The new NTLP strategic plan is the natural home for the costed action plan.</div>
+  <div class="foot"><span class="src">Sources: Stop TB Partnership; MoH Strategic Plan 2020/21–2024/25; UNGA political declaration on TB (2023); WHO Uganda (2025).</span></div>
+  <div class="notes">Before this assessment, Uganda had no national TB stigma baseline and no costed stigma elimination plan. The new NTLP strategic plan is the natural home for the costed actions.</div>
 </section>
 
-<!-- 4 OBJECTIVES -->
+<!-- OBJECTIVES -->
 <section class="slide" data-title="Objectives" data-chapter="Background">
   <p class="kicker">What the Ministry asked</p>
-  <h2 data-m="h">Three questions</h2>
-  <div class="grid3" style="margin-top:40px">
-    <div class="card f" style="min-height:420px"><div class="big" style="font-size:96px">1</div><h3 style="margin-top:18px">How much does stigma hold back TB care?</h3><p>Extent to which stigma and discrimination influence access to and use of TB services, among people with TB, families, communities and health workers.</p></div>
-    <div class="card f" style="min-height:420px"><div class="big" style="font-size:96px">2</div><h3 style="margin-top:18px">What helps, and what could?</h3><p>Opportunities, interventions and coping mechanisms in the health system and in communities.</p></div>
-    <div class="card f" style="min-height:420px"><div class="big" style="font-size:96px">3</div><h3 style="margin-top:18px">What will it cost to act?</h3><p>A costed five-year action plan (2027–2031) to remove stigma and discrimination barriers in Uganda's TB response.</p></div>
+  <h2 data-m="h">Three questions, one road from evidence to action</h2>
+  <div class="road">
+    <svg class="roadsvg" viewBox="0 0 1420 220" preserveAspectRatio="none"><path d="M0 150 C 240 150, 300 70, 473 70 S 720 150, 946 150 S 1200 70, 1420 70" fill="none" stroke="#000" stroke-width="14"/><path d="M0 150 C 240 150, 300 70, 473 70 S 720 150, 946 150 S 1200 70, 1420 70" fill="none" stroke="#fcdc04" stroke-width="5" stroke-dasharray="26 18"/></svg>
+    <div class="stn f" style="left:120px;top:96px"><div class="badge">1</div><b>Measure</b></div>
+    <div class="stn f" style="left:600px;top:16px"><div class="badge r">2</div><b>Understand</b></div>
+    <div class="stn f" style="left:1080px;top:96px"><div class="badge k">3</div><b>Act</b></div>
   </div>
-  <div class="notes">Findings are presented in this order: extent (quantitative), opportunities (qualitative), and the costed action plan.</div>
+  <div class="roadtx">
+    <div class="f"><h3>How much does stigma hold back TB care?</h3><p>The extent to which stigma and discrimination shape access to and use of TB services, for people with TB, families, communities and health workers.</p></div>
+    <div class="f"><h3>What helps, and what could?</h3><p>Opportunities, interventions and coping mechanisms already working in health facilities and communities.</p></div>
+    <div class="f"><h3>What will it cost to act?</h3><p>A costed five-year plan, 2027–2031, to remove stigma and discrimination barriers in Uganda's TB response.</p></div>
+  </div>
+  <div class="notes">Findings follow this road: extent (surveys), opportunities (qualitative interviews), then the costed action plan.</div>
 </section>
 
 <!-- DIV 02 -->
@@ -416,25 +561,28 @@ body.static #hud,body.static #count,body.static #bar{display:none}
   <div class="notes">Linking the four surveys through the TB unit lets us compare community stigma and health-worker attitudes with the experience of people with TB in the same catchment area.</div>
 </section>
 
-<!-- 2 AT A GLANCE -->
+<!-- GLANCE -->
 <section class="slide" data-title="The assessment at a glance" data-chapter="Methodology" data-render="glance">
   <p class="kicker">At a glance</p>
-  <h2 data-m="h">Four surveys, three qualitative methods, one costed plan.</h2>
-  <div class="grid4" style="margin-top:40px">
-    <div class="card stat f"><div class="v num" data-count="pwtb">0</div><div class="l">people with TB</div><div class="s">Appendix I · self-stigma, care cascade</div></div>
-    <div class="card stat f"><div class="v num" data-count="fam">0</div><div class="l">family members</div><div class="s">Appendix II · secondary stigma</div></div>
-    <div class="card stat f"><div class="v num" data-count="com">0</div><div class="l">community residents</div><div class="s">Appendix III · community norms</div></div>
-    <div class="card stat f"><div class="v num" data-count="hw">0</div><div class="l">health care workers</div><div class="s">Appendix IV · attitudes and practice</div></div>
+  <h2 data-m="h">The largest picture of TB stigma Uganda has had</h2>
+  <div class="glance">
+    <div class="gbig"><div class="num" data-v="total" data-f="n"></div><span>completed interviews</span></div>
+    <div class="gbars">
+      <div class="gb f" id="gbSurvey"></div>
+      <div class="glab">Survey respondents by group</div>
+      <div class="gb f" id="gbRec"></div>
+      <div class="glab">534 recorded interviews and discussions · about 110 hours of audio in 12+ languages</div>
+    </div>
   </div>
-  <div class="grid4" style="margin-top:24px">
-    <div class="card stat f"><div class="v num">534</div><div class="l">recorded interviews and discussions</div><div class="s">217 FGDs · 121 IDIs · 93 KIIs · 103 costing</div></div>
-    <div class="card stat f"><div class="v num">110<span style="font-size:32px"> h</span></div><div class="l">of audio in 12+ languages</div><div class="s">English, Luganda, Ngakarimojong, Lango, Acholi, Runyankore…</div></div>
-    <div class="card stat f"><div class="v num">77</div><div class="l">districts and cities</div><div class="s">in all 15 MoH regions</div></div>
-    <div class="card stat f"><div class="v num">10</div><div class="l">days of survey fieldwork</div><div class="s">8–17 December 2026</div></div>
+  <div class="gfacts">
+    <div class="f"><b class="num">112</b><span>TB units</span></div>
+    <div class="f"><b class="num">77</b><span>districts and cities</span></div>
+    <div class="f"><b class="num">15</b><span>MoH regions</span></div>
+    <div class="f"><b class="num">10</b><span>days of survey fieldwork, 8–17 Dec 2026</span></div>
   </div>
-  <div class="card f" style="margin-top:20px;padding:14px 22px;border-top-color:#d90000"><p style="margin:0;font-size:18px;color:#262626"><b>Ethics and governance:</b> approved by the Kawempe National Referral Hospital Research and Ethics Committee, registered with UNCST, administrative clearance from the Ministry of Health. Written or witnessed thumbprint consent; coded IDs; consent forms stored separately.</p></div>
+  <div class="ethic f"><b>Ethics and governance</b> Kawempe National Referral Hospital REC approval · UNCST registration · MoH administrative clearance · written or thumbprint consent · coded IDs, consent forms stored separately</div>
   <div class="foot"><span class="src">Completed interviews only, KoboToolbox data to 17 Dec 2026 19:40. Recordings: audio register, 20 Dec 2026 13:17.</span></div>
-  <div class="notes">All survey figures count completed interviews only. Refused, ineligible and not-reached records are excluded. KoboToolbox stopped accepting uploads on 17 December when the account reached its submission limit; some finalised forms are still on phones and will be added when uploads reopen on 1 January 2027.</div>
+  <div class="notes">All survey figures count completed interviews only. Refused, ineligible and not-reached records are excluded. Some finalised forms are still on phones and will be added when uploads reopen on 1 January 2027.</div>
 </section>
 
 <!-- 6 FIELDWORK -->
@@ -592,27 +740,44 @@ body.static #hud,body.static #count,body.static #bar{display:none}
   <div class="notes">This matters for targeting: a universal approach is justified, with extra support for people who lose income.</div>
 </section>
 
-<!-- 19 QUAL -->
+<!-- QUAL -->
 <section class="slide" data-title="What people told us" data-chapter="Key findings">
   <p class="kicker">Objective 2 · Qualitative findings</p>
-  <h2 data-m="h">Four levels, one pattern from Kaabong to Kabale</h2>
-  <div class="grid4" style="margin-top:30px">
-    <div class="card f"><span class="tag">Interpersonal</span><h3 style="margin-top:14px">The household that pulls away</h3><p style="font-size:21px">Own cup and plate, separate sleeping, withdrawal of care. Fear of disclosure, self-stigma and depression.</p><p style="font-size:19px;color:var(--teal)">Coping: selective disclosure, faith, peer support.</p></div>
-    <div class="card f"><span class="tag">Community</span><h3 style="margin-top:14px">Misconceptions and gossip</h3><p style="font-size:21px">TB read as HIV, heredity, witchcraft or poverty. Visible treatment invites gossip and exclusion.</p><p style="font-size:19px;color:var(--teal)">Welcomed back once treatment is complete.</p></div>
-    <div class="card f"><span class="tag">Facility</span><h3 style="margin-top:14px">How services are delivered</h3><p style="font-size:21px">Being shouted at, sent to buy a mask, discussed in public. Visible TB corners versus integrated care.</p><p style="font-size:19px;color:var(--teal)">Community-based DOT protects privacy.</p></div>
-    <div class="card f"><span class="tag">Structural</span><h3 style="margin-top:14px">Poverty and a thin response</h3><p style="font-size:21px">Food, transport and late presentation. Staffing, funding, diagnostics and supplies fall short.</p><p style="font-size:19px;color:var(--teal)">Nutrition and transport support keep people in care.</p></div>
+  <h2 data-m="h">From the household outward: one pattern from Kaabong to Kabale</h2>
+  <div class="sem">
+    <svg viewBox="0 0 560 560" class="semsvg">
+      <circle cx="280" cy="280" r="270" fill="#efebe3"/><circle cx="280" cy="280" r="205" fill="#fde9c4"/><circle cx="280" cy="280" r="140" fill="#f7c9c9"/><circle cx="280" cy="280" r="75" fill="#000"/>
+      <text x="280" y="38" class="sl">STRUCTURAL</text><text x="280" y="104" class="sl">HEALTH FACILITY</text><text x="280" y="168" class="sl">COMMUNITY</text><text x="280" y="276" class="sl" fill="#fcdc04">HOUSE-</text><text x="280" y="298" class="sl" fill="#fcdc04">HOLD</text>
+    </svg>
+    <div class="semkey">
+      <div class="f"><i style="background:#000"></i><div><b>The household that pulls away</b><span>Own cup and plate, separate sleeping, withdrawal of care; fear of disclosure, self-stigma, depression.</span><em>Coping: selective disclosure, faith, peer support</em></div></div>
+      <div class="f"><i style="background:#e8a0a0"></i><div><b>Misconceptions and gossip</b><span>TB read as HIV, heredity, witchcraft or poverty; visible treatment invites gossip and exclusion.</span><em>Welcomed back once treatment is complete</em></div></div>
+      <div class="f"><i style="background:#f5c878"></i><div><b>How services are delivered</b><span>Being shouted at, sent to buy a mask, discussed in public; visible TB corners.</span><em>Community-based DOT protects privacy</em></div></div>
+      <div class="f"><i style="background:#cfc8b8"></i><div><b>Poverty and a thin response</b><span>Food and transport costs, late presentation; staff, funds, diagnostics and supplies fall short.</span><em>Nutrition and transport support keep people in care</em></div></div>
+    </div>
   </div>
   <div class="foot"><span class="src">Key informant interviews, in-depth interviews and focus group discussions in all 15 MoH regions.</span></div>
   <div class="notes">Regional colour: Karamoja and West Nile reported the harshest exclusion; Teso and Bukedi stressed transport costs; Kigezi focus groups described traditional healers misdiagnosing TB as spirits; Busoga patients described abuse by neighbours and landlords; Central informants focused on facility conduct.</div>
 </section>
 
-<!-- 23 LIMITS -->
+<!-- LIMITS -->
 <section class="slide" data-title="Reading the numbers" data-chapter="Key findings">
   <p class="kicker">Reading the numbers</p>
-  <h2 data-m="h">Strengths and limits</h2>
-  <div class="grid2" style="margin-top:26px">
-    <div class="card f" style="padding:34px 36px;min-height:470px"><h3 class="ht" style="font-size:32px">Strengths</h3><ul style="margin:0;padding-left:24px;font-size:26px;line-height:1.7"><li>Four linked surveys in the same 112 TB units</li><li>Validated Stop TB Partnership scales (alpha 0.77–0.90)</li><li>Clustered confidence intervals; multiple-testing correction</li><li>Qualitative evidence in local languages from every region</li></ul></div>
-    <div class="card f" style="padding:34px 36px;min-height:470px"><h3 class="hr" style="font-size:32px">Limits</h3><ul style="margin:0;padding-left:24px;font-size:26px;line-height:1.7"><li>Results provisional: some completed forms await upload after 1 January 2027</li><li>Percentages unweighted; survey weights applied in the final report</li><li>Self-reported, cross-sectional data</li><li>People never diagnosed are not in the sample</li></ul></div>
+  <h2 data-m="h">How far you can trust these results</h2>
+  <div class="scale">
+    <svg viewBox="0 0 1420 120" class="scsvg"><polygon points="700,110 680,118 720,118" fill="#000"/><rect x="696" y="20" width="8" height="92" fill="#000"/><g class="beam"><rect x="160" y="16" width="1080" height="8" rx="4" fill="#000"/><circle cx="700" cy="20" r="12" fill="#fcdc04" stroke="#000" stroke-width="4"/></g></svg>
+    <div class="pans">
+      <div class="pan pro"><h3>Strengths</h3>
+        <p class="f">Four linked surveys in the same 112 TB units</p>
+        <p class="f">Validated Stop TB Partnership scales (alpha 0.77–0.90)</p>
+        <p class="f">Clustered confidence intervals; multiple-testing correction</p>
+        <p class="f">Qualitative evidence in local languages from every region</p></div>
+      <div class="pan con"><h3>Limits</h3>
+        <p class="f">Provisional: some completed forms await upload after 1 January 2027</p>
+        <p class="f">Unweighted percentages; survey weights in the final report</p>
+        <p class="f">Self-reported, cross-sectional data</p>
+        <p class="f">People never diagnosed are not in the sample</p></div>
+    </div>
   </div>
   <div class="notes">The final report will apply survey weights and include forms uploaded after the KoboToolbox limit resets.</div>
 </section>
@@ -638,17 +803,26 @@ body.static #hud,body.static #count,body.static #bar{display:none}
   <div class="notes">87% of the cost is community work: training community health workers, VHTs and peer educators, and community outreach at parish and village level. 2029 peaks because all interventions run in that year and the mid-term review falls then.</div>
 </section>
 
-<!-- 21 RECOMMENDATIONS -->
-<section class="slide" data-title="Recommendations" data-chapter="Way forward">
+<!-- RECS -->
+<section class="slide" data-title="Recommendations" data-chapter="Way forward" data-render="wheel">
   <p class="kicker">For discussion and adoption</p>
-  <h2 data-m="h">Six moves for the next five years</h2>
-  <div class="grid3" style="margin-top:30px;gap:26px">
-    <div class="card f" style="min-height:250px"><h3 style="font-size:28px"><span class="hl">1</span> · Communities first</h3><p style="font-size:22px;margin:0;line-height:1.45">Train VHTs, CHEWs and TB survivors as peer educators; parish dialogues led by religious and cultural leaders.</p></div>
-    <div class="card f" style="min-height:250px"><h3 style="font-size:28px"><span class="hl">2</span> · Bust the two myths</h3><p style="font-size:22px;margin:0;line-height:1.45">Plates and cups do not spread TB; TB does not mean HIV. Radio, IEC and school messages, tested with communities.</p></div>
-    <div class="card f" style="min-height:250px"><h3 style="font-size:28px"><span class="hl">3</span> · Stigma-free facilities</h3><p style="font-size:22px;margin:0;line-height:1.45">Private counselling space, respectful triage, confidentiality and complaint channels; stigma and IPC refresher training for every TB unit.</p></div>
-    <div class="card f" style="min-height:250px"><h3 style="font-size:28px"><span class="hl">4</span> · Protect families</h3><p style="font-size:22px;margin:0;line-height:1.45">Household counselling at diagnosis; explain what precautions are needed and when they end.</p></div>
-    <div class="card f" style="min-height:250px"><h3 style="font-size:28px"><span class="hl">5</span> · Cushion the cost</h3><p style="font-size:22px;margin:0;line-height:1.45">Link people with TB to social protection, nutrition and transport support; job protection with employers.</p></div>
-    <div class="card f" style="min-height:250px"><h3 style="font-size:28px"><span class="hl">6</span> · Measure and report</h3><p style="font-size:22px;margin:0;line-height:1.45">Adopt the radar indicators in routine monitoring; repeat this assessment at mid-term (2029) and end-term (2031).</p></div>
+  <h2 data-m="h">Six moves, one goal</h2>
+  <div class="wheel">
+    <div class="wl">
+      <div class="wi f"><b>1 · Communities first</b><span>Train VHTs, CHEWs and TB survivors as peer educators; parish dialogues led by religious and cultural leaders.</span></div>
+      <div class="wi f"><b>2 · Bust the two myths</b><span>Plates and cups do not spread TB; TB does not mean HIV. Radio, IEC and school messages, tested with communities.</span></div>
+      <div class="wi f"><b>3 · Stigma-free facilities</b><span>Private counselling space, respectful triage, confidentiality and complaints; stigma and IPC refresher training.</span></div>
+    </div>
+    <svg viewBox="-200 -200 400 400" class="wsvg">
+      <g id="wseg"></g>
+      <circle r="88" fill="#fff"/>
+      <text y="-12" class="wc1">END TB</text><text y="20" class="wc1">STIGMA</text><text y="48" class="wc2">2027–2031</text>
+    </svg>
+    <div class="wr">
+      <div class="wi f"><b>4 · Protect families</b><span>Household counselling at diagnosis; explain what precautions are needed and when they end.</span></div>
+      <div class="wi f"><b>5 · Cushion the cost</b><span>Link people with TB to social protection, nutrition and transport support; job protection with employers.</span></div>
+      <div class="wi f"><b>6 · Measure and report</b><span>Radar indicators in routine monitoring; repeat this assessment at mid-term (2029) and end-term (2031).</span></div>
+    </div>
   </div>
   <div class="notes">These map onto the costed plan's line items. Owners and timelines to be agreed during validation.</div>
 </section>
@@ -682,32 +856,37 @@ body.static #hud,body.static #count,body.static #bar{display:none}
   <div class="notes">Dates after the meeting are proposals for the Ministry to confirm.</div>
 </section>
 
-<!-- 22 DECISIONS -->
+<!-- DECISIONS -->
 <section class="slide" data-title="Decisions requested" data-chapter="Way forward">
   <p class="kicker">Asks of the Ministry</p>
-  <h2 data-m="h">What we ask the meeting to decide</h2>
-  <div class="col" style="margin-top:24px;gap:16px;max-width:1300px">
-    <div class="card f" style="display:flex;gap:24px;align-items:center"><div class="big" style="font-size:60px">01</div><p style="margin:0;color:var(--fg)">Validate the findings and adopt the costed Action Plan to End TB Stigma and Discrimination, 2027–2031.</p></div>
-    <div class="card f" style="display:flex;gap:24px;align-items:center"><div class="big" style="font-size:60px">02</div><p style="margin:0;color:var(--fg)">Integrate the plan into the National TB Strategic Plan and the next Global Fund funding request, with a domestic co-financing line.</p></div>
-    <div class="card f" style="display:flex;gap:24px;align-items:center"><div class="big" style="font-size:60px">03</div><p style="margin:0;color:var(--fg)">Adopt the five radar indicators, with this study's values as baselines, in DHIS2 and programme reviews.</p></div>
-    <div class="card f" style="display:flex;gap:24px;align-items:center"><div class="big" style="font-size:60px">04</div><p style="margin:0;color:var(--fg)">Name a focal point for TB stigma in NTLP and in each region to lead implementation and report progress.</p></div>
+  <h2 data-m="h">For decision today</h2>
+  <div class="resol">
+    <div class="rhead"><span>Ministry of Health · National TB and Leprosy Programme</span><span>Dissemination meeting, 22 December 2026</span></div>
+    <div class="rrow rh2"><span>No.</span><span>Proposed resolution</span><span>Agree</span><span>Amend</span></div>
+    <div class="rrow f"><span class="no">01</span><span>Validate the findings and adopt the costed Action Plan to End TB Stigma and Discrimination, 2027–2031.</span><span class="bx"></span><span class="bx"></span></div>
+    <div class="rrow f"><span class="no">02</span><span>Integrate the plan into the NTLP Strategic Plan and the next Global Fund funding request, with a domestic co-financing line.</span><span class="bx"></span><span class="bx"></span></div>
+    <div class="rrow f"><span class="no">03</span><span>Adopt the five radar indicators, with this study's values as baselines, in DHIS2 and programme reviews.</span><span class="bx"></span><span class="bx"></span></div>
+    <div class="rrow f"><span class="no">04</span><span>Name a TB stigma focal point in NTLP and in each region to lead implementation and report progress.</span><span class="bx"></span><span class="bx"></span></div>
+    <div class="rsign"><span>Chair</span><span>Date</span></div>
   </div>
-  <div class="notes">Suggested decisions; adjust after discussion with NTLP leadership.</div>
+  <div class="notes">Walk through each resolution and record agreement or amendments in the room. Suggested decisions; adjust after discussion with NTLP leadership.</div>
 </section>
 
 <!-- ACK -->
 <section class="slide" data-title="Acknowledgements" data-chapter="Close">
   <p class="kicker">Acknowledgements</p>
-  <h2 data-m="h">With thanks</h2>
-  <div class="ack">
-    <div class="card f"><h3>Participants</h3><p>People with TB and their families, community members and health workers who gave their time and trusted us with their experiences.</p></div>
-    <div class="card f"><h3>Ministry of Health</h3><p>The National TB and Leprosy Programme for leadership, administrative clearance and guidance.</p></div>
-    <div class="card f"><h3>Districts and facilities</h3><p>District Health Officers, District TB and Leprosy Supervisors, facility in-charges and TB focal persons in 77 districts and cities.</p></div>
-    <div class="card f"><h3>Field teams</h3><p>Over 100 research assistants and supervisors who collected the data in 12+ languages.</p></div>
-    <div class="card f"><h3>Ethics and oversight</h3><p>Kawempe National Referral Hospital Research and Ethics Committee and the Uganda National Council for Science and Technology.</p></div>
-    <div class="card f"><h3>Technical support and funding</h3><p>Abnest Consultancy Uganda. Procured by the Ministry of Health under the Global Fund grant (Ref. MOH-GF/CONS/2025-26/00103).</p></div>
+  <div class="tywall">
+    <span class="t1 f">Webale nyo</span><span class="t2 f">Apwoyo matek</span><span class="t3 f">Eyalama noi</span><span class="t4 f">Webale munonga</span><span class="t5 f">Alakara</span><span class="t6 f">Awa'difo</span><span class="t7 f">Afoyo</span><span class="t8 f">Thank you</span>
   </div>
-  <div class="notes">Acknowledge partners present in the room by name.</div>
+  <div class="ackl">
+    <p class="f"><b>Participants</b> People with TB, their families, community members and health workers who trusted us with their experiences</p>
+    <p class="f"><b>Ministry of Health</b> The National TB and Leprosy Programme, for leadership, clearance and guidance</p>
+    <p class="f"><b>Districts and facilities</b> DHOs, District TB and Leprosy Supervisors, in-charges and TB focal persons in 77 districts and cities</p>
+    <p class="f"><b>Field teams</b> Over 100 research assistants and supervisors working in 12+ languages</p>
+    <p class="f"><b>Ethics and oversight</b> Kawempe National Referral Hospital REC and UNCST</p>
+    <p class="f"><b>Technical support and funding</b> Abnest Consultancy Uganda; procured by the Ministry of Health under the Global Fund grant (Ref. MOH-GF/CONS/2025-26/00103)</p>
+  </div>
+  <div class="notes">"Thank you" in Luganda, Acholi and Lango, Ateso, Runyankore, Ngakarimojong, Lugbara and Alur, among the languages the interviews were held in. Acknowledge partners present by name.</div>
 </section>
 
 <!-- THANKS -->
@@ -922,6 +1101,7 @@ function update() {
   st.classList.toggle('cover', sl.dataset.kind === 'cover');
   st.classList.toggle('divider', sl.dataset.kind === 'divider');
   st.classList.toggle('mapon', sl.dataset.render === 'map');
+  st.classList.toggle('split', sl.dataset.kind === 'split');
   const pg = $('#mfpg'), ch = $('#mfch');
   if (pg) pg.textContent = cur + 1;
   if (ch) ch.textContent = sl.dataset.chapter || '';
@@ -1022,6 +1202,20 @@ const R = {
   title2(s) { R.title(s, '#endmap'); },
   glance(s) {
     $$('[data-count]', s).forEach(el => countUp(el, N.n[el.dataset.count]));
+    const bar = (id, parts) => { const el = $(id, s); if (!el) return; const tot = parts.reduce((a, p) => a + p[1], 0);
+      el.innerHTML = parts.map(([l, v, c]) => `<div style="flex:${v} 1 0;background:${c}" title="${l}: ${v.toLocaleString('en-GB')}"><b>${v.toLocaleString('en-GB')}</b><span>${l}</span></div>`).join(''); };
+    bar('#gbSurvey', [['people with TB', N.n.pwtb, GCOL.pwtb], ['family members', N.n.fam, GCOL.fam], ['community residents', N.n.com, GCOL.com], ['health workers', N.n.hw, GCOL.hw]]);
+    bar('#gbRec', [['FGDs', 217, '#000'], ['IDIs', 121, '#d90000'], ['KIIs', 93, '#c99a00'], ['costing', 103, '#8a8478']]);
+  },
+  wheel(s) {
+    const g = d3.select('#wseg'); g.selectAll('*').remove();
+    const cols = ['#000', '#d90000', '#c99a00', '#000', '#d90000', '#c99a00'], order = [2, 1, 0, 3, 4, 5];
+    const arc = d3.arc().innerRadius(96).outerRadius(190).padAngle(.03).cornerRadius(6);
+    const pie = d3.pie().value(1).sort(null).startAngle(-Math.PI).endAngle(Math.PI)(d3.range(6));
+    pie.forEach((d, k) => { const i = order[k];
+      const p = g.append('path').attr('d', arc(d)).attr('fill', cols[i]);
+      const c = arc.centroid(d); g.append('text').attr('x', c[0]).attr('y', c[1] + 14).attr('text-anchor', 'middle').attr('font-size', 44).attr('font-weight', 900).attr('fill', cols[i] === '#c99a00' ? '#000' : (cols[i] === '#000' ? '#fcdc04' : '#fff')).text(i + 1);
+      if (!RM && !STATIC) p.attr('opacity', 0).transition().delay(80 + k * 70).duration(300).attr('opacity', 1); });
   },
   methods(s) {
     const svg = d3.select('#methodsvg'); svg.selectAll('*').remove();
