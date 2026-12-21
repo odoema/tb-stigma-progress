@@ -122,13 +122,13 @@ function go(n, st = 0, instant = false) {
       const others = $$(':scope > *:not([data-m]):not(.bgfx)', to).filter(e => !e.querySelector('[data-m]') && !e.classList.contains('f') && !e.querySelector('.f'));
       others.forEach((e, i) => e.animate([{opacity: 0, transform: 'translateY(24px)'}, {opacity: 1, transform: 'none'}], {duration: 420, delay: 60 + Math.min(i, 5) * 45, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards'}));
     }
-    cur = n; step = frags(to).length;
-    render(to);
+    cur = n; render(to); step = frags(to).length;
   }
   update();
 }
 function next() {
   const fs = frags(slides[cur]);
+  while (step < fs.length && fs[step].classList.contains('in')) step++;   // skip parts already showing (charts add theirs after entry)
   if (step < fs.length) { fs[step].classList.add('in'); step++; update(); }
   else go(cur + 1);
 }
