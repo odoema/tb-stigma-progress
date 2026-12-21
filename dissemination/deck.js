@@ -96,7 +96,7 @@ function closeWhere() { const o = $('#wdet'); if (o) o.remove(); }
 /* ---------- navigation with morph ---------- */
 function frags(s) { return $$('.f', s); }
 function go(n, st = 0, instant = false) {
-  closeWhere();
+  closeWhere(); if (window.__pop) window.__pop.close();
   n = Math.max(0, Math.min(slides.length - 1, n));
   const from = slides[cur], to = slides[n];
   if (n !== cur) {
@@ -506,7 +506,7 @@ Promise.all([load('data/deck_data.json'), load('data/uganda.topo.json')]).then((
   cur = start === 0 ? 1 : 0; go(start, 0, true);
   if (STATIC) { document.body.classList.add('static'); fit(); }
   window.deckGo = (i) => go(i, 0, true);
-  window.__deck = {go: (i) => go(i), cur: () => cur};
+  window.__deck = {go: (i) => go(i), cur: () => cur, ov, slides, R, STATIC, RM, countUp};
   window.deckReady = true;
 });
 
