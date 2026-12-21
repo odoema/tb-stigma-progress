@@ -249,7 +249,7 @@ const R = {
     const bar = (id, parts) => { const el = $(id, s); if (!el) return; const tot = parts.reduce((a, p) => a + p[1], 0);
       el.innerHTML = parts.map(([l, v, c]) => `<div style="flex:${v} 1 0;background:${c}" title="${l}: ${v.toLocaleString('en-GB')}"><b>${v.toLocaleString('en-GB')}</b><span>${l}</span></div>`).join(''); };
     bar('#gbSurvey', [['people with TB', N.n.pwtb, GCOL.pwtb], ['family members', N.n.fam, GCOL.fam], ['community residents', N.n.com, GCOL.com], ['health workers', N.n.hw, GCOL.hw]]);
-    bar('#gbRec', [['FGDs', 217, '#000'], ['IDIs', 121, '#d90000'], ['KIIs', 93, '#c99a00'], ['costing', 103, '#8a8478']]);
+    bar('#gbRec', [['FGDs', 234, '#000'], ['IDIs', 130, '#d90000'], ['KIIs', 97, '#c99a00'], ['costing', 123, '#8a8478']]);
   },
   wheel(s) {
     const g = d3.select('#wseg'); g.selectAll('*').remove();
