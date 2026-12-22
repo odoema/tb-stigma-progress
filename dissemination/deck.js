@@ -33,7 +33,7 @@ function bind(root) {
 
 
 /* ---------- "where stigma happens": details for one card ---------- */
-const BYLAB = {sub: 'Region', gender: 'Sex', age_t: 'Age', res: 'Residence', level: 'Facility level', hiv: 'HIV status', tsince: 'Time since diagnosis'};
+const BYLAB = {sub: 'Region', gender: 'Sex', age_t: 'Age', res: 'Residence', level: 'Facility level', hiv: 'HIV status', tsince: 'Time since treatment outcome'};
 function whereDetail(p, d, st, pl) {
   const X = D.national.places_drill, c = X.pwtb[d[0]][p[0]], F = X.fam && X.fam[d[0]] && X.fam[d[0]][p[0]];
   const pc = o => o.n ? o.k / o.n * 100 : null, r0 = v => Math.round(v) + '%';
@@ -455,8 +455,8 @@ const R = {
     const box = $('#whocards'); box.innerHTML = '';
         const cards = [
       ['People with TB who lost income because of TB', `OR ${D.national.or_lost[0].toFixed(1)}`, 'odds of a self-stigma score above 2', `95% CI ${D.national.or_lost[1].toFixed(2)}–${D.national.or_lost[2].toFixed(2)}, compared with those who kept their income`],
-      ['Felt stigma, people with TB', `${Math.round(D.national.felt_lost?.yes ?? 65)}% vs ${Math.round(D.national.felt_lost?.no ?? 45)}%`, 'lost income vs not', 'p < 0.001, unadjusted'],
-      ['Community residents who know someone with TB', `${Math.round(D.national.seen_known?.two ?? 61)}% vs ${Math.round(D.national.seen_known?.none ?? 14)}%`, 'have seen stigma: know two or more vs none', 'exposure reveals stigma, p < 0.001']];
+      ['Felt stigma, people with TB', `${Math.round(D.national.felt_lost?.yes ?? 65)}% vs ${Math.round(D.national.felt_lost?.no ?? 45)}%`, 'lost income vs not', 'Unadjusted comparison'],
+      ['Community residents who know someone with TB', `${Math.round(D.national.seen_known?.two ?? 61)}% vs ${Math.round(D.national.seen_known?.none ?? 14)}%`, 'have seen stigma: know two or more vs none', 'Unadjusted comparison']];
     cards.forEach(([h, big, sub, note]) => {
       const d = document.createElement('div'); d.className = 'card f in';
       d.innerHTML = `<div style="font-size:18px;color:#4a4a4a">${h}</div><div style="font-size:58px;font-weight:900;color:#B3001B;margin:14px 0 6px;letter-spacing:-.02em">${big}</div><div style="font-size:19px;color:#262626">${sub}</div><div style="font-size:15px;color:#6e6e6e;margin-top:10px">${note}</div>`;
@@ -494,7 +494,7 @@ function render(s) {
 }
 
 /* ---------- boot ---------- */
-async function load(u) { if (window.__DATA && window.__DATA[u]) return window.__DATA[u]; const r = await fetch(u+'?v=20261222u'); return r.json(); }
+async function load(u) { if (window.__DATA && window.__DATA[u]) return window.__DATA[u]; const r = await fetch(u+'?v=20261222r2'); return r.json(); }
 Promise.all([load('data/deck_data.json'), load('data/uganda.topo.json')]).then(([d, topo]) => {
   D = d; N = d.national; TOPO = topo; window.DECK = {D, TOPO, GCOL, GLAB};
   slides.forEach(s => bind(s));
@@ -675,13 +675,13 @@ function initMap() {
   }
   function regionPanel(r) {
     const us = Object.entries(D.units).filter(([, u]) => u.region === r);
-    panel.innerHTML = `<h3 style="margin:4px 0 8px">${r} region</h3>${countsBlock(currentCounts(us))}<h3 style="margin:16px 0 6px;font-size:20px">Indicators · earlier analysis</h3>${indBlock(D.sub[r])}
+    panel.innerHTML = `<h3 style="margin:4px 0 8px">${r} region</h3>${countsBlock(currentCounts(us))}<h3 style="margin:16px 0 6px;font-size:20px">Indicators · 22 Dec 2026</h3>${indBlock(D.sub[r])}
       <h3 style="margin:16px 0 6px;font-size:20px">TB units (${us.length})</h3><div class="bars">${us.map(([c, u]) => { const v = valRec(u, true); return bar(`<a style="color:inherit;cursor:pointer" data-u="${c}">${u.name.replace(/Health Cent(re|er)/, 'HC')}</a>`, v, ind.ramp[1]); }).join('')}</div>`;
     $$('#panel a[data-u]').forEach(a => a.onclick = () => openUnit(a.dataset.u));
   }
   function districtPanel(dn) {
     const us = Object.entries(D.units).filter(([, u]) => u.map_district === dn);
-    panel.innerHTML = `<h3 style="margin:4px 0 8px">${dn} district</h3>${countsBlock(currentCounts(us))}<h3 style="margin:16px 0 6px;font-size:20px">Indicators · earlier analysis</h3>${indBlock(D.districts[dn])}
+    panel.innerHTML = `<h3 style="margin:4px 0 8px">${dn} district</h3>${countsBlock(currentCounts(us))}<h3 style="margin:16px 0 6px;font-size:20px">Indicators · 22 Dec 2026</h3>${indBlock(D.districts[dn])}
       <h3 style="margin:16px 0 6px;font-size:20px">Sampled TB units</h3>${us.length ? us.map(([c, u]) => `<div><a style="color:var(--gold);cursor:pointer" data-u="${c}">${u.name}</a> <span class="uncap">DTU ${c}</span></div>`).join('') : '<p class="uncap">No sampled TB unit in this district.</p>'}`;
     $$('#panel a[data-u]').forEach(a => a.onclick = () => openUnit(a.dataset.u));
   }
@@ -694,7 +694,7 @@ function initMap() {
     }).join('');
     panel.innerHTML = `<h3 style="margin:4px 0 2px">${u.name}</h3><div class="uncap">DTU ${code} · ${u.district} · ${u.region}${u.loc_basis && u.loc_basis !== 'facility' ? ' · map position approximate' : ''}</div>
       <h3 style="margin:14px 0 4px;font-size:20px">Completed interviews against target</h3><div class="bars">${st}</div>
-      <h3 style="margin:14px 0 6px;font-size:20px">Indicators · earlier analysis</h3>${indBlock(u.ind)}`;
+      <h3 style="margin:14px 0 6px;font-size:20px">Indicators · 22 Dec 2026</h3>${indBlock(u.ind)}`;
   }
   sel.value = 0;
   sel.onchange = () => { ind = IND[+sel.value]; paint(); if (level === 'nation') nationalPanel(); else if (level === 'region') regionPanel(curReg); };
@@ -710,3 +710,4 @@ function initMap() {
   nation();
 }
 })();
+
