@@ -454,7 +454,7 @@ const R = {
   who(s) {
     const box = $('#whocards'); box.innerHTML = '';
         const cards = [
-      ['People with TB who lost income because of TB', `OR ${D.national.or_lost[0].toFixed(1)}`, 'odds of a self-stigma score above 2', `95% CI ${D.national.or_lost[1].toFixed(2)}–${D.national.or_lost[2].toFixed(2)}, compared with those who kept their income`],
+      ['People with TB reporting income loss vs no loss', `aOR ${D.national.adjusted_income.aOR.toFixed(2)}`, 'adjusted odds ratio for a self-stigma score above 2', `95% CI ${D.national.adjusted_income.lo.toFixed(2)}–${D.national.adjusted_income.hi.toFixed(2)} · n = ${D.national.adjusted_income.n}`],
       ['Felt stigma, people with TB', `${Math.round(D.national.felt_lost?.yes ?? 65)}% vs ${Math.round(D.national.felt_lost?.no ?? 45)}%`, 'lost income vs not', 'Unadjusted comparison'],
       ['Community residents who know someone with TB', `${Math.round(D.national.seen_known?.two ?? 61)}% vs ${Math.round(D.national.seen_known?.none ?? 14)}%`, 'have seen stigma: know two or more vs none', 'Unadjusted comparison']];
     cards.forEach(([h, big, sub, note]) => {
@@ -494,7 +494,7 @@ function render(s) {
 }
 
 /* ---------- boot ---------- */
-async function load(u) { if (window.__DATA && window.__DATA[u]) return window.__DATA[u]; const r = await fetch(u+'?v=20261222r2'); return r.json(); }
+async function load(u) { if (window.__DATA && window.__DATA[u]) return window.__DATA[u]; const r = await fetch(u+'?v=20261222adj'); return r.json(); }
 Promise.all([load('data/deck_data.json'), load('data/uganda.topo.json')]).then(([d, topo]) => {
   D = d; N = d.national; TOPO = topo; window.DECK = {D, TOPO, GCOL, GLAB};
   slides.forEach(s => bind(s));

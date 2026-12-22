@@ -379,11 +379,11 @@
 <!-- 18 WHO -->
 <section class="slide" data-title="Who is most affected" data-chapter="Key findings" data-render="who">
   <p class="kicker">Finding 11</p>
-  <h2 data-m="h">Losing income goes with more stigma</h2>
+  <h2 data-m="h">People who lost income had higher odds of self-stigma</h2>
   <div class="grid3" style="margin-top:30px" id="whocards"></div>
-  <p class="lead f" style="margin-top:26px;font-size:22px">People who lost income reported more stigma. These comparisons are unadjusted. The survey cannot establish whether income loss preceded stigma.</p>
-  <div class="foot"><span class="src">Kobo update, 22 Dec · Report section 5.1, Table 14 (OR 1.85, 95% CI 1.30–2.64), Table 26 (felt stigma by income loss) and Table 33 (community residents by number of people with TB known).</span></div>
-  <div class="notes">This matters for targeting: a universal approach is justified, with extra support for people who lose income.</div>
+  <p class="lead f" style="margin-top:26px;font-size:22px">The income analysis was exploratory. Across the four survey groups, none of the 40 primary tests met the 5% significance threshold after Holm correction.</p>
+  <div class="foot"><span class="src">Adjusted for region, gender, age group, residence and time since treatment ended, with a random intercept for TB unit. KoboToolbox, 22 Dec 2026.</span></div>
+  <div class="notes">Of 5,437 interviews, 4,825 had complete data for the primary models (913 people with TB, 658 family members, 2,854 community residents and 400 health workers). We modelled the mean score and the odds of scoring above 2 separately for each group. Each model included region, gender, age group, residence and a group-specific factor (time since treatment ended, family relationship, number of people known with TB or staff cadre). We used unweighted models with TB unit random intercepts. The additional income model gave an adjusted odds ratio of 1.66 (95% CI 1.10–2.51, nominal p = 0.015). This exploratory comparison was outside the 40 primary tests. The survey cannot establish causation. The other two cards show unadjusted percentages.</div>
 </section>
 
 <section class="slide" data-title="Drivers of stigma" data-chapter="Key findings" data-render="drivers">
@@ -601,10 +601,10 @@
   <button id="bHelp" title="Keyboard shortcuts (?)">?</button>
 </div>
 <div id="menu">
-  <a href="downloads/TB_Stigma_Dissemination_2026.pdf?v=20261222r2" download><span>⬇</span><span>PDF (one page per slide)<small>For printing and sharing</small></span></a>
-  <a href="downloads/TB_Stigma_Dissemination_2026.pptx?v=20261222r2" download><span>⬇</span><span>PowerPoint (.pptx)<small>Slides as images, with speaker notes</small></span></a>
-  <a href="downloads/TB_Stigma_Dissemination_2026_offline.html?v=20261222r2" download><span>⬇</span><span>Offline presentation (.html)<small>Fully interactive, works without internet</small></span></a>
-  <a href="data/deck_data.json?v=20261222r2" download><span>⬇</span><span>Aggregate data (.json)<small>Totals behind every chart and the map</small></span></a>
+  <a href="downloads/TB_Stigma_Dissemination_2026.pdf?v=20261222adj" download><span>⬇</span><span>PDF (one page per slide)<small>For printing and sharing</small></span></a>
+  <a href="downloads/TB_Stigma_Dissemination_2026.pptx?v=20261222adj" download><span>⬇</span><span>PowerPoint (.pptx)<small>Slides as images, with speaker notes</small></span></a>
+  <a href="downloads/TB_Stigma_Dissemination_2026_offline.html?v=20261222adj" download><span>⬇</span><span>Offline presentation (.html)<small>Fully interactive, works without internet</small></span></a>
+  <a href="data/deck_data.json?v=20261222adj" download><span>⬇</span><span>Aggregate data (.json)<small>Totals behind every chart and the map</small></span></a>
 </div>
 <div id="overview"><div class="ov" id="ovgrid"></div></div>
 <div id="notes"></div>
@@ -620,8 +620,8 @@
 
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
-<script src="deck.js?v=20261222r2"></script>
-<script src="interact.js?v=20261222r2"></script>
+<script src="deck.js?v=20261222adj"></script>
+<script src="interact.js?v=20261222adj"></script>
 </body>
 </html>
 
