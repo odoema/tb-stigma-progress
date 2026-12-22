@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-22T05:11+00:00",
+ "generated_at": "2026-12-22T05:13+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -4930,9 +4930,9 @@
     "2026-12-17": 23,
     "2026-12-18": 12,
     "2026-12-19": 3,
-    "2026-12-20": 1
+    "2026-12-20": 3
    },
-   "completed": 501,
+   "completed": 503,
    "days": {
     "2026-12-08": {
      "by_day": {
@@ -6126,45 +6126,51 @@
     },
     "2026-12-20": {
      "by_day": {
-      "2026-12-20": 1
+      "2026-12-20": 3
      },
-     "completed": 1,
+     "completed": 3,
      "done_by_unit": {
+      "1213": 2,
       "257": 1
      },
      "label": "Health workers",
      "profile": {
       "Age group": {
-       "25_44": 1
+       "25_44": 3
       },
       "Cadre": {
+       "3": 1,
+       "5": 1,
        "not_recorded": 1
       },
       "Sex": {
-       "female": 1
+       "female": 3
       }
      },
      "quality": {
       "duplicate_ids": 1,
-      "median_minutes": 5.7,
+      "median_minutes": 110.0,
       "refused": 1,
       "short_interviews": 1,
       "short_threshold_minutes": 15,
       "with_gps": 0
      },
      "status": {
-      "completed": 1,
+      "completed": 3,
       "ineligible": 1,
       "refused": 1
      },
      "status_by_unit": {
+      "1213": {
+       "completed": 2
+      },
       "257": {
        "completed": 1,
        "ineligible": 1,
        "refused": 1
       }
      },
-     "submissions": 3
+     "submissions": 5
     },
     "2026-12-22": {
      "by_day": {},
@@ -6209,7 +6215,7 @@
     "1183": 5,
     "1198": 5,
     "1210": 5,
-    "1213": 5,
+    "1213": 7,
     "1228": 5,
     "1234": 5,
     "1307": 5,
@@ -6304,7 +6310,7 @@
    "profile": {
     "Age group": {
      "18_24": 20,
-     "25_44": 374,
+     "25_44": 376,
      "45_64": 104,
      "65_plus": 3
     },
@@ -6313,9 +6319,9 @@
      "10": 11,
      "11": 36,
      "2": 55,
-     "3": 168,
+     "3": 169,
      "4": 20,
-     "5": 51,
+     "5": 52,
      "6": 5,
      "7": 22,
      "8": 13,
@@ -6323,20 +6329,20 @@
      "not_recorded": 76
     },
     "Sex": {
-     "female": 258,
+     "female": 260,
      "male": 243
     }
    },
    "quality": {
     "duplicate_ids": 32,
-    "median_minutes": 54.1,
+    "median_minutes": 54.4,
     "refused": 1,
     "short_interviews": 37,
     "short_threshold_minutes": 15,
     "with_gps": 248
    },
    "status": {
-    "completed": 501,
+    "completed": 503,
     "ineligible": 19,
     "refused": 1
    },
@@ -6381,7 +6387,7 @@
      "completed": 5
     },
     "1213": {
-     "completed": 5
+     "completed": 7
     },
     "1228": {
      "completed": 5
@@ -6662,7 +6668,7 @@
      "completed": 5
     }
    },
-   "submissions": 521
+   "submissions": 523
   },
   "pwtb": {
    "by_day": {
