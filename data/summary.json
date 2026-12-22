@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-22T02:14+00:00",
+ "generated_at": "2026-12-22T02:21+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -2055,6 +2055,34 @@
       }
      },
      "submissions": 27
+    },
+    "2026-12-22": {
+     "by_day": {},
+     "completed": 0,
+     "done_by_unit": {},
+     "label": "Community adults",
+     "profile": {
+      "Age group": {},
+      "Residence": {},
+      "Sex": {}
+     },
+     "quality": {
+      "duplicate_ids": 0,
+      "median_minutes": null,
+      "refused": 0,
+      "short_interviews": 0,
+      "short_threshold_minutes": 15,
+      "with_gps": 0
+     },
+     "status": {
+      "selected_adult_absent": 1
+     },
+     "status_by_unit": {
+      "257": {
+       "selected_adult_absent": 1
+      }
+     },
+     "submissions": 1
     }
    },
    "done_by_unit": {
@@ -2198,7 +2226,7 @@
     "household_not_interviewed": 32,
     "ineligible": 35,
     "refused": 15,
-    "selected_adult_absent": 15
+    "selected_adult_absent": 16
    },
    "status_by_unit": {
     "1005": {
@@ -2403,7 +2431,8 @@
     "257": {
      "completed": 1,
      "household_not_interviewed": 2,
-     "ineligible": 1
+     "ineligible": 1,
+     "selected_adult_absent": 1
     },
     "281": {
      "completed": 34
@@ -2571,7 +2600,7 @@
      "completed": 35
     }
    },
-   "submissions": 2942
+   "submissions": 2943
   },
   "fam": {
    "by_day": {
