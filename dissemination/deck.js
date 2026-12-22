@@ -249,7 +249,7 @@ const R = {
     const bar = (id, parts) => { const el = $(id, s); if (!el) return; const tot = parts.reduce((a, p) => a + p[1], 0);
       el.innerHTML = parts.map(([l, v, c]) => `<div style="flex:${v} 1 0;background:${c}" title="${l}: ${v.toLocaleString('en-GB')}"><b>${v.toLocaleString('en-GB')}</b><span>${l}</span></div>`).join(''); };
     bar('#gbSurvey', [['people with TB', N.n.pwtb, GCOL.pwtb], ['family members', N.n.fam, GCOL.fam], ['community residents', N.n.com, GCOL.com], ['health workers', N.n.hw, GCOL.hw]]);
-    bar('#gbRec', [['FGDs', 234, '#000'], ['IDIs', 130, '#d90000'], ['KIIs', 97, '#c99a00'], ['costing', 123, '#8a8478']]);
+    bar('#gbRec', [['FGDs', 257, '#000'], ['IDIs', 142, '#d90000'], ['KIIs', 108, '#c99a00'], ['costing', 139, '#8a8478']]);
   },
   wheel(s) {
     const g = d3.select('#wseg'); g.selectAll('*').remove();
@@ -494,7 +494,7 @@ function render(s) {
 }
 
 /* ---------- boot ---------- */
-async function load(u) { if (window.__DATA && window.__DATA[u]) return window.__DATA[u]; const r = await fetch(u); return r.json(); }
+async function load(u) { if (window.__DATA && window.__DATA[u]) return window.__DATA[u]; const r = await fetch(u+'?v=20261222u'); return r.json(); }
 Promise.all([load('data/deck_data.json'), load('data/uganda.topo.json')]).then(([d, topo]) => {
   D = d; N = d.national; TOPO = topo; window.DECK = {D, TOPO, GCOL, GLAB};
   slides.forEach(s => bind(s));
@@ -538,7 +538,7 @@ function initMap() {
     {k: 'respirators', g: 'hw', lab: 'Respirators consistently available', unit: '%', dom: [30, 100], ramp: ['#FFF8DC', '#2E7D5B']}];
   const sel = $('#indSel');
   IND.forEach((d, i) => { const o = document.createElement('option'); o.value = i; o.textContent = d.lab; sel.appendChild(o); });
-  let ind = IND[1], level = 'nation', curReg = null, curDist = null, curUnit = null, thr = 0;
+  let ind = IND[0], level = 'nation', curReg = null, curDist = null, curUnit = null, thr = 0;
   const targetOf = rec => ({pwtb: 12, fam: 12, com: 35, hw: 5});
   function valRec(rec, isUnit) {
     if (!rec) return null;
@@ -663,6 +663,7 @@ function initMap() {
     const g = ['pwtb', 'fam', 'com', 'hw'];
     return `<div class="kv">${g.map(k => `<span><span class="dot" style="background:${GCOL[k]};margin-right:8px"></span>${GLAB[k]}</span><b>${rec && rec[k] ? rec[k].n.toLocaleString('en-GB') : 0}</b>`).join('')}</div>`;
   }
+  function currentCounts(us){return Object.fromEntries(Object.keys(N.n).map(k=>[k,{n:us.reduce((s,[,u])=>s+u.fieldwork[k].done,0)}]))}
   function nationalPanel() {
     const n = D.national.n;
     panel.innerHTML = `<h3 style="margin:4px 0 6px">${Object.values(n).reduce((a, b) => a + b, 0).toLocaleString('en-GB')} completed interviews</h3>
@@ -674,13 +675,13 @@ function initMap() {
   }
   function regionPanel(r) {
     const us = Object.entries(D.units).filter(([, u]) => u.region === r);
-    panel.innerHTML = `<h3 style="margin:4px 0 8px">${r} region</h3>${countsBlock(D.sub[r])}<h3 style="margin:16px 0 6px;font-size:20px">Indicators</h3>${indBlock(D.sub[r])}
+    panel.innerHTML = `<h3 style="margin:4px 0 8px">${r} region</h3>${countsBlock(currentCounts(us))}<h3 style="margin:16px 0 6px;font-size:20px">Indicators · earlier analysis</h3>${indBlock(D.sub[r])}
       <h3 style="margin:16px 0 6px;font-size:20px">TB units (${us.length})</h3><div class="bars">${us.map(([c, u]) => { const v = valRec(u, true); return bar(`<a style="color:inherit;cursor:pointer" data-u="${c}">${u.name.replace(/Health Cent(re|er)/, 'HC')}</a>`, v, ind.ramp[1]); }).join('')}</div>`;
     $$('#panel a[data-u]').forEach(a => a.onclick = () => openUnit(a.dataset.u));
   }
   function districtPanel(dn) {
     const us = Object.entries(D.units).filter(([, u]) => u.map_district === dn);
-    panel.innerHTML = `<h3 style="margin:4px 0 8px">${dn} district</h3>${countsBlock(D.districts[dn])}<h3 style="margin:16px 0 6px;font-size:20px">Indicators</h3>${indBlock(D.districts[dn])}
+    panel.innerHTML = `<h3 style="margin:4px 0 8px">${dn} district</h3>${countsBlock(currentCounts(us))}<h3 style="margin:16px 0 6px;font-size:20px">Indicators · earlier analysis</h3>${indBlock(D.districts[dn])}
       <h3 style="margin:16px 0 6px;font-size:20px">Sampled TB units</h3>${us.length ? us.map(([c, u]) => `<div><a style="color:var(--gold);cursor:pointer" data-u="${c}">${u.name}</a> <span class="uncap">DTU ${c}</span></div>`).join('') : '<p class="uncap">No sampled TB unit in this district.</p>'}`;
     $$('#panel a[data-u]').forEach(a => a.onclick = () => openUnit(a.dataset.u));
   }
@@ -693,9 +694,9 @@ function initMap() {
     }).join('');
     panel.innerHTML = `<h3 style="margin:4px 0 2px">${u.name}</h3><div class="uncap">DTU ${code} · ${u.district} · ${u.region}${u.loc_basis && u.loc_basis !== 'facility' ? ' · map position approximate' : ''}</div>
       <h3 style="margin:14px 0 4px;font-size:20px">Completed interviews against target</h3><div class="bars">${st}</div>
-      <h3 style="margin:14px 0 6px;font-size:20px">Indicators</h3>${indBlock(u.ind)}`;
+      <h3 style="margin:14px 0 6px;font-size:20px">Indicators · earlier analysis</h3>${indBlock(u.ind)}`;
   }
-  sel.value = 1;
+  sel.value = 0;
   sel.onchange = () => { ind = IND[+sel.value]; paint(); if (level === 'nation') nationalPanel(); else if (level === 'region') regionPanel(curReg); };
   const thrEl = $('#thr'); thrEl.oninput = () => { thr = +thrEl.value; $('#thrv').textContent = thr ? thr + '%' : 'off'; paint(); };
   const dl = $('#searchList');
