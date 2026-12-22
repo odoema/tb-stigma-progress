@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-22T05:25+00:00",
+ "generated_at": "2026-12-22T05:26+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -2127,7 +2127,7 @@
       }
      },
      "quality": {
-      "duplicate_ids": 12,
+      "duplicate_ids": 13,
       "median_minutes": 11.1,
       "refused": 0,
       "short_interviews": 5,
@@ -2138,14 +2138,14 @@
       "completed": 6,
       "household_not_interviewed": 10,
       "ineligible": 2,
-      "selected_adult_absent": 8
+      "selected_adult_absent": 9
      },
      "status_by_unit": {
       "257": {
        "completed": 4,
        "household_not_interviewed": 9,
        "ineligible": 2,
-       "selected_adult_absent": 8
+       "selected_adult_absent": 9
       },
       "617": {
        "household_not_interviewed": 1
@@ -2154,7 +2154,7 @@
        "completed": 2
       }
      },
-     "submissions": 26
+     "submissions": 27
     }
    },
    "done_by_unit": {
@@ -2286,7 +2286,7 @@
     }
    },
    "quality": {
-    "duplicate_ids": 499,
+    "duplicate_ids": 500,
     "median_minutes": 49.9,
     "refused": 15,
     "short_interviews": 383,
@@ -2298,7 +2298,7 @@
     "household_not_interviewed": 43,
     "ineligible": 38,
     "refused": 15,
-    "selected_adult_absent": 23
+    "selected_adult_absent": 24
    },
    "status_by_unit": {
     "1005": {
@@ -2504,7 +2504,7 @@
      "completed": 5,
      "household_not_interviewed": 12,
      "ineligible": 3,
-     "selected_adult_absent": 8
+     "selected_adult_absent": 9
     },
     "281": {
      "completed": 34
@@ -2673,7 +2673,7 @@
      "completed": 35
     }
    },
-   "submissions": 3015
+   "submissions": 3016
   },
   "fam": {
    "by_day": {
