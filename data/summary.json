@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-22T02:09+00:00",
+ "generated_at": "2026-12-22T02:11+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -6037,6 +6037,34 @@
       }
      },
      "submissions": 3
+    },
+    "2026-12-22": {
+     "by_day": {},
+     "completed": 0,
+     "done_by_unit": {},
+     "label": "Health workers",
+     "profile": {
+      "Age group": {},
+      "Cadre": {},
+      "Sex": {}
+     },
+     "quality": {
+      "duplicate_ids": 0,
+      "median_minutes": null,
+      "refused": 0,
+      "short_interviews": 0,
+      "short_threshold_minutes": 15,
+      "with_gps": 0
+     },
+     "status": {
+      "ineligible": 1
+     },
+     "status_by_unit": {
+      "257": {
+       "ineligible": 1
+      }
+     },
+     "submissions": 1
     }
    },
    "done_by_unit": {
@@ -6170,7 +6198,7 @@
     }
    },
    "quality": {
-    "duplicate_ids": 29,
+    "duplicate_ids": 30,
     "median_minutes": 53.9,
     "refused": 1,
     "short_interviews": 37,
@@ -6179,7 +6207,7 @@
    },
    "status": {
     "completed": 489,
-    "ineligible": 16,
+    "ineligible": 17,
     "refused": 1
    },
    "status_by_unit": {
@@ -6361,7 +6389,7 @@
     },
     "257": {
      "completed": 6,
-     "ineligible": 3,
+     "ineligible": 4,
      "refused": 1
     },
     "281": {
@@ -6498,7 +6526,7 @@
      "completed": 5
     }
    },
-   "submissions": 506
+   "submissions": 507
   },
   "pwtb": {
    "by_day": {
