@@ -6199,23 +6199,25 @@
      "quality": {
       "duplicate_ids": 0,
       "median_minutes": null,
-      "refused": 0,
+      "refused": 1,
       "short_interviews": 0,
       "short_threshold_minutes": 15,
       "with_gps": 0
      },
      "status": {
-      "ineligible": 3
+      "ineligible": 3,
+      "refused": 1
      },
      "status_by_unit": {
       "257": {
        "ineligible": 2
       },
       "927": {
-       "ineligible": 1
+       "ineligible": 1,
+       "refused": 1
       }
      },
-     "submissions": 3
+     "submissions": 4
     }
    },
    "done_by_unit": {
@@ -6353,7 +6355,7 @@
    "quality": {
     "duplicate_ids": 32,
     "median_minutes": 54.4,
-    "refused": 1,
+    "refused": 2,
     "short_interviews": 37,
     "short_threshold_minutes": 15,
     "with_gps": 248
@@ -6361,7 +6363,7 @@
    "status": {
     "completed": 503,
     "ineligible": 20,
-    "refused": 1
+    "refused": 2
    },
    "status_by_unit": {
     "1005": {
@@ -6670,7 +6672,8 @@
     },
     "927": {
      "completed": 7,
-     "ineligible": 1
+     "ineligible": 1,
+     "refused": 1
     },
     "94": {
      "completed": 5
@@ -6686,7 +6689,7 @@
      "completed": 5
     }
    },
-   "submissions": 524
+   "submissions": 525
   },
   "pwtb": {
    "by_day": {
