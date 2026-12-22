@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-22T06:11+00:00",
+ "generated_at": "2026-12-22T06:13+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -17,10 +17,10 @@
     "2026-12-18": 24,
     "2026-12-19": 36,
     "2026-12-20": 32,
-    "2026-12-21": 31,
+    "2026-12-21": 32,
     "2026-12-22": 11
    },
-   "completed": 2912,
+   "completed": 2913,
    "days": {
     "2026-12-08": {
      "by_day": {
@@ -2049,11 +2049,12 @@
     },
     "2026-12-21": {
      "by_day": {
-      "2026-12-21": 31
+      "2026-12-21": 32
      },
-     "completed": 31,
+     "completed": 32,
      "done_by_unit": {
       "1054": 15,
+      "1198": 1,
       "1307": 1,
       "1805": 11,
       "457": 2,
@@ -2062,37 +2063,40 @@
      "label": "Community adults",
      "profile": {
       "Age group": {
-       "18_24": 12,
+       "18_24": 13,
        "25_44": 13,
        "45_64": 4,
        "65_plus": 2
       },
       "Residence": {
        "peri_urban": 1,
-       "rural": 13,
+       "rural": 14,
        "urban": 17
       },
       "Sex": {
        "female": 24,
-       "male": 7
+       "male": 8
       }
      },
      "quality": {
       "duplicate_ids": 0,
-      "median_minutes": 454.4,
+      "median_minutes": 468.6,
       "refused": 0,
       "short_interviews": 2,
       "short_threshold_minutes": 15,
       "with_gps": 9
      },
      "status": {
-      "completed": 31,
+      "completed": 32,
       "household_not_interviewed": 1,
       "ineligible": 1
      },
      "status_by_unit": {
       "1054": {
        "completed": 15
+      },
+      "1198": {
+       "completed": 1
       },
       "1307": {
        "completed": 1
@@ -2111,7 +2115,7 @@
        "ineligible": 1
       }
      },
-     "submissions": 33
+     "submissions": 34
     },
     "2026-12-22": {
      "by_day": {
@@ -2186,7 +2190,7 @@
     "1100": 33,
     "1117": 20,
     "1183": 33,
-    "1198": 30,
+    "1198": 31,
     "1213": 38,
     "1228": 30,
     "1234": 31,
@@ -2285,19 +2289,19 @@
    "label": "Community adults",
    "profile": {
     "Age group": {
-     "18_24": 384,
+     "18_24": 385,
      "25_44": 1536,
      "45_64": 826,
      "65_plus": 166
     },
     "Residence": {
      "peri_urban": 866,
-     "rural": 1372,
+     "rural": 1373,
      "urban": 674
     },
     "Sex": {
      "female": 1702,
-     "male": 1207,
+     "male": 1208,
      "other": 1,
      "transgender": 2
     }
@@ -2311,7 +2315,7 @@
     "with_gps": 1556
    },
    "status": {
-    "completed": 2912,
+    "completed": 2913,
     "household_not_interviewed": 50,
     "ineligible": 39,
     "refused": 15,
@@ -2354,7 +2358,7 @@
      "completed": 33
     },
     "1198": {
-     "completed": 30,
+     "completed": 31,
      "refused": 1,
      "selected_adult_absent": 1
     },
@@ -2690,7 +2694,7 @@
      "completed": 35
     }
    },
-   "submissions": 3041
+   "submissions": 3042
   },
   "fam": {
    "by_day": {
