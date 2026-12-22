@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-22T02:13+00:00",
+ "generated_at": "2026-12-22T02:14+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -5803,7 +5803,7 @@
      },
      "status": {
       "completed": 11,
-      "ineligible": 2
+      "ineligible": 3
      },
      "status_by_unit": {
       "1198": {
@@ -5817,6 +5817,9 @@
       },
       "231": {
        "completed": 1
+      },
+      "257": {
+       "ineligible": 1
       },
       "588": {
        "ineligible": 1
@@ -5832,7 +5835,7 @@
        "completed": 1
       }
      },
-     "submissions": 13
+     "submissions": 14
     },
     "2026-12-17": {
      "by_day": {
@@ -6198,7 +6201,7 @@
     }
    },
    "quality": {
-    "duplicate_ids": 30,
+    "duplicate_ids": 31,
     "median_minutes": 53.9,
     "refused": 1,
     "short_interviews": 37,
@@ -6207,7 +6210,7 @@
    },
    "status": {
     "completed": 489,
-    "ineligible": 18,
+    "ineligible": 19,
     "refused": 1
    },
    "status_by_unit": {
@@ -6389,7 +6392,7 @@
     },
     "257": {
      "completed": 6,
-     "ineligible": 5,
+     "ineligible": 6,
      "refused": 1
     },
     "281": {
@@ -6526,7 +6529,7 @@
      "completed": 5
     }
    },
-   "submissions": 508
+   "submissions": 509
   },
   "pwtb": {
    "by_day": {
