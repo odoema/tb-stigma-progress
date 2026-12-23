@@ -613,7 +613,7 @@
 </div>
 <div id="overview"><div class="ov" id="ovgrid"></div></div>
 <div id="notes"></div>
-<div id="help"><div class="card"><h3>Keyboard shortcuts</h3><table>
+<div id="help"><div class="card"><h3>Keyboard shortcuts</h3><p style="font-size:14px">This online deck counts page opens, slide views, clicks and visible time. Enable Do Not Track or Global Privacy Control to opt out.</p><table>
 <tr><td><kbd>→</kbd> <kbd>Space</kbd></td><td>Next step or slide</td></tr>
 <tr><td><kbd>←</kbd></td><td>Previous</td></tr>
 <tr><td><kbd>M</kbd></td><td>Interactive map</td></tr>
@@ -635,6 +635,41 @@
    b.setAttribute('aria-pressed',String(b===btn));
    document.getElementById(b.getAttribute('aria-controls')).hidden=b!==btn;
  }));
+})();
+</script>
+<script>
+(() => {
+ if (location.hostname!=='odoema.github.io'||navigator.doNotTrack==='1'||navigator.globalPrivacyControl||new URLSearchParams(location.search).has('static')) return;
+ const url='https://script.google.com/macros/s/AKfycbx6EO5uCW_XnHs6jz77h5T1KusimEckY7MolZjZI1UuxgyWvCsRYqTBlbIl7c43yuyb/exec';
+ const seen=new Set(),pending=new Map();
+ let last=performance.now(),current=0,visible=!document.hidden,started=false;
+ function update(click=0){
+   const deck=window.__deck,now=performance.now();
+   if(!window.deckReady||!deck||deck.STATIC||deck.slides.length!==37){last=now;return}
+   if(visible&&current){
+     if(!pending.has(current))pending.set(current,[current,0,0,0,0]);
+     const r=pending.get(current);r[4]+=Math.min(now-last,2000);r[3]+=click;
+   }
+   visible=!document.hidden;last=now;
+   const n=deck.cur()+1;
+   if(visible&&n>0&&n<=37&&n!==current){
+     current=n;
+     if(!pending.has(n))pending.set(n,[n,seen.has(n)?0:1,0,0,0]);
+     pending.get(n)[2]++;seen.add(n);
+     if(!started){started=true;flush(true)}
+   }
+ }
+ function flush(open=false){
+   const rows=Array.from(pending.values(),r=>[r[0],r[1],Math.min(r[2],100),Math.min(500,r[3]),Math.round(r[4]/1000)]).filter(r=>r.slice(1).some(Boolean));
+   if(!rows.length)return;
+   pending.clear();
+   const token=crypto.randomUUID().replaceAll('-','');
+   fetch(url,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify({rows,token,open})}).catch(()=>{});
+ }
+ document.addEventListener('click',e=>{if(e.isTrusted)update(1)},true);
+ document.addEventListener('visibilitychange',()=>{update();if(document.hidden)flush()});
+ addEventListener('pagehide',()=>{update();flush()});
+ setInterval(()=>update(),350);setInterval(()=>{update();flush()},30000);update();
 })();
 </script>
 </body>
