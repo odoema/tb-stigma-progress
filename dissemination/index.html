@@ -8,6 +8,21 @@
 <title>Ministry of Health Uganda · TB Stigma Assessment 2026 · Dissemination</title>
 <meta name="description" content="Dissemination presentation: national TB stigma and discrimination assessment, Uganda (MoH/NTLP). Aggregate results only.">
 <link rel="stylesheet" href="deck.css?v=20261223guide">
+<style>
+#qual nav{display:flex;gap:10px;margin:22px 0 24px}
+#qual button{flex:1;line-height:1.2;font-family:inherit;font-size:23px;font-weight:700;padding:15px 4px;border:0;border-radius:8px;background:#e8e4dc;color:#242424;cursor:pointer}
+#qual button:hover{background:#ffdf76}
+#qual button[aria-pressed=true]{background:#221f20;color:#ffdc45}
+#qual button:focus-visible{outline:4px solid #ab0021;outline-offset:3px}
+#qual article:not([hidden]){display:grid;grid-template-columns:1.65fr 1fr;gap:48px;font-size:23px;line-height:1.32}
+#qual h3{font-size:32px;line-height:1.15;margin:0;cursor:default}
+#qual h4{font-size:24px;color:#a70020;margin:17px 0 4px}
+#qual aside{background:#efebe3;padding:28px 30px;border-radius:14px;align-self:start}
+#qual aside h4{margin:0 0 9px}
+#qual hr{border:0;border-top:1px solid #c6bfb1;margin:22px 0}
+#qual blockquote{margin:22px 0 0;border-left:6px solid #e7b900;padding-left:20px;font:italic 25px/1.25 Georgia,serif}
+#qual cite{display:block;font:600 17px/1.4 system-ui;margin-top:7px;color:#625c54}
+</style>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="i-p" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.2"/><path d="M3.5 23c0-4.9 3.8-8.6 8.5-8.6s8.5 3.7 8.5 8.6z"/></symbol></svg>
@@ -395,26 +410,38 @@
 </section>
 
 <!-- QUAL -->
-<section class="slide" data-title="What people told us" data-chapter="Key findings">
-  <p class="kicker">Objective 2 · Qualitative findings</p>
-  <h2 data-m="h">From the household outward: one pattern from Kaabong to Kabale</h2>
-  <div class="sem">
-    <svg viewBox="0 0 560 560" class="semsvg">
-      <circle cx="280" cy="280" r="270" fill="#efebe3"/><circle cx="280" cy="280" r="205" fill="#fde9c4"/><circle cx="280" cy="280" r="140" fill="#f7c9c9"/><circle cx="280" cy="280" r="75" fill="#000"/>
-      <text x="280" y="38" class="sl">STRUCTURAL</text><text x="280" y="104" class="sl">HEALTH FACILITY</text><text x="280" y="168" class="sl">COMMUNITY</text><text x="280" y="276" class="sl" style="fill:#fcdc04">HOUSE-</text><text x="280" y="298" class="sl" style="fill:#fcdc04">HOLD</text>
-    </svg>
-    <div class="semkey">
-      <div class="f"><i style="background:#000"></i><div><b>The household that pulls away</b><span>Own cup and plate, separate sleeping, withdrawal of care; fear of disclosure, self-stigma, depression.</span><em>Coping: selective disclosure, faith, peer support</em></div></div>
-      <div class="f"><i style="background:#e8a0a0"></i><div><b>Misconceptions and gossip</b><span>TB read as HIV, heredity, witchcraft or poverty; visible treatment invites gossip and exclusion.</span><em>Welcomed back once treatment is complete</em></div></div>
-      <div class="f"><i style="background:#f5c878"></i><div><b>How services are delivered</b><span>Being shouted at, sent to buy a mask, discussed in public; visible TB corners.</span><em>Community-based DOT protects privacy</em></div></div>
-      <div class="f"><i style="background:#cfc8b8"></i><div><b>Poverty and a thin response</b><span>Food and transport costs, late presentation; staff, funds, diagnostics and supplies fall short.</span><em>Nutrition and transport support keep people in care</em></div></div>
-    </div>
+<section class="slide" data-title="Qualitative results by theme" data-chapter="Qualitative results">
+  <p class="kicker">Qualitative results · Section 5.2 · Select a theme</p>
+  <h2>Living with TB stigma</h2>
+  <div id="qual" data-own>
+    <nav aria-label="Explore a theme"><button type="button" aria-controls="qt0" aria-pressed="true">01 &nbsp; Household</button><button type="button" aria-controls="qt1" aria-pressed="false">02 &nbsp; Community</button><button type="button" aria-controls="qt2" aria-pressed="false">03 &nbsp; Health facilities</button><button type="button" aria-controls="qt3" aria-pressed="false">04 &nbsp; Structural barriers</button></nav>
+    <div aria-live="polite">
+    <article id="qt0" >
+      <div><h3>How families responded to a TB diagnosis</h3><h4>Withdrawal of care</h4>Families sometimes set aside a separate cup, plate or room. Some people also lost help with meals or work. Women described caring for others while facing rejection from partners themselves.<h4>Fear of disclosure</h4>Some people hid a persistent cough or kept their diagnosis from friends. Fear of rejection left them worrying alone and sometimes delayed a clinic visit.
+      <blockquote>“People fear going to the hospital because of the cough.”<cite>Women’s focus group · Bukedi</cite></blockquote></div>
+      <aside><h4>How people coped</h4>Some confided in relatives they trusted and kept up social activities. Others hid medicines or visited clinics at quiet times.<hr><h4>What participants proposed</h4>Offer counselling to the household with the person’s consent. Involve men in caregiving and offer depression screening with referral for support.</aside>
+    </article>
+    <article id="qt1" hidden>
+      <div><h3>How rumours shaped everyday life</h3><h4>Misconceptions about TB</h4>Participants described neighbours assuming that a person with TB also had HIV. Other accounts linked TB to heredity, witchcraft or poverty. These beliefs shaped whom neighbours avoided.<h4>Gossip and exclusion</h4>A visible treatment visit could reveal a diagnosis. People described neighbours turning away, landlords falling silent and exclusion from social gatherings.
+      <blockquote>“TB stigma mainly occurs through gossip. If a neighbour knows that his other neighbour is sick, they tell the other people around.”<cite>Men’s focus group · Bukedi</cite></blockquote></div>
+      <aside><h4>How people coped</h4>Some travelled farther for care or hid medicines to avoid attention. Women in Bukedi described people being welcomed back after treatment.<hr><h4>What participants proposed</h4>Invite TB survivors and local leaders to address misconceptions on radio and at gatherings. Agree on discreet visits and explain visible side effects early.</aside>
+    </article>
+    <article id="qt2" hidden>
+      <div><h3>How clinic routines affected privacy</h3><h4>Respect and confidentiality</h4>Some people described staff who listened and kept visits private. Others recalled public reprimands or being sent away to buy a mask. These encounters could discourage a return visit.<h4>Clinic layout and follow-up</h4>Some staff valued dedicated TB units. Others said separate queues revealed why people were there. Village health teams could follow up privately when visits were planned with patients.
+      <blockquote>“Health care workers generally treat us well. They listen to us.”<cite>Women’s focus group · Tooro</cite></blockquote></div>
+      <aside><h4>How people coped</h4>People arranged home delivery or travelled with peers for refills. Some used suggestion boxes to raise concerns privately.<hr><h4>What participants proposed</h4>Provide free masks at triage and train staff in respectful communication. Combine appointments where possible and let patients choose home visit times or discreet reminders.</aside>
+    </article>
+    <article id="qt3" hidden>
+      <div><h3>When food, fares and supplies ran short</h3><h4>Food and transport costs</h4>People who were too weak to work described losing the income they needed for meals and travel. In Teso and Bukedi, participants stressed the cost of reaching care.<h4>Staffing and supplies</h4>Some groups reported medicine shortages and prescriptions they had to fill themselves. Staff described covering several wards while trying to keep TB services running.
+      <blockquote>“There is no money, there is no food, I cannot work, I'm weak.”<cite>In-depth interview · Karamoja</cite></blockquote></div>
+      <aside><h4>How people coped</h4>Families walked or cycled with patients. Neighbours shared meals, and staff in Koboko included TB screening in immunisation outreach.<hr><h4>What participants proposed</h4>Link people to food and travel assistance. Fund village health teams, improve sample transport and testing, maintain mask supplies and provide a confidential way to report stigma.</aside>
+    </article></div>
   </div>
-  <div class="foot"><span class="src">Key informant interviews, in-depth interviews and focus group discussions in all 15 MoH regions.</span></div>
-  <div class="notes">Regional colour: Karamoja and West Nile reported the harshest exclusion; Teso and Bukedi stressed transport costs; Kigezi focus groups described traditional healers misdiagnosing TB as spirits; Busoga patients described abuse by neighbours and landlords; Central informants focused on facility conduct.</div>
+  <div class="foot"><span class="src">Source · Section 5.2, focus groups, in-depth interviews and key informant interviews. Themes describe experiences and cannot establish prevalence.</span></div>
+  <div class="notes">Select each theme to compare experiences, coping and proposals. Ask how a service could retain TB expertise while protecting privacy.</div>
 </section>
 
-<section class="slide" data-title="Four voices" data-chapter="Key findings" data-render="voices">
+<section class="slide" data-title="Four voices" data-chapter="Qualitative results" data-render="voices">
   <p class="kicker">Objective 2 · In their words</p>
   <h2 data-m="h">One voice from each level</h2>
   <div class="live voc" id="vocbox"></div>
@@ -622,6 +649,16 @@
 <script src="lib/topojson-client.min.js"></script>
 <script src="deck.js?v=20261223guide"></script>
 <script src="interact.js?v=20261222adj"></script>
+<script>
+(()=>{
+ const box=document.getElementById('qual'),buttons=[...box.querySelectorAll('button')];
+ box.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key))e.stopPropagation()});
+ buttons.forEach(btn=>btn.onclick=()=>buttons.forEach(b=>{
+   b.setAttribute('aria-pressed',String(b===btn));
+   document.getElementById(b.getAttribute('aria-controls')).hidden=b!==btn;
+ }));
+})();
+</script>
 </body>
 </html>
 
