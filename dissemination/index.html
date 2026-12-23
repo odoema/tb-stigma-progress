@@ -613,7 +613,7 @@
 </div>
 <div id="overview"><div class="ov" id="ovgrid"></div></div>
 <div id="notes"></div>
-<div id="help"><div class="card"><h3>Keyboard shortcuts</h3><p style="font-size:14px">This online deck counts page opens, slide views, clicks and visible time. Enable Do Not Track or Global Privacy Control to opt out.</p><table>
+<div id="help"><div class="card"><h3>Keyboard shortcuts</h3><p style="font-size:14px">This online deck counts page opens, slide views, clicks and visible time. The last 100 opens include broad device, operating system and browser categories. Enable Do Not Track or Global Privacy Control to opt out.</p><table>
 <tr><td><kbd>→</kbd> <kbd>Space</kbd></td><td>Next step or slide</td></tr>
 <tr><td><kbd>←</kbd></td><td>Previous</td></tr>
 <tr><td><kbd>M</kbd></td><td>Interactive map</td></tr>
@@ -659,12 +659,19 @@
      if(!started){started=true;flush(true)}
    }
  }
+ function deviceClass(){
+ const u=navigator.userAgent,ipad=/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
+ const system=ipad||/iPhone|iPod/.test(u)?'iOS':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/CrOS/.test(u)?'ChromeOS':/Macintosh/.test(u)?'macOS':/Linux/.test(u)?'Linux':'Unknown';
+ const device=ipad||/Tablet/.test(u)||(/Android/.test(u)&&!/Mobile/.test(u))?'Tablet':/Mobile|iPhone|iPod/.test(u)?'Phone':system==='Unknown'?'Unknown':'Computer';
+ const browser=/Edg[AiOS]*\//.test(u)?'Edge':/SamsungBrowser/.test(u)?'Samsung Internet':/OPR|Opera/.test(u)?'Opera':/Firefox|FxiOS/.test(u)?'Firefox':/Chrome|CriOS/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'Unknown';
+ return [device,system,browser];
+}
  function flush(open=false){
    const rows=Array.from(pending.values(),r=>[r[0],r[1],Math.min(r[2],100),Math.min(500,r[3]),Math.round(r[4]/1000)]).filter(r=>r.slice(1).some(Boolean));
    if(!rows.length)return;
    pending.clear();
    const token=crypto.randomUUID().replaceAll('-','');
-   fetch(url,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify({rows,token,open})}).catch(()=>{});
+   fetch(url,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify({rows,token,open,device:open?deviceClass():undefined})}).catch(()=>{});
  }
  document.addEventListener('click',e=>{if(e.isTrusted)update(1)},true);
  document.addEventListener('visibilitychange',()=>{update();if(document.hidden)flush()});
