@@ -399,3 +399,16 @@ svg .mute{opacity:.25;transition:opacity .3s} svg .pick{opacity:1;filter:drop-sh
 .gbig span{display:block;margin-top:16px}
 .rip{position:absolute;z-index:70;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:3px solid rgba(200,16,46,.6);pointer-events:none;animation:rip .6s ease-out forwards}
 @keyframes rip{to{transform:scale(5);opacity:0}}
+
+
+.bars button.b{width:100%;border:0;background:transparent;text-align:left;color:inherit;font:inherit;padding:6px 0;cursor:pointer;border-radius:5px}
+.bars button.b:hover,.bars button.b:focus-visible{background:#e8e3da}
+button[data-guide]>span:first-child{text-decoration:underline dotted;text-underline-offset:4px}
+#indicatorGuide{margin:auto;padding:0;border:0;border-radius:16px;width:min(430px,92vw);max-height:88vh;background:#fffdf8;color:#212121;font:16px/1.48 system-ui}
+#indicatorGuide::backdrop{background:#17130fb0}
+#indicatorGuide article{padding:26px}
+#indicatorGuide small,#indicatorGuide strong{color:#a60020;font-weight:700}
+#indicatorGuide h2{font:700 25px/1.2 system-ui;margin:6px 0}
+#indicatorGuide strong{font-size:21px}
+#indicatorGuide aside{background:#f3efe7;padding:14px;border-radius:8px}
+#indicatorGuide button{background:#222;color:white;border:0;border-radius:24px;padding:10px 24px;font:inherit;margin-top:18px;cursor:pointer}

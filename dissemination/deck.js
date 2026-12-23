@@ -164,7 +164,7 @@ function buildOverview() {
 }
 const mapIdx = () => slides.findIndex(s => s.dataset.render === 'map');
 document.addEventListener('keydown', e => {
-  if (e.target.matches('input,select,textarea')) { if (e.key === 'Escape') e.target.blur(); return; }
+  if(document.querySelector('#indicatorGuide[open]') || e.target.closest('[data-guide]')) return; if (e.target.matches('input,select,textarea')) { if (e.key === 'Escape') e.target.blur(); return; }
   if ($('#wdet')) { if (e.key === 'Escape') closeWhere(); return; }
   const k = e.key;
   if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
@@ -649,15 +649,44 @@ function initMap() {
     if (curUnit) { sep(); const s = document.createElement('span'); s.textContent = D.units[curUnit].name; c.appendChild(s); }
   }
   const bar = (lab, v, color, right) => `<div class="b"><span>${lab}</span><span class="t"><i style="width:${Math.max(0, Math.min(100, v || 0))}%;background:${color}"></i></span><b style="text-align:right">${right ?? (v == null ? '—' : Math.round(v) + '%')}</b></div>`;
+  (function install(){
+const info={
+pwtb_score:['People with TB','This combines several questions about stigma, including shame and worries about how others see you. Felt stigmatised asks about a specific experience.','I feel ashamed of having TB, even when nobody says anything.'],
+felt:['People with TB','They reported ever feeling stigmatised because of TB. Someone can feel judged without agreeing with that judgement.','I felt people treated me differently after my diagnosis.'],
+delay_care:['People with TB','Fear of gossip or rejection led them to wait before seeking TB care.','I put off visiting the clinic because neighbours might see me.'],
+hiv_assumed:['People with TB','They reported that others assumed they had HIV because they had TB. This tells us nothing about their actual HIV status.','When I mentioned TB, people assumed I also had HIV.'],
+fam_score:['Family members','This combines responses about stigma linked to having a relative with TB. Delayed help measures one possible consequence.','I worry people will gossip about our family.'],
+delay_help:['Family members','Stigma concerns delayed the help they gave a relative seeking TB care.','I waited to take my sister to the clinic because I feared gossip.'],
+com_score:['Community members','This combines several questions about TB-related attitudes in the community. The other two rows ask what people witnessed and what they did themselves.','People here may be reluctant to eat with someone who has TB.'],
+seen:['Community members','They witnessed someone being stigmatised because of TB. They may have had no part in it.','I saw neighbours exclude someone after learning they had TB.'],
+avoided:['Community members','They personally avoided someone because of TB. This asks about their own behaviour.','I stopped visiting a friend when I heard they had TB.'],
+hw_score:['Health workers','This combines answers to several questions about attitudes towards people with TB. The training indicator separately measures exposure to training.','I worry about how colleagues might treat a staff member with TB.'],
+trained:['Health workers','They reported receiving training on TB stigma. This question does not measure how their attitudes changed.','I attended a session on reducing stigma in TB care.']
+}
+const d=document.createElement('dialog')
+d.id='indicatorGuide'
+d.setAttribute('aria-labelledby','guideHeading')
+document.body.append(d)
+d.onclick=e=>{if(e.target===d || e.target.closest('button'))d.close()}
+document.addEventListener('click',e=>{
+const b=e.target.closest('[data-guide]')
+if(!b)return
+const key=b.dataset.guide,[group,meaning,example]=info[key],value=b.querySelector('b').textContent.trim()
+const [pct,n]=value.split(/\s*n=/)
+const read=key.endsWith('_score')?pct+' is the group’s average scale score. It does not mean '+pct+' of people experienced stigma.':pct+' answered yes.'+(n?' This question had '+n+' valid responses.':'')
+d.innerHTML='<article><small>'+group+'</small><h2 id="guideHeading">'+b.firstElementChild.textContent+'</h2><strong>'+value+'</strong><p>'+read+'</p><p>'+meaning+'</p><aside>Illustrative example<br>“'+example+'”</aside><button autofocus>Close</button></article>'
+d.showModal()
+})
+})();
   function indBlock(rec) {
     if (!rec) return '<p class="uncap">No completed interviews here yet.</p>';
     const rows = [];
-    const add = (g, k, lab) => { const x = rec[g]; if (!x) return; const v = x[k]; if (v == null) return; const val = Array.isArray(v) ? v[0] : v; rows.push(bar(lab, val, GCOL[g], Math.round(val) + '%' + (Array.isArray(v) ? `<span style="color:#6e6e6e;font-weight:400"> n=${v[1]}</span>` : ''))); };
+    const add = (g, k, lab) => { const x = rec[g]; if (!x) return; const v = x[k]; if (v == null) return; const val = Array.isArray(v) ? v[0] : v; rows.push(bar(lab, val, GCOL[g], Math.round(val) + '%' + (Array.isArray(v) ? `<span style="color:#6e6e6e;font-weight:400"> n=${v[1]}</span>` : '')).replace('<div class=', '<button type="button" data-guide="'+(k==='score'?g+'_score':k)+'" class=').replace('</div>', '</button>')); };
     add('pwtb', 'score', 'Self-stigma level'); add('pwtb', 'felt', 'Felt stigmatised'); add('pwtb', 'delay_care', 'Delayed seeking care'); add('pwtb', 'hiv_assumed', 'HIV assumed');
     add('fam', 'score', 'Family stigma level'); add('fam', 'delay_help', 'Family delayed help');
     add('com', 'score', 'Community stigma level'); add('com', 'seen', 'Seen stigma'); add('com', 'avoided', 'Avoided someone');
     add('hw', 'score', 'HW attitudes level'); add('hw', 'trained', 'HW trained on stigma');
-    return rows.length ? `<div class="bars">${rows.join('')}</div>` : '<p class="uncap">Too few respondents to show indicators (fewer than 10 per group).</p>';
+    return rows.length ? `<div class="uncap">Select an indicator for its meaning and an example.</div><div class="bars">${rows.join('')}</div>` : '<p class="uncap">Too few respondents to show indicators (fewer than 10 per group).</p>';
   }
   function countsBlock(rec) {
     const g = ['pwtb', 'fam', 'com', 'hw'];
