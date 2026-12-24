@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-24T09:37+00:00",
+ "generated_at": "2026-12-24T09:38+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -2928,12 +2928,12 @@
     "2026-12-17": 65,
     "2026-12-18": 58,
     "2026-12-19": 24,
-    "2026-12-20": 13,
+    "2026-12-20": 14,
     "2026-12-21": 4,
     "2026-12-22": 17,
     "2026-12-23": 3
    },
-   "completed": 815,
+   "completed": 816,
    "days": {
     "2026-12-08": {
      "by_day": {
@@ -4645,14 +4645,14 @@
     },
     "2026-12-20": {
      "by_day": {
-      "2026-12-20": 13
+      "2026-12-20": 14
      },
-     "completed": 13,
+     "completed": 14,
      "done_by_unit": {
       "1805": 8,
       "2101": 1,
       "365": 2,
-      "503": 1,
+      "503": 2,
       "978": 1
      },
      "label": "Family members",
@@ -4660,11 +4660,12 @@
       "Age group": {
        "18_24": 2,
        "25_44": 7,
-       "45_64": 4
+       "45_64": 4,
+       "65_plus": 1
       },
       "Relationship": {
        "child": 1,
-       "parent": 1,
+       "parent": 2,
        "sibling": 3,
        "spouse": 8
       },
@@ -4672,23 +4673,23 @@
        "not_recorded": 1,
        "peri_urban": 2,
        "refugee_settlement": 9,
-       "rural": 1
+       "rural": 2
       },
       "Sex": {
-       "female": 8,
+       "female": 9,
        "male": 5
       }
      },
      "quality": {
       "duplicate_ids": 0,
-      "median_minutes": 21.6,
+      "median_minutes": 20.5,
       "refused": 1,
       "short_interviews": 1,
       "short_threshold_minutes": 15,
-      "with_gps": 4
+      "with_gps": 5
      },
      "status": {
-      "completed": 13,
+      "completed": 14,
       "refused": 1
      },
      "status_by_unit": {
@@ -4702,14 +4703,14 @@
        "completed": 2
       },
       "503": {
-       "completed": 1
+       "completed": 2
       },
       "978": {
        "completed": 1,
        "refused": 1
       }
      },
-     "submissions": 14
+     "submissions": 15
     },
     "2026-12-21": {
      "by_day": {
@@ -4950,7 +4951,7 @@
     "444": 13,
     "457": 1,
     "478": 11,
-    "503": 10,
+    "503": 11,
     "522": 3,
     "560": 12,
     "570": 13,
@@ -4995,14 +4996,14 @@
      "18_24": 89,
      "25_44": 443,
      "45_64": 244,
-     "65_plus": 39
+     "65_plus": 40
     },
     "Relationship": {
      "child": 79,
      "grandchild": 5,
      "grandparent": 20,
      "other_relative": 77,
-     "parent": 186,
+     "parent": 187,
      "sibling": 127,
      "spouse": 321
     },
@@ -5011,25 +5012,25 @@
      "other": 1,
      "peri_urban": 166,
      "refugee_settlement": 46,
-     "rural": 443,
+     "rural": 444,
      "urban": 100
     },
     "Sex": {
-     "female": 515,
+     "female": 516,
      "male": 299,
      "transgender": 1
     }
    },
    "quality": {
-    "duplicate_ids": 112,
+    "duplicate_ids": 113,
     "median_minutes": 45.5,
     "refused": 6,
     "short_interviews": 88,
     "short_threshold_minutes": 15,
-    "with_gps": 437
+    "with_gps": 438
    },
    "status": {
-    "completed": 815,
+    "completed": 816,
     "ineligible": 118,
     "refused": 6
    },
@@ -5246,7 +5247,7 @@
      "completed": 11
     },
     "503": {
-     "completed": 10
+     "completed": 11
     },
     "522": {
      "completed": 3,
@@ -5380,7 +5381,7 @@
      "completed": 6
     }
    },
-   "submissions": 939
+   "submissions": 940
   },
   "hw": {
    "by_day": {
@@ -5394,12 +5395,12 @@
     "2026-12-15": 23,
     "2026-12-16": 12,
     "2026-12-17": 28,
-    "2026-12-18": 12,
+    "2026-12-18": 15,
     "2026-12-19": 3,
     "2026-12-20": 5,
     "2026-12-22": 1
    },
-   "completed": 514,
+   "completed": 517,
    "days": {
     "2026-12-08": {
      "by_day": {
@@ -6497,11 +6498,12 @@
     },
     "2026-12-18": {
      "by_day": {
-      "2026-12-18": 12
+      "2026-12-18": 15
      },
-     "completed": 12,
+     "completed": 15,
      "done_by_unit": {
       "1805": 5,
+      "503": 3,
       "603": 5,
       "842": 1,
       "94": 1
@@ -6510,38 +6512,41 @@
      "profile": {
       "Age group": {
        "18_24": 1,
-       "25_44": 9,
-       "45_64": 1,
+       "25_44": 11,
+       "45_64": 2,
        "65_plus": 1
       },
       "Cadre": {
        "10": 1,
        "2": 1,
-       "3": 3,
+       "3": 6,
        "4": 1,
        "5": 2,
        "8": 1,
        "not_recorded": 3
       },
       "Sex": {
-       "female": 5,
+       "female": 8,
        "male": 7
       }
      },
      "quality": {
       "duplicate_ids": 1,
-      "median_minutes": 30.2,
+      "median_minutes": 33.0,
       "refused": 0,
       "short_interviews": 1,
       "short_threshold_minutes": 15,
-      "with_gps": 5
+      "with_gps": 7
      },
      "status": {
-      "completed": 12
+      "completed": 15
      },
      "status_by_unit": {
       "1805": {
        "completed": 5
+      },
+      "503": {
+       "completed": 3
       },
       "603": {
        "completed": 5
@@ -6553,7 +6558,7 @@
        "completed": 1
       }
      },
-     "submissions": 12
+     "submissions": 15
     },
     "2026-12-19": {
      "by_day": {
@@ -6773,7 +6778,7 @@
     "428": 5,
     "444": 5,
     "478": 5,
-    "503": 1,
+    "503": 4,
     "522": 5,
     "560": 5,
     "570": 5,
@@ -6815,8 +6820,8 @@
    "profile": {
     "Age group": {
      "18_24": 20,
-     "25_44": 386,
-     "45_64": 105,
+     "25_44": 388,
+     "45_64": 106,
      "65_plus": 3
     },
     "Cadre": {
@@ -6824,7 +6829,7 @@
      "10": 11,
      "11": 37,
      "2": 55,
-     "3": 175,
+     "3": 178,
      "4": 20,
      "5": 54,
      "6": 5,
@@ -6834,20 +6839,20 @@
      "not_recorded": 78
     },
     "Sex": {
-     "female": 267,
+     "female": 270,
      "male": 247
     }
    },
    "quality": {
     "duplicate_ids": 34,
-    "median_minutes": 54.5,
+    "median_minutes": 54.1,
     "refused": 3,
     "short_interviews": 37,
     "short_threshold_minutes": 15,
-    "with_gps": 255
+    "with_gps": 257
    },
    "status": {
-    "completed": 514,
+    "completed": 517,
     "ineligible": 22,
     "refused": 3
    },
@@ -7063,7 +7068,7 @@
      "completed": 5
     },
     "503": {
-     "completed": 1
+     "completed": 4
     },
     "522": {
      "completed": 5
@@ -7180,7 +7185,7 @@
      "completed": 5
     }
    },
-   "submissions": 539
+   "submissions": 542
   },
   "pwtb": {
    "by_day": {
