@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-26T12:13+00:00",
+ "generated_at": "2026-12-26T12:21+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -2420,14 +2420,18 @@
       "with_gps": 0
      },
      "status": {
-      "completed": 1
+      "completed": 1,
+      "household_not_interviewed": 1
      },
      "status_by_unit": {
       "70": {
        "completed": 1
+      },
+      "927": {
+       "household_not_interviewed": 1
       }
      },
-     "submissions": 1
+     "submissions": 2
     },
     "2026-12-25": {
      "by_day": {
@@ -2609,7 +2613,7 @@
    },
    "status": {
     "completed": 3203,
-    "household_not_interviewed": 51,
+    "household_not_interviewed": 52,
     "ineligible": 44,
     "refused": 16,
     "selected_adult_absent": 26
@@ -2980,7 +2984,7 @@
     },
     "927": {
      "completed": 19,
-     "household_not_interviewed": 1,
+     "household_not_interviewed": 2,
      "refused": 1,
      "selected_adult_absent": 2
     },
@@ -3000,7 +3004,7 @@
      "completed": 35
     }
    },
-   "submissions": 3340
+   "submissions": 3341
   },
   "fam": {
    "by_day": {
