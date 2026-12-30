@@ -1,6 +1,6 @@
 {
  "count_from": "2026-12-08",
- "generated_at": "2026-12-30T08:33+00:00",
+ "generated_at": "2026-12-30T08:34+00:00",
  "groups": {
   "com": {
    "by_day": {
@@ -3244,7 +3244,7 @@
     "2026-12-15": 91,
     "2026-12-16": 71,
     "2026-12-17": 66,
-    "2026-12-18": 59,
+    "2026-12-18": 60,
     "2026-12-19": 25,
     "2026-12-20": 15,
     "2026-12-21": 4,
@@ -3256,7 +3256,7 @@
     "2026-12-28": 2,
     "2026-12-29": 4
    },
-   "completed": 848,
+   "completed": 849,
    "days": {
     "2026-12-08": {
      "by_day": {
@@ -4767,12 +4767,13 @@
     },
     "2026-12-18": {
      "by_day": {
-      "2026-12-18": 59
+      "2026-12-18": 60
      },
-     "completed": 59,
+     "completed": 60,
      "done_by_unit": {
       "1049": 1,
       "1350": 6,
+      "1393": 1,
       "152": 4,
       "1582": 8,
       "177": 2,
@@ -4792,12 +4793,12 @@
      "profile": {
       "Age group": {
        "18_24": 6,
-       "25_44": 27,
+       "25_44": 28,
        "45_64": 22,
        "65_plus": 4
       },
       "Relationship": {
-       "child": 9,
+       "child": 10,
        "grandparent": 3,
        "other_relative": 5,
        "parent": 14,
@@ -4805,7 +4806,7 @@
        "spouse": 25
       },
       "Residence": {
-       "not_recorded": 2,
+       "not_recorded": 3,
        "peri_urban": 24,
        "refugee_settlement": 3,
        "rural": 26,
@@ -4813,19 +4814,19 @@
       },
       "Sex": {
        "female": 35,
-       "male": 24
+       "male": 25
       }
      },
      "quality": {
       "duplicate_ids": 2,
-      "median_minutes": 34.0,
+      "median_minutes": 28.8,
       "refused": 1,
-      "short_interviews": 17,
+      "short_interviews": 18,
       "short_threshold_minutes": 15,
       "with_gps": 38
      },
      "status": {
-      "completed": 59,
+      "completed": 60,
       "ineligible": 4,
       "refused": 1
      },
@@ -4836,6 +4837,9 @@
       "1350": {
        "completed": 6,
        "refused": 1
+      },
+      "1393": {
+       "completed": 1
       },
       "152": {
        "completed": 4
@@ -4883,7 +4887,7 @@
        "completed": 10
       }
      },
-     "submissions": 64
+     "submissions": 65
     },
     "2026-12-19": {
      "by_day": {
@@ -5493,7 +5497,7 @@
     "1361": 13,
     "1365": 12,
     "1367": 3,
-    "1393": 4,
+    "1393": 5,
     "148": 13,
     "1484": 3,
     "1498": 7,
@@ -5576,12 +5580,12 @@
    "profile": {
     "Age group": {
      "18_24": 91,
-     "25_44": 457,
+     "25_44": 458,
      "45_64": 258,
      "65_plus": 42
     },
     "Relationship": {
-     "child": 85,
+     "child": 86,
      "grandchild": 6,
      "grandparent": 22,
      "other_relative": 77,
@@ -5590,7 +5594,7 @@
      "spouse": 338
     },
     "Residence": {
-     "not_recorded": 66,
+     "not_recorded": 67,
      "other": 1,
      "peri_urban": 172,
      "refugee_settlement": 46,
@@ -5599,7 +5603,7 @@
     },
     "Sex": {
      "female": 534,
-     "male": 313,
+     "male": 314,
      "transgender": 1
     }
    },
@@ -5607,12 +5611,12 @@
     "duplicate_ids": 124,
     "median_minutes": 42.7,
     "refused": 7,
-    "short_interviews": 107,
+    "short_interviews": 108,
     "short_threshold_minutes": 15,
     "with_gps": 439
    },
    "status": {
-    "completed": 848,
+    "completed": 849,
     "ineligible": 119,
     "refused": 7
    },
@@ -5698,7 +5702,7 @@
      "ineligible": 1
     },
     "1393": {
-     "completed": 4
+     "completed": 5
     },
     "148": {
      "completed": 13
@@ -5966,7 +5970,7 @@
      "completed": 6
     }
    },
-   "submissions": 974
+   "submissions": 975
   },
   "hw": {
    "by_day": {
@@ -7869,8 +7873,8 @@
     "2026-12-14": 129,
     "2026-12-15": 108,
     "2026-12-16": 76,
-    "2026-12-17": 75,
-    "2026-12-18": 47,
+    "2026-12-17": 79,
+    "2026-12-18": 49,
     "2026-12-19": 21,
     "2026-12-20": 13,
     "2026-12-21": 8,
@@ -7879,7 +7883,7 @@
     "2026-12-26": 5,
     "2026-12-29": 4
    },
-   "completed": 1088,
+   "completed": 1094,
    "days": {
     "2026-12-08": {
      "by_day": {
@@ -9491,9 +9495,9 @@
     },
     "2026-12-17": {
      "by_day": {
-      "2026-12-17": 75
+      "2026-12-17": 79
      },
-     "completed": 75,
+     "completed": 79,
      "done_by_unit": {
       "1049": 2,
       "1100": 1,
@@ -9501,6 +9505,7 @@
       "1210": 6,
       "1307": 1,
       "1365": 6,
+      "1393": 4,
       "148": 1,
       "1582": 1,
       "1599": 1,
@@ -9521,9 +9526,9 @@
      "label": "People with TB",
      "profile": {
       "Age group": {
-       "18_24": 5,
-       "25_44": 44,
-       "45_64": 17,
+       "18_24": 6,
+       "25_44": 46,
+       "45_64": 18,
        "65_plus": 9
       },
       "Residence": {
@@ -9531,29 +9536,29 @@
        "peri_urban": 11,
        "refugee_settlement": 1,
        "rural": 52,
-       "urban": 10
+       "urban": 14
       },
       "Sex": {
-       "female": 25,
+       "female": 29,
        "male": 50
       },
       "Type of TB": {
-       "dk": 13,
+       "dk": 17,
        "extra": 1,
        "mdr": 5,
        "pulm": 56
       }
      },
      "quality": {
-      "duplicate_ids": 2,
-      "median_minutes": 38.9,
+      "duplicate_ids": 3,
+      "median_minutes": 37.6,
       "refused": 1,
-      "short_interviews": 7,
+      "short_interviews": 8,
       "short_threshold_minutes": 15,
       "with_gps": 36
      },
      "status": {
-      "completed": 75,
+      "completed": 79,
       "ineligible": 3,
       "not_reached": 1,
       "refused": 1
@@ -9578,6 +9583,9 @@
       },
       "1365": {
        "completed": 6
+      },
+      "1393": {
+       "completed": 4
       },
       "148": {
        "completed": 1
@@ -9632,15 +9640,16 @@
        "completed": 5
       }
      },
-     "submissions": 80
+     "submissions": 84
     },
     "2026-12-18": {
      "by_day": {
-      "2026-12-18": 47
+      "2026-12-18": 49
      },
-     "completed": 47,
+     "completed": 49,
      "done_by_unit": {
       "1350": 7,
+      "1393": 2,
       "152": 3,
       "1582": 7,
       "177": 1,
@@ -9659,21 +9668,21 @@
      "profile": {
       "Age group": {
        "25_44": 31,
-       "45_64": 12,
-       "65_plus": 4
+       "45_64": 13,
+       "65_plus": 5
       },
       "Residence": {
        "not_recorded": 2,
-       "peri_urban": 16,
+       "peri_urban": 17,
        "rural": 22,
-       "urban": 7
+       "urban": 8
       },
       "Sex": {
-       "female": 23,
-       "male": 24
+       "female": 24,
+       "male": 25
       },
       "Type of TB": {
-       "dk": 7,
+       "dk": 9,
        "mdr": 1,
        "not_recorded": 2,
        "pulm": 37
@@ -9681,20 +9690,23 @@
      },
      "quality": {
       "duplicate_ids": 1,
-      "median_minutes": 42.7,
+      "median_minutes": 41.7,
       "refused": 0,
       "short_interviews": 4,
       "short_threshold_minutes": 15,
       "with_gps": 38
      },
      "status": {
-      "completed": 47,
+      "completed": 49,
       "ineligible": 1,
       "not_reached": 2
      },
      "status_by_unit": {
       "1350": {
        "completed": 7
+      },
+      "1393": {
+       "completed": 2
       },
       "152": {
        "completed": 3,
@@ -9739,7 +9751,7 @@
        "completed": 4
       }
      },
-     "submissions": 50
+     "submissions": 52
     },
     "2026-12-19": {
      "by_day": {
@@ -10166,7 +10178,7 @@
     "1361": 12,
     "1365": 12,
     "1367": 5,
-    "1393": 9,
+    "1393": 15,
     "148": 13,
     "1484": 8,
     "1498": 11,
@@ -10252,26 +10264,26 @@
    "label": "People with TB",
    "profile": {
     "Age group": {
-     "18_24": 104,
-     "25_44": 536,
-     "45_64": 349,
-     "65_plus": 99
+     "18_24": 105,
+     "25_44": 538,
+     "45_64": 351,
+     "65_plus": 100
     },
     "Residence": {
      "not_recorded": 41,
      "other": 5,
-     "peri_urban": 225,
+     "peri_urban": 226,
      "refugee_settlement": 48,
      "rural": 609,
-     "urban": 160
+     "urban": 165
     },
     "Sex": {
-     "female": 459,
-     "male": 628,
+     "female": 464,
+     "male": 629,
      "transgender": 1
     },
     "Type of TB": {
-     "dk": 108,
+     "dk": 114,
      "extra": 13,
      "mdr": 48,
      "not_recorded": 34,
@@ -10280,15 +10292,15 @@
     }
    },
    "quality": {
-    "duplicate_ids": 122,
-    "median_minutes": 50.5,
+    "duplicate_ids": 124,
+    "median_minutes": 50.2,
     "refused": 12,
-    "short_interviews": 52,
+    "short_interviews": 53,
     "short_threshold_minutes": 15,
     "with_gps": 764
    },
    "status": {
-    "completed": 1088,
+    "completed": 1094,
     "ineligible": 76,
     "not_reached": 70,
     "refused": 12
@@ -10380,7 +10392,7 @@
      "not_reached": 11
     },
     "1393": {
-     "completed": 9
+     "completed": 15
     },
     "148": {
      "completed": 13
@@ -10678,7 +10690,7 @@
      "not_reached": 1
     }
    },
-   "submissions": 1246
+   "submissions": 1252
   }
  }
 }
